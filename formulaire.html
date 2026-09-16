@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - CT Motors</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/webp" href="images/Logo- CTmotors fond-blanc.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/23.0.9/css/intlTelInput.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="images/logo_ CTmotors fond_noir.png" alt="Ct Motors"></div>
+  </header>
+
+  <section class="hero-intro">
+    <p class="hero-intro-eyebrow">Bienvenue chez</p>
+    <h2 class="hero-intro-title">Le spécialiste de tous vos déplacements</h2>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <p class="eyebrow">ACCÈS AUX CATALOGUES</p>
+      <h1 class="auth-title titre-vert">Connectez-vous</h1>
+      <p class="auth-subtitle">Renseignez vos informations pour accéder à nos catalogues.</p>
+
+      <form class="auth-form" action="liste-pole.html" novalidate>
+        <div class="field">
+          <input type="text" id="nom" name="nom" placeholder=" " required>
+          <label for="nom">Nom et prénom</label>
+        </div>
+          <p class="error" id="errNom">Veuillez entrer un nom et prénom valides.</p>
+
+        <div class="field">
+          <input type="email" id="mail" name="mail" placeholder=" " required>
+          <label for="mail">Adresse e-mail</label>
+        </div>
+          <p class="error" id="errMail">Veuillez entrer une adresse e-mail valide.</p>
+
+        <div class="field">
+          <input type="tel" id="tel" name="tel" placeholder=" " required>
+          <label for="tel">Téléphone</label>
+        </div>
+          <p class="error" id="errTel">Veuillez entrer un numéro de téléphone valide.</p>
+
+        <button type="submit" class="primary-button">Confirmer</button>
+        <p class="message" id="successMessage">Envoi en cours...</p>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/23.0.9/js/intlTelInputWithUtils.min.js"></script>
+  <script defer src="suivi.js"></script>
+  <script defer src="formulaire3.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pôles - Catalogue</title>
+  <link rel="icon" type="image/png" href="images/Logo-%20CTmotors%20fond-blanc.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-link" href="liste-pole.html" title="Accueil">
+        <img class="brand-logo-img" src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+      </a>
+    </div>
+    <a class="logout-button" href="formulaire.html">Déconnexion</a>
+  </header>
+
+  <main>
+    <!-- ===== Page 1 : liste des pôles ===== -->
+    <section class="hero">
+      <p class="eyebrow">CATÉGORIES</p>
+      <h1 class="titre-vert">Quel produit voulez-vous consulter ?</h1>
+      <p class="subtitle">Sélectionnez l'univers qui vous intéresse pour découvrir les marques disponibles.</p>
+    </section>
+
+    <section id="polesContainer" class="poles-grid" aria-label="Liste des pôles"></section>
+
+    <!-- ===== Page 2 : marques du pôle choisi ===== -->
+    <section id="brandsSection" class="brands-section hidden">
+      <button class="back-button" id="backButton">← Retour aux pôles</button>
+      <div class="section-heading">
+        <p class="eyebrow">MARQUES</p>
+        <h2 id="selectedPoleTitle"></h2>
+      </div>
+      <div id="brandsContainer" class="brands-grid"></div>
+    </section>
+  </main>
+
+  <!-- ===== Pied de page : contacts et adresse (à compléter) ===== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+        <p>Votre catalogue de véhicules et accessoires.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Adresse</h3>
+        <p>ANDRAHARO<br>Madagascar</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>
+          Tél : <a href="tel:+261000000000">+261 00 000 00 00</a><br>
+          Email : <a href="mailto:contact@ctimotors.mg">contact@ctimotors.mg</a>
+        </p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 CTMotors — Tous droits réservés.</p>
+  </footer>
+
+  <script src="suivi.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

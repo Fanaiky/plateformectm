@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue</title>
+  <link rel="icon" type="image/png" href="images/Logo CTmotors Fond Noir.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-button topbar-back" href="liste-pole.html">← Retour au catalogue</a>
+    <h1 id="brandTitle" class="topbar-title titre-vert">Marque</h1>
+    <!-- Boutons texte (sans icône) en haut -->
+    <div class="topbar-actions">
+      <a id="testDriveBtn" class="pill-button" href="#">Demander un test drive</a>
+      <a id="rdvBtn" class="pill-button" href="#">Prendre un rendez-vous</a>
+    </div>
+  </header>
+
+  <main class="viewer">
+    <!-- Zone d'affichage du PDF (seul le PDF est visible) -->
+    <div class="pdf-frame-wrap">
+      <!-- Boutons flottants en haut à droite du PDF -->
+      <div class="pdf-fab-group">
+        <a id="downloadBtn" class="download-fab" href="#" download title="Télécharger le catalogue" aria-label="Télécharger">
+          <span class="download-fab-icon">&#8681;</span>
+          <span class="download-fab-text">Télécharger le catalogue</span>
+        </a>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
+    </div>
+
+    <p id="noPdf" class="pdf-missing hidden">Aucun catalogue à afficher.</p>
+  </main>
+
+  <script defer src="suivi.js"></script>
+  <script defer src="catalogue.js"></script>
+</body>
+</html>
