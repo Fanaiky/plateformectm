@@ -218,20 +218,20 @@ button { cursor: pointer; }
 
 /* Bouton Déconnexion (barre du haut) */
 .logout-button {
-  border: 1px solid var(--line);
+  border: 1px solid #e11d2a;
   border-radius: 999px;
   padding: 9px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: #e11d2a;
   background: transparent;
   text-decoration: none;
   transition: .2s;
 }
 .logout-button:hover {
-  color: #000000;
-  background: var(--accent);
-  border-color: var(--accent);
+  color: #ffffff;
+  background: #e11d2a;
+  border-color: #e11d2a;
 }
 
 main {
@@ -295,14 +295,26 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .hidden { display: none !important; }
 
 .back-button {
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
   background: transparent;
   color: var(--accent);
   font-weight: 600;
-  padding: 0;
+  font-size: 15px;
+  padding: 10px 20px;
   margin-bottom: 45px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .2s;
 }
-.back-button:hover { color: var(--accent-dark); }
+.back-button:hover {
+  background: var(--accent);
+  color: #000000;
+  border-color: var(--accent);
+}
 
 .section-heading { text-align: center; margin-bottom: 40px; }
 .section-heading h2 { font-size: clamp(32px, 5vw, 54px); }
@@ -452,16 +464,47 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   gap: 18px;
 }
 .topbar-brand img {
-  height: 46px;
+  height: 72px;
   width: auto;
   display: block;
   object-fit: contain;
+}
+/* Bouton retour + logo de la marque sur la même ligne, au-dessus du PDF */
+.viewer-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 90px;
+  margin-bottom: 20px;
+}
+.viewer-head .back-button {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-bottom: 0;
+}
+/* Logo centré sur toute la largeur (donc centré sur le PDF) */
+.brand-showcase {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.brand-showcase-logo {
+  height: 90px;
+  width: auto;
+  max-width: min(380px, 90%);
+  object-fit: contain;
+  display: block;
 }
 
 @media (max-width: 700px) {
   .viewer { width: 96%; padding: 12px 0 28px; }
   .pdf-frame-wrap { height: 72vh; border-radius: 12px; }
-  .topbar-brand img { height: 38px; }
+  .topbar-brand img { height: 56px; }
+  .brand-showcase { padding: 20px 16px 4px; }
+  .brand-showcase-logo { height: 84px; max-width: 80%; }
 }
 
 /* Groupe de boutons flottants, en haut à droite du PDF */

@@ -118,14 +118,17 @@ function afficherMarques(pole) {
 
     // Si la marque a un catalogue PDF : carte cliquable + bouton
     if (pdfMarque) {
-      // Adresse de la page d'affichage du PDF
-      const lienCatalogue = "catalogue.html?nom=" + encodeURIComponent(nomMarque) +
-                            "&pdf=" + encodeURIComponent(pdfMarque);
+      // URL simple : seulement le nom de la marque.
+      // Le PDF et le logo sont transmis via sessionStorage (pas dans l'URL).
+      const lienCatalogue = "catalogue.html?nom=" + encodeURIComponent(nomMarque);
 
       carte.classList.add("has-pdf");
       carte.title = "Voir le catalogue " + nomMarque;
       // Clic sur la carte -> suivi (marque sélectionnée) + ouvre la page PDF
       carte.addEventListener("click", () => {
+        sessionStorage.setItem("catalogue", JSON.stringify({
+          nom: nomMarque, pdf: pdfMarque, logo: logoMarque
+        }));
         if (window.SUIVI) {
           SUIVI.definirCatalogue(nomMarque, pdfMarque);
           SUIVI.ajouterAction(nomMarque + " sélectionné");

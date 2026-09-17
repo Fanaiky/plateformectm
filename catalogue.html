@@ -9,28 +9,35 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-nav">
-      <a class="brand-link topbar-brand" href="liste-pole.html" title="Accueil">
-        <img src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+    <div class="brand">
+      <a class="brand-link" href="liste-pole.html" title="Accueil">
+        <img class="brand-logo-img" src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
       </a>
-      <a class="back-button topbar-back" href="liste-pole.html">← Retour</a>
     </div>
-    <h1 id="brandTitle" class="topbar-title titre-vert">Marque</h1>
     <!-- Boutons texte (sans icône) en haut -->
     <div class="topbar-actions">
       <a id="testDriveBtn" class="pill-button" href="#">Demander un test drive</a>
       <a id="rdvBtn" class="pill-button" href="#">Prendre un rendez-vous</a>
+      <a class="logout-button" href="formulaire.html">Déconnexion</a>
     </div>
   </header>
 
   <main class="viewer">
+    <!-- Bouton retour + logo de la marque sur la même ligne -->
+    <div class="viewer-head">
+      <a class="back-button" href="liste-pole.html">← Retour</a>
+      <div class="brand-showcase">
+        <img id="brandLogo" class="brand-showcase-logo" src="" alt="Marque">
+      </div>
+    </div>
+
     <!-- Zone d'affichage du PDF (seul le PDF est visible) -->
     <div class="pdf-frame-wrap">
       <!-- Boutons flottants en haut à droite du PDF -->
       <div class="pdf-fab-group">
         <a id="downloadBtn" class="download-fab" href="#" download title="Télécharger le catalogue" aria-label="Télécharger">
           <span class="download-fab-icon">&#8681;</span>
-          <span class="download-fab-text">Télécharger le catalogue</span>
+          <span class="download-fab-text">Télécharger</span>
         </a>
       </div>
       <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
