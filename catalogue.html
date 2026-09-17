@@ -9,7 +9,12 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="back-button topbar-back" href="liste-pole.html">← Retour au catalogue</a>
+    <div class="topbar-nav">
+      <a class="brand-link topbar-brand" href="liste-pole.html" title="Accueil">
+        <img src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+      </a>
+      <a class="back-button topbar-back" href="liste-pole.html">← Retour</a>
+    </div>
     <h1 id="brandTitle" class="topbar-title titre-vert">Marque</h1>
     <!-- Boutons texte (sans icône) en haut -->
     <div class="topbar-actions">
@@ -33,6 +38,28 @@
 
     <p id="noPdf" class="pdf-missing hidden">Aucun catalogue à afficher.</p>
   </main>
+
+  <!-- ===== Pied de page : contacts et adresse ===== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+        <p>Votre catalogue de véhicules et accessoires.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Adresse</h3>
+        <p>ANDRAHARO<br>Madagascar</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>
+          Tél : <a href="tel:+261000000000">+261 00 000 00 00</a><br>
+          Email : <a href="mailto:contact@ctimotors.mg">contact@ctimotors.mg</a>
+        </p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 CTMotors — Tous droits réservés.</p>
+  </footer>
 
   <script defer src="suivi.js"></script>
   <script defer src="catalogue.js"></script>
