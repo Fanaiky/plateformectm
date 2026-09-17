@@ -9,23 +9,35 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="back-button topbar-back" href="liste-pole.html">← Retour au catalogue</a>
-    <h1 id="brandTitle" class="topbar-title titre-vert">Marque</h1>
+    <div class="brand">
+      <a class="brand-link" href="liste-pole.html" title="Accueil">
+        <img class="brand-logo-img" src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+      </a>
+    </div>
     <!-- Boutons texte (sans icône) en haut -->
     <div class="topbar-actions">
       <a id="testDriveBtn" class="pill-button" href="#">Demander un test drive</a>
       <a id="rdvBtn" class="pill-button" href="#">Prendre un rendez-vous</a>
+      <a class="logout-button" href="formulaire.html">Déconnexion</a>
     </div>
   </header>
 
   <main class="viewer">
+    <!-- Bouton retour + logo de la marque sur la même ligne -->
+    <div class="viewer-head">
+      <a class="back-button" href="liste-pole.html">← Retour</a>
+      <div class="brand-showcase">
+        <img id="brandLogo" class="brand-showcase-logo" src="" alt="Marque">
+      </div>
+    </div>
+
     <!-- Zone d'affichage du PDF (seul le PDF est visible) -->
     <div class="pdf-frame-wrap">
       <!-- Boutons flottants en haut à droite du PDF -->
       <div class="pdf-fab-group">
         <a id="downloadBtn" class="download-fab" href="#" download title="Télécharger le catalogue" aria-label="Télécharger">
           <span class="download-fab-icon">&#8681;</span>
-          <span class="download-fab-text">Télécharger le catalogue</span>
+          <span class="download-fab-text">Télécharger</span>
         </a>
       </div>
       <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
@@ -33,6 +45,28 @@
 
     <p id="noPdf" class="pdf-missing hidden">Aucun catalogue à afficher.</p>
   </main>
+
+  <!-- ===== Pied de page : contacts et adresse ===== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" src="images/logo_%20CTmotors%20fond_noir.png" alt="CT Motors">
+        <p>Votre catalogue de véhicules et accessoires.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Adresse</h3>
+        <p>ANDRAHARO<br>Madagascar</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>
+          Tél : <a href="tel:+261000000000">+261 00 000 00 00</a><br>
+          Email : <a href="mailto:contact@ctimotors.mg">contact@ctimotors.mg</a>
+        </p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 CTMotors — Tous droits réservés.</p>
+  </footer>
 
   <script defer src="suivi.js"></script>
   <script defer src="catalogue.js"></script>

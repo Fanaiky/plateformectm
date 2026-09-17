@@ -102,20 +102,41 @@ button { cursor: pointer; }
   top: 0;
   transform: translateY(-50%) scale(.85);
   color: var(--accent);
+  background: var(--surface);
 }
 
 .error {
-    color: #ff6b6b;
+    color: #ff9a9a;              /* rouge adouci, moins agressif sur fond sombre */
     font-size: 13px;
-    text-align: center;
-    margin-top: 0px;
+    line-height: 1.4;
+    text-align: left;
+    margin: -16px 0 0 22px;   /* remonte l'erreur juste sous son champ */
     display: none;
+    align-items: center;
+    gap: 6px;
 }
+.error::before {
+    content: "!";
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 154, 154, .16);
+    color: #ff9a9a;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+/* quand JS met display:block on veut en réalité un flex pour aligner l'icône */
+.error[style*="block"] { display: flex !important; }
+
 .message {
-    margin-top: 20px;
+    margin-top: 6px;
     text-align: center;
     font-size: 14px;
-    color: #3fae4e;
+    font-weight: 600;
+    color: var(--accent);
     display: none;
 }
 .hero-intro {
@@ -197,20 +218,20 @@ button { cursor: pointer; }
 
 /* Bouton Déconnexion (barre du haut) */
 .logout-button {
-  border: 1px solid var(--line);
+  border: 1px solid #e11d2a;
   border-radius: 999px;
   padding: 9px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: #e11d2a;
   background: transparent;
   text-decoration: none;
   transition: .2s;
 }
 .logout-button:hover {
-  color: #000000;
-  background: var(--accent);
-  border-color: var(--accent);
+  color: #ffffff;
+  background: #e11d2a;
+  border-color: #e11d2a;
 }
 
 main {
@@ -274,14 +295,26 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .hidden { display: none !important; }
 
 .back-button {
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
   background: transparent;
   color: var(--accent);
   font-weight: 600;
-  padding: 0;
+  font-size: 15px;
+  padding: 10px 20px;
   margin-bottom: 45px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .2s;
 }
-.back-button:hover { color: var(--accent-dark); }
+.back-button:hover {
+  background: var(--accent);
+  color: #000000;
+  border-color: var(--accent);
+}
 
 .section-heading { text-align: center; margin-bottom: 40px; }
 .section-heading h2 { font-size: clamp(32px, 5vw, 54px); }
@@ -402,22 +435,76 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 
 .viewer {
-  padding: 26px 0 60px;
+  width: min(950px, 94%);
+  margin: 0 auto;
+  padding: 20px 0 44px;
 }
 
 .pdf-frame-wrap {
   position: relative;              /* pour placer le bouton flottant */
+  height: 80vh;                    /* grande zone de lecture, mais laisse voir le footer */
+  min-height: 460px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  background: #525659;            /* gris neutre du lecteur PDF : évite le flash blanc */
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
 }
 .pdf-frame {
   display: block;
   width: 100%;
-  height: 84vh;
+  height: 100%;
   border: 0;
+}
+
+/* En-tête de la page catalogue : logo + bouton retour groupés à gauche */
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.topbar-brand img {
+  height: 72px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+/* Bouton retour + logo de la marque sur la même ligne, au-dessus du PDF */
+.viewer-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 90px;
+  margin-bottom: 20px;
+}
+.viewer-head .back-button {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-bottom: 0;
+}
+/* Logo centré sur toute la largeur (donc centré sur le PDF) */
+.brand-showcase {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.brand-showcase-logo {
+  height: 90px;
+  width: auto;
+  max-width: min(380px, 90%);
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .viewer { width: 96%; padding: 12px 0 28px; }
+  .pdf-frame-wrap { height: 72vh; border-radius: 12px; }
+  .topbar-brand img { height: 56px; }
+  .brand-showcase { padding: 20px 16px 4px; }
+  .brand-showcase-logo { height: 84px; max-width: 80%; }
 }
 
 /* Groupe de boutons flottants, en haut à droite du PDF */
@@ -467,6 +554,13 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   opacity: 1;
 }
 
+/* Sur écran tactile (pas de survol) : le libellé du bouton est toujours visible */
+@media (max-width: 700px) {
+  .pdf-fab-group { top: 12px; right: 12px; }
+  .download-fab { gap: 8px; height: 44px; }
+  .download-fab-text { max-width: 220px; opacity: 1; font-size: 14px; }
+}
+
 .pdf-missing {
   text-align: center;
   color: var(--muted);
@@ -485,40 +579,72 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   width: min(430px, 100%);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 38px 32px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+  border-radius: 24px;
+  padding: 44px 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
   text-align: center;
 }
+
+.auth-card .eyebrow { font-size: 11px; }
 
 .auth-title { font-size: clamp(26px, 4vw, 34px); margin-bottom: 10px; }
 .auth-subtitle {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
-  margin: 0 0 26px;
+  margin: 0 0 30px;
 }
 
-.auth-form { display: grid; gap: 26px; }
+.auth-form { display: grid; gap: 24px; text-align: left; }
 
 /* Champ avec label flottant */
 .field { position: relative; margin: 0; }
 .field input {
   width: 100%;
-  padding: 20px 24px;
-  background: transparent;
-  border: 1.5px solid #ffffff;
+  padding: 19px 24px;
+  background: rgba(255, 255, 255, .02);
+  border: 1.5px solid var(--line);
   border-radius: 50px;
-  font-size: 17px;
-  color: #ffffff;
+  font-size: 16px;
+  color: var(--text);
   outline: none;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .field input::placeholder { color: transparent; }
+.field input:hover { border-color: #3a423a; }
 .field input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(63, 174, 78, .25);
+  background: rgba(63, 174, 78, .035);
+  box-shadow: 0 0 0 4px rgba(63, 174, 78, .12);
 }
+
+/* État invalide (classe ajoutée par le JS) */
+.field input.invalid {
+  border-color: rgba(255, 154, 154, .7);
+}
+.field input.invalid:focus {
+  box-shadow: 0 0 0 4px rgba(255, 154, 154, .12);
+}
+
+/* État valide (classe ajoutée par le JS) : coche verte à droite */
+.field input.valid {
+  border-color: var(--accent);
+  padding-right: 52px;
+}
+.field input.valid + label { color: var(--accent); }
+.field::after {
+  content: "✓";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+  pointer-events: none;
+  transition: transform .2s ease;
+}
+.field:has(input.valid)::after { transform: translateY(-50%) scale(1); }
 
 /* Label : au repos, à l'intérieur du champ */
 .field label {
@@ -527,36 +653,73 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   top: 50%;
   transform: translateY(-50%);
   padding: 0 8px;
-  color: #cfd3cf;
-  font-size: 17px;
+  color: var(--muted);
+  font-size: 16px;
   pointer-events: none;
-  background: var(--surface);   /* masque le contour quand le label monte */
-  transition: top .18s ease, transform .18s ease, color .18s ease;
+  background: transparent;   /* au repos : aucun rectangle visible dans le champ */
+  transition: top .18s ease, transform .18s ease, color .18s ease, background .18s ease;
 }
 
-/* Label : monte se poser sur le contour quand le champ est actif ou rempli */
+/* Label : monte se poser sur le contour quand le champ est actif ou rempli.
+   C'est SEULEMENT à ce moment qu'on met un fond, pour masquer proprement
+   le trait de la bordure (fond raccord avec la carte). */
 .field input:focus + label,
 .field input:not(:placeholder-shown) + label {
   top: 0;
   transform: translateY(-50%) scale(.85);
   color: var(--accent);
+  background: var(--surface);
 }
 
 .primary-button {
+  position: relative;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 10px;
   border: 0;
   border-radius: 50px;
   padding: 18px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #000000;
   background: var(--accent);
-  transition: opacity .15s ease, transform .15s ease;
+  box-shadow: 0 6px 18px rgba(60, 181, 74, .18);
+  transition: background .18s ease, transform .12s ease, box-shadow .18s ease;
 }
-.primary-button:hover { opacity: .85; transform: translateY(-2px); }
+.primary-button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(60, 181, 74, .26);
+}
+.primary-button:active { transform: translateY(0); }
+.primary-button:focus-visible {
+  outline: 3px solid rgba(63, 174, 78, .4);
+  outline-offset: 2px;
+}
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: .75;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Spinner affiché sur le bouton pendant l'envoi (classe .loading via JS) */
+.primary-button.loading { color: transparent; }
+.primary-button.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2.5px solid rgba(0, 0, 0, .35);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Pied de page */
 .site-footer {

@@ -5,13 +5,27 @@
    ===================================================================== */
 
 const params = new URLSearchParams(window.location.search);
-const nom    = params.get("nom") || "Marque";
-const pdf    = params.get("pdf");
+
+// Le PDF et le logo sont transmis via sessionStorage pour garder une URL simple
+// (ex : catalogue.html?nom=Kaiyi). On garde un repli sur l'URL au cas où.
+let stored = {};
+try { stored = JSON.parse(sessionStorage.getItem("catalogue") || "{}"); } catch (e) {}
+
+const nom  = params.get("nom") || stored.nom || "Marque";
+const pdf  = stored.pdf  || params.get("pdf");
+const logo = stored.logo || params.get("logo");
 
 const EMAIL_CONTACT = "contact@ctimotors.mg";
 
-// Titre de la marque
-document.getElementById("brandTitle").textContent = nom;
+// Logo de la marque (image seule, sans texte)
+const brandLogo = document.getElementById("brandLogo");
+brandLogo.alt = nom;
+if (logo) {
+  brandLogo.src = logo;
+  brandLogo.onerror = () => { brandLogo.onerror = null; brandLogo.style.display = "none"; };
+} else {
+  brandLogo.style.display = "none";
+}
 document.title = "Catalogue " + nom;
 
 const pdfFrame     = document.getElementById("pdfFrame");

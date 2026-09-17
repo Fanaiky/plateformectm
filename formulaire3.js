@@ -60,9 +60,22 @@ function isTelValid() {
 
 /* ---------- HELPER : bascule erreur (message + bordure rouge) ---------- */
 
+/* Tant que l'utilisateur n'a pas cliqué « Confirmer » une première fois,
+   on n'affiche AUCUNE erreur rouge (seulement la coche verte quand c'est bon).
+   Après une tentative d'envoi, la validation devient live pour guider la
+   correction. */
+let formSubmitted = false;
+
 function setFieldState(input, errEl, valid) {
-  errEl.style.display = valid ? 'none' : 'block';
-  input.classList.toggle('invalid', !valid);
+  const hasValue = input.value.trim() !== '';
+
+  // coche verte : dès qu'un champ est valide ET rempli, quel que soit le moment
+  input.classList.toggle('valid', valid && hasValue);
+
+  // erreur rouge : uniquement après une première tentative de soumission
+  const showError = formSubmitted && !valid;
+  errEl.style.display = showError ? 'block' : 'none';
+  input.classList.toggle('invalid', showError);
 }
 
 /* ---------- CHAMP NOM : masque + validation dynamique ---------- */
@@ -136,11 +149,15 @@ form.addEventListener('submit', function (e) {
   const mail = mailInput.value.trim();
   const tel  = iti.getNumber(); // numéro complet au format international, ex: +33612345678
 
+  // À partir d'ici, on autorise l'affichage des erreurs (validation live ensuite)
+  formSubmitted = true;
+
   if (!validateForm(nom, mail)) {
     return;
   }
 
   submitBtn.disabled = true;
+  submitBtn.classList.add('loading');
   successMessage.style.display = 'block';
   successMessage.style.color = '#3fae4e';
   successMessage.textContent = 'Connexion en cours...';
