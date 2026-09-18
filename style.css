@@ -24,11 +24,12 @@
   --brd-top:#000;
   --brd-4:rgba(0, 0, 0, .35);
   --brd-error:rgba(255, 154, 154, .7);
+  --brd-true:#3a423a;
   --err:#e11d2a;
   --shadow-2:rgba(19, 18, 18, 0.918);
   --shadow-3:rgba(255, 154, 154, .12);
-  --
   --shadow-true:rgba(63, 174, 78, .12);
+  --outline:rgba(63, 174, 78, .4);
 }
 
 * { box-sizing: border-box; }
@@ -612,7 +613,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 44px 36px;
-  box-shadow: 0 24px 60px var(--shadow);
+  box-shadow: 0 24px 60px var(--shadow-2);
   text-align: center;
 }
 
@@ -633,7 +634,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .field input {
   width: 100%;
   padding: 19px 24px;
-  background: rgb(255, 255, 255);
+  background: var(--bg);
   border: 1.5px solid var(--line);
   border-radius: 50px;
   font-size: 16px;
@@ -642,7 +643,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .field input::placeholder { color: transparent; }
-.field input:hover { border-color: #3a423a; }
+.field input:hover { border-color: var(--brd-true); }
 .field input:focus {
   border-color: var(--accent);
   background: var(--bg-true);
@@ -725,7 +726,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .primary-button:active { transform: translateY(0); }
 .primary-button:focus-visible {
-  outline: 3px solid rgba(63, 174, 78, .4);
+  outline: 3px solid var(--outline);
   outline-offset: 2px;
 }
 .primary-button:disabled {
