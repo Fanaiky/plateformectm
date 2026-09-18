@@ -36,10 +36,10 @@ const POLES = [
   {
     nom: "MOTO",
     marques: [
-      { nom: "Kawasaki",      logo: "images/Images myctmotors/Images myctmotors/Kawasaki.webp",     pdf: ""},
+      { nom: "Kawasaki",      logo: "images/Images myctmotors/Images myctmotors/Kawasaki. fond blancwebp.webp",     pdf: ""},
       { nom: "Royal Enfield", logo: "images/Images myctmotors/Images myctmotors/Poyal Enfield.webp", pdf: ""},
       { nom: "Kymco",         logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",        pdf: ""},
-      { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin.webp",       pdf: ""},
+      { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin clair.webp",       pdf: ""},
       { nom: "Motomorini",    logo: "images/Images myctmotors/Images myctmotors/Motomorini.webp",   pdf: ""},
       { nom: "Hero",          logo: "images/Images myctmotors/Images myctmotors/Hero.webp",         pdf: ""}
     ]
@@ -48,15 +48,15 @@ const POLES = [
     nom: "QUAD & SSV",
     marques: [
       { nom: "T Motor", logo: "images/Images myctmotors/Images myctmotors/Tmotor.webp",  pdf: ""},
-      { nom: "Polaris", logo: "images/Images myctmotors/Images myctmotors/Polaris.webp", pdf: ""},
+      { nom: "Polaris", logo: "images/Images myctmotors/Images myctmotors/Polaris noir.webp", pdf: ""},
       { nom: "Kymco",   logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",   pdf: ""}
     ]
   },
   {
     nom: "TRICYCLE",
     marques: [
-      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp", pdf: ""},
-      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio.webp", pdf: ""}
+      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", pdf: ""},
+      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: ""}
     ]
   }
 ];
