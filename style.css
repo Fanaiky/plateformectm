@@ -1,7 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg: #FFFFFF;         /* fond noir (comme le logo) */
+  --bg: #FFFFFF;
+  --bg-2:linear-gradient(145deg, #ffffff, #f2f4f2);
+  --bg-3:rgba(255, 154, 154, .16);
+  --bg-4: #222 ; 
+  --bg-5: rgba(0, 0, 0, .12);  
+  --bg-6:#525659;     /* fond noir (comme le logo) */
   --surface: #0d0f0d;    /* cartes / barre / pied de page */
   --surface-2: #d3cdcd8e;
   --line: #232823;       /* bordures discrètes */
@@ -10,6 +15,8 @@
   --accent: #3cb54a;     /* vert vif du logo CT motors */
   --accent-dark: #2b8f38;
   --danger: #ff6b6b;
+  --brd:#333;
+  --err:#e11d2a;
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +31,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;               /* pas de défilement horizontal parasite */
   background:
-    radial-gradient(circle at 50% -10%, #fff 0, transparent 35%),
+    radial-gradient(circle at 50% -10%, var(--bg) 0, transparent 35%),
     var(--bg);
   color: var(--text);
   font-family: Inter, Arial, sans-serif;
@@ -59,12 +66,12 @@ button { cursor: pointer; }
 }
 
 .iti__country-list {
-  background-color: #111;
+  background-color: var(--text);
   color: #f5ede1;
-  border: 1px solid #333;
+  border: 1px solid var(--brd);
 }
 .iti__country-list .iti__country:hover {
-  background-color: #222;
+  background-color: var(--bg-4);
 }
 
 .field label[for="tel"] {
@@ -77,8 +84,8 @@ button { cursor: pointer; }
 .field .iti__search-input {
   width: 100%;
   padding: 10px 14px;
-  background-color: #111;
-  border: 1px solid #333;
+  background-color: var(--surface);
+  border: 1px solid var(--brd);
   border-radius: 8px;
   font-size: 14px;
   color: #f5ede1;
@@ -116,7 +123,7 @@ button { cursor: pointer; }
 }
 
 .error {
-    color: #ff9a9a;              /* rouge adouci, moins agressif sur fond sombre */
+    color: var(--error);              /* rouge adouci, moins agressif sur fond sombre */
     font-size: 13px;
     line-height: 1.4;
     text-align: left;
@@ -131,8 +138,8 @@ button { cursor: pointer; }
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: rgba(255, 154, 154, .16);
-    color: #ff9a9a;
+    background: var(--bg-3);
+    color: var(--error);
     font-size: 11px;
     font-weight: 700;
     line-height: 16px;
@@ -226,20 +233,20 @@ button { cursor: pointer; }
 
 /* Bouton Déconnexion (barre du haut) */
 .logout-button {
-  border: 1px solid #e11d2a;
+  border: 1px solid var(--err);
   border-radius: 999px;
   padding: 9px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: #e11d2a;
+  color: var(--err);
   background: transparent;
   text-decoration: none;
   transition: .2s;
 }
 .logout-button:hover {
   color: #ffffff;
-  background: #e11d2a;
-  border-color: #e11d2a;
+  background: var(--err);
+  border-color: var(--err);
 }
 
 main {
@@ -297,7 +304,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .pole-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   transform: scale(1.015);
 }
 .pole-button:active { transform: scale(.99); }
@@ -323,7 +330,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .back-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   border-color: var(--accent);
 }
 
@@ -345,7 +352,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   min-height: 130px;
   border: 1px solid #e2e6e2;
   border-radius: 20px;
-  background: linear-gradient(145deg, #ffffff, #f2f4f2);
+  background: var(--bg-2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -358,7 +365,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .brand-card:hover {
   border-color: var(--accent);
   transform: translateY(-3px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .12);
+  box-shadow: 0 10px 26px var(--bg-5);
 }
 
 .brand-logo {
@@ -398,7 +405,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .download-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
 }
 
 /* ===== Page d'affichage du catalogue PDF ===== */
@@ -459,8 +466,8 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   border: 1px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
-  background: #525659;            /* gris neutre du lecteur PDF : évite le flash blanc */
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+  background: var(--bg-6);            /* gris neutre du lecteur PDF : évite le flash blanc */
+  box-shadow: 0 18px 44px var(--bg-5);
 }
 .pdf-frame {
   display: block;
@@ -540,7 +547,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   padding: 0 14px;
   border-radius: 999px;
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   text-decoration: none;
   font-weight: 700;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
@@ -614,7 +621,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .field input {
   width: 100%;
   padding: 19px 24px;
-  background: rgb(255, 255, 255);
+  background: var(--bg);
   border: 1.5px solid var(--line);
   border-radius: 50px;
   font-size: 16px;
@@ -737,7 +744,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .site-footer {
   border-top: 1px solid #e2e6e2;
   padding: 55px 5vw 30px;
-  background: #f5f7f5;
+  background: var(--bg);
   color: var(--text);
 }
 
