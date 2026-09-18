@@ -1,15 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg: #FFFFFF;         /* fond noir (comme le logo) */
+  --bg: #FFFFFF;
+  --bg-2:linear-gradient(145deg, #ffffff, #f2f4f2);
+  --bg-3:rgba(255, 154, 154, .16);
+  --bg-4: #222 ; 
+  --bg-5: rgba(0, 0, 0, .12);  
+  --bg-6:#525659;
+  --bg-7:#ffffff00;
+  --bg-8:#f5f7f5;  
+  --bg-true: rgba(63, 174, 78, .035);   /* fond noir (comme le logo) */
   --surface: #0d0f0d;    /* cartes / barre / pied de page */
   --surface-2: #d3cdcd8e;
   --line: #232823;       /* bordures discrètes */
-  --text: #000;       /* texte blanc cassé */
+  --text: #000;
+  --text-2:#888;       /* texte blanc cassé */
   --muted: #9aa39c;      /* texte secondaire */
   --accent: #3cb54a;     /* vert vif du logo CT motors */
   --accent-dark: #2b8f38;
   --danger: #ff6b6b;
+  --brd:#333;
+  --brd-3:#e2e6e2;
+  --brd-top:#000;
+  --brd-4:rgba(0, 0, 0, .35);
+  --brd-error:rgba(255, 154, 154, .7);
+  --err:#e11d2a;
+  --shadow-2:rgba(19, 18, 18, 0.918);
+  --shadow-3:rgba(255, 154, 154, .12);
+  --
+  --shadow-true:rgba(63, 174, 78, .12);
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +43,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;               /* pas de défilement horizontal parasite */
   background:
-    radial-gradient(circle at 50% -10%, #fff 0, transparent 35%),
+    radial-gradient(circle at 50% -10%, var(--bg) 0, transparent 35%),
     var(--bg);
   color: var(--text);
   font-family: Inter, Arial, sans-serif;
@@ -59,12 +78,12 @@ button { cursor: pointer; }
 }
 
 .iti__country-list {
-  background-color: #111;
-  color: #f5ede1;
-  border: 1px solid #333;
+  background-color: var(--bg-4);
+  color: var(--text);
+  border: 1px solid var(--brd);
 }
 .iti__country-list .iti__country:hover {
-  background-color: #222;
+  background-color: var(--bg-4);
 }
 
 .field label[for="tel"] {
@@ -77,15 +96,15 @@ button { cursor: pointer; }
 .field .iti__search-input {
   width: 100%;
   padding: 10px 14px;
-  background-color: #111;
-  border: 1px solid #333;
+  background-color: var(--bg-4);
+  border: 1px solid var(--brd);
   border-radius: 8px;
   font-size: 14px;
-  color: #f5ede1;
+  color: var(--text);
 }
 
 .field .iti__search-input::placeholder {
-  color: #888;
+  color: var(--text-2);
 }
 
 .field .iti__search-input:focus {
@@ -96,8 +115,8 @@ button { cursor: pointer; }
 
 /* Le conteneur du menu déroulant lui-même en thème sombre */
 .iti__dropdown-content {
-  background-color: #111;
-  border: 1px solid #333;
+  background-color: var(--bg-4);
+  border: 1px solid var(--brd);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -116,7 +135,7 @@ button { cursor: pointer; }
 }
 
 .error {
-    color: #ff9a9a;              /* rouge adouci, moins agressif sur fond sombre */
+    color: var(--error);              /* rouge adouci, moins agressif sur fond sombre */
     font-size: 13px;
     line-height: 1.4;
     text-align: left;
@@ -131,8 +150,8 @@ button { cursor: pointer; }
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: rgba(255, 154, 154, .16);
-    color: #ff9a9a;
+    background: var(--bg-3);
+    color: var(--error);
     font-size: 11px;
     font-weight: 700;
     line-height: 16px;
@@ -226,20 +245,20 @@ button { cursor: pointer; }
 
 /* Bouton Déconnexion (barre du haut) */
 .logout-button {
-  border: 1px solid #e11d2a;
+  border: 1px solid var(--err);
   border-radius: 999px;
   padding: 9px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: #e11d2a;
+  color: var(--err);
   background: transparent;
   text-decoration: none;
   transition: .2s;
 }
 .logout-button:hover {
   color: #ffffff;
-  background: #e11d2a;
-  border-color: #e11d2a;
+  background: var(--err);
+  border-color: var(--err);
 }
 
 main {
@@ -297,7 +316,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .pole-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   transform: scale(1.015);
 }
 .pole-button:active { transform: scale(.99); }
@@ -343,9 +362,9 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 
 .brand-card {
   min-height: 130px;
-  border: 1px solid #e2e6e2;
+  border: 1px solid var(--brd);
   border-radius: 20px;
-  background: linear-gradient(145deg, #ffffff, #f2f4f2);
+  background: var(--bg-2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -358,7 +377,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .brand-card:hover {
   border-color: var(--accent);
   transform: translateY(-3px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .12);
+  box-shadow: 0 10px 26px var(--bg-5);
 }
 
 .brand-logo {
@@ -366,7 +385,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   max-width: 130px;
   height: 66px;
   object-fit: contain;
-  background: #ffffff00;      /* fond clair pour que tout logo reste visible */
+  background: var(--bg-7);      /* fond clair pour que tout logo reste visible */
   border-radius: 12px;
   padding: 8px 12px;
 }
@@ -398,7 +417,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .download-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
 }
 
 /* ===== Page d'affichage du catalogue PDF ===== */
@@ -427,13 +446,13 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .pill-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   transform: translateY(-2px);
 }
 /* Variante pleine (bouton "Envoyer le suivi") */
 .pill-button-fill {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   font-weight: 700;
 }
 .pill-button-fill:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
@@ -459,8 +478,8 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   border: 1px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
-  background: #525659;            /* gris neutre du lecteur PDF : évite le flash blanc */
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+  background: var(--bg-6);            /* gris neutre du lecteur PDF : évite le flash blanc */
+  box-shadow: 0 18px 44px var(--shadow);
 }
 .pdf-frame {
   display: block;
@@ -540,10 +559,10 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   padding: 0 14px;
   border-radius: 999px;
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   text-decoration: none;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  box-shadow: 0 6px 18px var(--shadow);
   transition: transform .2s ease, box-shadow .2s ease, gap .2s ease;
 }
 .download-fab-icon { font-size: 22px; line-height: 1; }
@@ -559,7 +578,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .download-fab:hover {
   transform: scale(1.12);
   gap: 8px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .55);
+  box-shadow: 0 10px 26px var(--shadow);
 }
 .download-fab:hover .download-fab-text {
   max-width: 160px;
@@ -593,7 +612,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 44px 36px;
-  box-shadow: 0 24px 60px rgba(19, 18, 18, 0.918);
+  box-shadow: 0 24px 60px var(--shadow);
   text-align: center;
 }
 
@@ -626,16 +645,16 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .field input:hover { border-color: #3a423a; }
 .field input:focus {
   border-color: var(--accent);
-  background: rgba(63, 174, 78, .035);
-  box-shadow: 0 0 0 4px rgba(63, 174, 78, .12);
+  background: var(--bg-true);
+  box-shadow: 0 0 0 4px var(--shadow-true);
 }
 
 /* État invalide (classe ajoutée par le JS) */
 .field input.invalid {
-  border-color: rgba(255, 154, 154, .7);
+  border-color: var(--brd-error);
 }
 .field input.invalid:focus {
-  box-shadow: 0 0 0 4px rgba(255, 154, 154, .12);
+  box-shadow: 0 0 0 4px var(--shadow-3);
 }
 
 /* État valide (classe ajoutée par le JS) : coche verte à droite */
@@ -694,15 +713,15 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #000000;
+  color: var(--text);
   background: var(--accent);
-  box-shadow: 0 6px 18px rgba(60, 181, 74, .18);
+  box-shadow: 0 6px 18px var(--shadow);
   transition: background .18s ease, transform .12s ease, box-shadow .18s ease;
 }
 .primary-button:hover {
   background: var(--accent-dark);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(60, 181, 74, .26);
+  box-shadow: 0 10px 24px var(--shadow-2);
 }
 .primary-button:active { transform: translateY(0); }
 .primary-button:focus-visible {
@@ -726,8 +745,8 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   width: 20px;
   height: 20px;
   margin: -10px 0 0 -10px;
-  border: 2.5px solid rgba(0, 0, 0, .35);
-  border-top-color: #000;
+  border: 2.5px solid var(--brd-4);
+  border-top-color: var(--brd-top);
   border-radius: 50%;
   animation: spin .6s linear infinite;
 }
@@ -735,9 +754,9 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 
 /* Pied de page */
 .site-footer {
-  border-top: 1px solid #e2e6e2;
+  border-top: 1px solid var(--brd-3);
   padding: 55px 5vw 30px;
-  background: #f5f7f5;
+  background: var(--bg-8);
   color: var(--text);
 }
 
@@ -765,12 +784,12 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .footer-col p {
   margin: 0;
-  color: #4a544c;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.8;
 }
 .footer-col a {
-  color: #4a544c;
+  color: var(--text-secondary);
   text-decoration: none;
 }
 .footer-col a:hover { color: var(--accent); }
@@ -779,8 +798,8 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   width: min(1100px, 90%);
   margin: 40px auto 0;
   padding-top: 22px;
-  border-top: 1px solid #e2e6e2;
-  color: #6b746d;
+  border-top: 1px solid var(--brd-3);
+  color: var(--text-secondary);
   font-size: 12px;
   letter-spacing: .04em;
   text-align: center;
