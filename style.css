@@ -93,8 +93,14 @@ button { cursor: pointer; }
   left: 4px;
 }
 
-.iti__selected-flag {
-  background-color: transparent;
+.iti__selected-flag,
+.iti__selected-flag:hover,
+.iti__selected-flag:focus,
+.iti__selected-flag:active,
+.iti--allow-dropdown .iti__selected-flag:hover,
+.iti--allow-dropdown .iti__selected-flag:focus {
+  background-color: transparent !important;   /* supprime le carré gris derrière le drapeau */
+  outline: none;
 }
 
 .iti__country-list {
@@ -133,13 +139,17 @@ button { cursor: pointer; }
   box-shadow: none;
 }
 
-/* Le conteneur du menu déroulant lui-même en thème sombre */
+/* Le conteneur du menu déroulant en thème clair */
 .iti__dropdown-content {
   background-color: var(--bg-4);
   border: 1px solid var(--brd);
   border-radius: 10px;
   overflow: hidden;
+  box-shadow: 0 12px 32px rgba(31, 41, 33, 0.12);
+  width: max-content;
+  max-width: min(340px, 92vw);   /* ne dépasse jamais l'écran */
 }
+.iti__search-input { width: 100% !important; }
 
 /* Flottement du label "Téléphone" : on reprend EXACTEMENT le mécanisme
    utilisé pour les autres champs (scale + translateY), juste déclenché
@@ -151,7 +161,7 @@ button { cursor: pointer; }
   top: 0;
   transform: translateY(-50%) scale(.85);
   color: var(--accent);
-  background: var(--surface);
+  background: #ffffff;
 }
 
 .error {
@@ -384,7 +394,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 }
 .back-button:hover {
   background: var(--accent);
-  color: #000000;
+  color: var(--text);
   border-color: var(--accent);
 }
 
@@ -651,8 +661,8 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 
 .auth-card {
   width: min(430px, 100%);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  background: #ffffff;
+  border: 1px solid #e2e6e2;
   border-radius: 24px;
   padding: 44px 36px;
   box-shadow: 0 24px 60px var(--shadow-2);
@@ -663,7 +673,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 
 .auth-title { font-size: clamp(26px, 4vw, 34px); margin-bottom: 10px; }
 .auth-subtitle {
-  color: var(--text);
+  color: #5a635c;
   font-size: 14px;
   line-height: 1.6;
   margin: 0 0 30px;
@@ -742,7 +752,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   top: 0;
   transform: translateY(-50%) scale(.85);
   color: var(--accent);
-  background: var(--surface);
+  background: #ffffff;
 }
 
 .primary-button {
