@@ -181,6 +181,77 @@ const SUIVI = (function () {
     });
   }
 
+  // Construit l'e-mail HTML d'une demande de test drive (carte CT Motors)
+  function construireHTMLTestDrive(infos) {
+    const ligne = (label, valeur) =>
+      '<tr>' +
+        '<td style="padding:6px 0;color:#7a857e;width:150px;">' + html(label) + '</td>' +
+        '<td style="padding:6px 0;color:#1c2620;">' + html(valeur) + '</td>' +
+      '</tr>';
+
+    const commentaire = infos.commentaire
+      ? '<h3 style="margin:22px 0 6px;font-size:13px;letter-spacing:2px;color:#3cb54a;text-transform:uppercase;">Commentaire</h3>' +
+        '<p style="margin:0;font-size:15px;color:#1c2620;white-space:pre-wrap;">' + html(infos.commentaire) + '</p>'
+      : '';
+
+    return '' +
+    '<div style="margin:0;padding:24px;background:#f4f6f5;font-family:Arial,Helvetica,sans-serif;">' +
+      '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5e9e6;">' +
+        '<div style="background:#0d0f0d;padding:22px 26px;">' +
+          '<div style="color:#3cb54a;font-weight:700;letter-spacing:3px;font-size:14px;">CT MOTORS</div>' +
+          '<div style="color:#ffffff;font-size:20px;margin-top:6px;">Nouvelle demande de test drive</div>' +
+        '</div>' +
+        '<div style="padding:26px;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+            ligne('Nom', infos.nom) +
+            ligne('Prénom', infos.prenom) +
+            ligne('Téléphone', infos.tel) +
+            ligne('E-mail', infos.mail) +
+            ligne('Véhicule actuel', infos.vehiculeActuel) +
+            ligne('Véhicule souhaité', infos.vehiculeSouhaite) +
+            ligne('Date souhaitée', infos.date) +
+            ligne('Créneau souhaité', infos.creneau) +
+          '</table>' +
+          commentaire +
+        '</div>' +
+        '<div style="padding:14px 26px;background:#f0f2f0;color:#98a29b;font-size:12px;">' +
+          'Demande envoyée automatiquement depuis le catalogue en ligne CT Motors.' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // Envoie une demande de test drive par e-mail (réutilise EmailJS / CONFIG).
+  // Le véhicule souhaité est associé automatiquement à la demande par l'appelant.
+  function envoyerTestDrive(infos) {
+    infos = infos || {};
+    const nomComplet = [infos.prenom, infos.nom].filter(Boolean).join(" ").trim();
+    const sujet = "Demande de test drive - " +
+      (infos.vehiculeSouhaite || "CT Motors") +
+      (nomComplet ? " (" + nomComplet + ")" : "");
+
+    return fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method:    "POST",
+      headers:   { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        service_id:  CONFIG.SERVICE_ID,
+        template_id: CONFIG.TEMPLATE_ID,
+        user_id:     CONFIG.PUBLIC_KEY,
+        template_params: {
+          sujet:        sujet,
+          nom:          nomComplet || infos.nom || "-",
+          tel:          infos.tel || "-",
+          mail:         infos.mail || "-",
+          catalogue:    infos.vehiculeSouhaite || "-",
+          pdf:          "-",
+          message_html: construireHTMLTestDrive(infos),
+          destinataire: CONFIG.EMAIL_DEST
+        }
+      })
+    });
+  }
+
   // Vide l'historique (nouvelle visite)
   function reinitialiser() { localStorage.removeItem(CLE); }
 
@@ -192,6 +263,7 @@ const SUIVI = (function () {
     construireTexte,
     construireHTML,
     envoyer,
+    envoyerTestDrive,
     reinitialiser,
     charger
   };

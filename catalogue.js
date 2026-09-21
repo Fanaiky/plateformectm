@@ -49,7 +49,6 @@ document.title = "Catalogue " + nom;
 
 const pdfFrame     = document.getElementById("pdfFrame");
 const downloadBtn  = document.getElementById("downloadBtn");
-const testDriveBtn = document.getElementById("testDriveBtn");
 const rdvBtn       = document.getElementById("rdvBtn");
 const noPdf        = document.getElementById("noPdf");
 const ctLoader     = document.getElementById("ctLoader");
@@ -67,15 +66,15 @@ function nomDuPdf(url) {
   }
 }
 
-// Boutons "Test drive" / "Rendez-vous" -> email pré-rempli avec la marque
-testDriveBtn.href = "mailto:" + EMAIL_CONTACT +
-  "?subject=" + encodeURIComponent("Demande de test drive - " + nom);
+// Véhicule en cours de consultation : partagé avec le formulaire de test drive
+// (test-drive.js) pour l'associer automatiquement à la demande.
+window.CATALOGUE_NOM = nom;
+
+// Le bouton "Test drive" ouvre le formulaire dédié (voir test-drive.js).
+// "Rendez-vous" reste un e-mail pré-rempli avec la marque.
 rdvBtn.href = "mailto:" + EMAIL_CONTACT +
   "?subject=" + encodeURIComponent("Demande de rendez-vous - " + nom);
 
-testDriveBtn.addEventListener("click", () => {
-  window.SUIVI && SUIVI.ajouterAction("Test drive demandé - " + nom);
-});
 rdvBtn.addEventListener("click", () => {
   window.SUIVI && SUIVI.ajouterAction("Rendez-vous demandé - " + nom);
 });
