@@ -7,25 +7,8 @@
   <link rel="icon" type="image/png" href="images/Logo-%20CTmotors%20fond-blanc.png">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
-  <script src="loader.js"></script>
 </head>
 <body>
-  <!-- Écran de chargement (splash) affiché à l'ouverture de la page -->
-  <div class="ct-loader ct-loader--fixed" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
-    <div class="ct-loader__stage">
-      <div class="ct-loader__orbit">
-        <span class="ct-loader__hex" aria-hidden="true"></span>
-        <span class="ct-loader__dash" aria-hidden="true"></span>
-        <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <div class="ct-loader__badge">
-          <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
-        </div>
-      </div>
-      <p class="ct-loader__title">Chargement…</p>
-      <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="brand">
       <a class="brand-link" href="liste-pole.html" title="Accueil">
@@ -71,13 +54,20 @@
       </div>
       <div class="footer-col">
         <h3>Adresse</h3>
-        <p>ANDRAHARO<br>Madagascar</p>
+        <div class="footer-map">
+          <iframe
+            src="https://www.google.com/maps?q=CT+Motors,+Rue+Docteur+Joseph+Raseta,+Antananarivo,+Madagascar&output=embed"
+            title="Localisation de CT Motors"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
       <div class="footer-col">
         <h3>Contact</h3>
         <p>
-          Tél : <a href="tel:+261000000000">+261 00 000 00 00</a><br>
-          Email : <a href="mailto:contact@ctimotors.mg">contact@ctimotors.mg</a>
+          Tél : <a href="tel:0202332052">020 23 320 52</a><br>
+          <a href="https://ctmotors.mg/contact-ctmotors/" class="contact">Contactez-nous</a>    
+
         </p>
       </div>
     </div>
