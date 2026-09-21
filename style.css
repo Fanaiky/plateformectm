@@ -31,6 +31,10 @@
   --shadow-3:rgba(255, 154, 154, .12);
   --shadow-true:rgba(63, 174, 78, .12);
   --outline:rgba(63, 174, 78, .4);
+  --card: #ffffff;            /* carte de connexion (thème clair) */
+  --card-line: #e2e6e2;
+  --card-text-2: #5a635c;
+  --card-hover: #b3bcb5;
 }
 
 [data-theme="dark"] {
@@ -50,6 +54,10 @@
   --brd-top: #455045;
   --brd-4: rgba(0, 0, 0, .55);
   --shadow-2: rgba(0, 0, 0, .5);
+  --card: #1b211b;
+  --card-line: #313b31;
+  --card-text-2: #aab4aa;
+  --card-hover: #5a675a;
 }
 
 * { box-sizing: border-box; }
@@ -104,13 +112,16 @@ button { cursor: pointer; }
   outline: none;
 }
 
+/* Indicatif affiché dans le champ (ex. +261) : couleur du thème */
+.iti__selected-dial-code { color: var(--text); }
+
 .iti__country-list {
-  background-color: var(--bg-4);
+  background-color: var(--card);
   color: var(--text);
-  border: 1px solid var(--brd);
+  border: 1px solid var(--card-line);
 }
 .iti__country-list .iti__country:hover {
-  background-color: var(--bg-4);
+  background-color: color-mix(in srgb, var(--accent) 14%, var(--card));
 }
 
 .field label[for="tel"] {
@@ -123,15 +134,15 @@ button { cursor: pointer; }
 .field .iti__search-input {
   width: 100%;
   padding: 10px 14px;
-  background-color: var(--bg-4);
-  border: 1px solid var(--brd);
+  background-color: var(--card);
+  border: 1px solid var(--card-line);
   border-radius: 8px;
   font-size: 14px;
   color: var(--text);
 }
 
 .field .iti__search-input::placeholder {
-  color: var(--text-2);
+  color: var(--muted);
 }
 
 .field .iti__search-input:focus {
@@ -140,13 +151,13 @@ button { cursor: pointer; }
   box-shadow: none;
 }
 
-/* Le conteneur du menu déroulant en thème clair */
+/* Le conteneur du menu déroulant (s'adapte au thème) */
 .iti__dropdown-content {
-  background-color: var(--bg-4);
-  border: 1px solid var(--brd);
+  background-color: var(--card);
+  border: 1px solid var(--card-line);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(31, 41, 33, 0.12);
+  box-shadow: 0 12px 32px var(--shadow-2);
   width: max-content;
   max-width: min(340px, 92vw);   /* ne dépasse jamais l'écran */
 }
@@ -687,8 +698,8 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .field input {
   width: 100%;
   padding: 19px 24px;
-  background: var(--bg);
-  border: 1.5px solid var(--line);
+  background: var(--card);
+  border: 1.5px solid var(--card-line);
   border-radius: 50px;
   font-size: 16px;
   color: var(--text);
@@ -696,7 +707,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .field input::placeholder { color: transparent; }
-.field input:hover { border-color: var(--brd-true); }
+.field input:hover { border-color: var(--card-hover); }
 .field input:focus {
   border-color: var(--accent);
   background: var(--bg-true);
@@ -885,4 +896,196 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 
 .titre-vert {
     color: var(--accent);
+}
+
+/* =====================================================================
+   ÉCRAN DE CHARGEMENT (loader) — thème clair/sombre, accessible
+   Utilisé : superposé à la zone PDF (.pdf-frame-wrap) le temps du chargement,
+   ou en plein écran (page de démonstration chargement.html).
+   ===================================================================== */
+:root  { --loader-track: rgba(0, 0, 0, .08); --loader-card: #ffffff; }
+[data-theme="dark"] { --loader-track: rgba(255, 255, 255, .12); --loader-card: #171c17; }
+
+.ct-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--accent) 8%, var(--bg)) 0, var(--bg) 55%);
+  transition: opacity .45s ease, visibility .45s ease;
+}
+/* Variante plein écran (page de démo ou splash global) */
+.ct-loader--fixed { position: fixed; }
+/* État masqué : fondu de sortie puis retrait */
+.ct-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.ct-loader__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+}
+
+/* --- Composition géométrique animée autour du logo --- */
+.ct-loader__orbit {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+}
+/* Chaque couche géométrique est centrée par-dessus les autres */
+.ct-loader__orbit > .ct-loader__hex,
+.ct-loader__orbit > .ct-loader__dash,
+.ct-loader__orbit > .ct-loader__sat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+/* Hexagone en contour, rotation lente */
+.ct-loader__hex {
+  width: 170px;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  animation: ct-spin-slow 9s linear infinite;
+}
+.ct-loader__hex::after {           /* évide le centre -> effet contour */
+  content: "";
+  position: absolute;
+  inset: 5px;
+  clip-path: inherit;
+  background: var(--bg);
+}
+
+/* Cercle pointillé, contre-rotation */
+.ct-loader__dash {
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  border: 3px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: ct-spin-rev 7s linear infinite;
+}
+
+/* Satellites géométriques (carré, cercle, triangle, losange) en orbite */
+.ct-loader__sat {
+  width: 190px;
+  height: 190px;
+  animation: ct-spin 3.6s linear infinite;
+}
+.ct-loader__sat i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: var(--accent);
+  border-radius: 3px;                       /* carré arrondi */
+}
+.ct-loader__sat i:nth-child(1) { top: 0;    left: 50%; transform: translateX(-50%); }
+.ct-loader__sat i:nth-child(2) { right: 0;  top: 50%;  transform: translateY(-50%);
+  border-radius: 50%; }                      /* cercle */
+.ct-loader__sat i:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%);
+  border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }  /* triangle */
+.ct-loader__sat i:nth-child(4) { left: 0;   top: 50%;  transform: translateY(-50%);
+  border-radius: 2px; rotate: 45deg; }       /* losange */
+
+/* Pastille centrale avec le logo */
+.ct-loader__badge {
+  position: relative;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--loader-card);
+  border: 1px solid var(--brd-3);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+  animation: ct-pulse 1.8s ease-in-out infinite;
+}
+.ct-loader__logo {
+  width: 70px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Titre avec effet de brillance (shimmer) qui balaye le texte */
+.ct-loader__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg,
+    var(--muted) 20%, var(--accent) 50%, var(--muted) 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  animation: ct-shimmer 2.4s linear infinite;
+}
+
+/* Barre de progression indéterminée */
+.ct-loader__bar {
+  width: min(300px, 72vw);
+  height: 6px;
+  border-radius: 999px;
+  background: var(--loader-track);
+  overflow: hidden;
+}
+.ct-loader__bar span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: translateX(-120%);
+  animation: ct-slide 1.5s cubic-bezier(.65, .05, .36, 1) infinite;
+}
+
+.ct-loader__hint {
+  margin: -8px 0 0;
+  max-width: 320px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@keyframes ct-spin      { to { transform: rotate(360deg); } }
+@keyframes ct-spin-slow { from { rotate: 0deg; }   to { rotate: 360deg; } }
+@keyframes ct-spin-rev  { from { rotate: 0deg; }   to { rotate: -360deg; } }
+@keyframes ct-pulse  { 0%, 100% { transform: scale(1);   box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+                       50%      { transform: scale(1.05); box-shadow: 0 14px 36px rgba(60,181,74,.28); } }
+@keyframes ct-shimmer{ from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes ct-slide  { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+
+/* Accessibilité : respect de la préférence "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+  .ct-loader__hex,
+  .ct-loader__dash,
+  .ct-loader__sat,
+  .ct-loader__badge,
+  .ct-loader__title { animation: none; }
+  .ct-loader__title { color: var(--accent); }
+  .ct-loader__bar span {
+    width: 100%;
+    transform: none;
+    animation: ct-fade 1.2s ease-in-out infinite;
+  }
+  @keyframes ct-fade { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+}
+
+@media (max-width: 600px) {
+  .ct-loader__orbit { width: 160px; height: 160px; }
+  .ct-loader__hex   { width: 144px; }
+  .ct-loader__dash  { width: 116px; height: 116px; }
+  .ct-loader__sat   { width: 160px; height: 160px; }
+  .ct-loader__badge { width: 86px;  height: 86px; }
+  .ct-loader__logo  { width: 58px; }
 }

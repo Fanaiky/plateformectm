@@ -52,6 +52,12 @@ const downloadBtn  = document.getElementById("downloadBtn");
 const testDriveBtn = document.getElementById("testDriveBtn");
 const rdvBtn       = document.getElementById("rdvBtn");
 const noPdf        = document.getElementById("noPdf");
+const ctLoader     = document.getElementById("ctLoader");
+
+// Masque l'écran de chargement (fondu géré en CSS via .is-hidden)
+function masquerLoader() {
+  if (ctLoader) ctLoader.classList.add("is-hidden");
+}
 
 function nomDuPdf(url) {
   try {
@@ -82,6 +88,11 @@ if (pdf) {
   pdfFrame.src = pdf + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
   downloadBtn.href = pdf;
 
+  // Cacher le loader dès que le PDF est chargé ; repli de sécurité au cas où
+  // l'événement "load" de l'iframe ne se déclenche pas (visionneuse native).
+  pdfFrame.addEventListener("load", masquerLoader);
+  setTimeout(masquerLoader, 6000);
+
   window.SUIVI && SUIVI.ajouterAction("Catalogue " + nom + " ouvert");
 
   const telecharger = () => {
@@ -110,4 +121,5 @@ if (pdf) {
   pdfFrame.classList.add("hidden");
   downloadBtn.classList.add("hidden");
   noPdf.classList.remove("hidden");
+  masquerLoader();
 }
