@@ -36,27 +36,27 @@ const POLES = [
   {
     nom: "MOTO",
     marques: [
-      { nom: "Kawasaki",      logo: "images/Images myctmotors/Images myctmotors/Kawasaki. fond blancwebp.webp",     pdf: ""},
+      { nom: "Kawasaki",      logo: "images/Images myctmotors/Images myctmotors/Kawasaki. fond blancwebp.webp", logoDark: "images/Images myctmotors/Images myctmotors/Kawasaki.webp", pdf: ""},
       { nom: "Royal Enfield", logo: "images/Images myctmotors/Images myctmotors/Poyal Enfield.webp", pdf: ""},
       { nom: "Kymco",         logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",        pdf: ""},
-      { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin clair.webp",       pdf: ""},
+      { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin clair.webp", logoDark: "images/Images myctmotors/Images myctmotors/Horwin.webp", pdf: ""},
       { nom: "Motomorini",    logo: "images/Images myctmotors/Images myctmotors/Motomorini.webp",   pdf: ""},
-      { nom: "Hero",          logo: "images/Images myctmotors/Images myctmotors/Hero.webp",         pdf: ""}
+      { nom: "Hero",          logo: "images/Images myctmotors/Images myctmotors/Hero.webp", logoDark: "images/Images myctmotors/Images myctmotors/Hero.webp", pdf: ""}
     ]
   },
   {
     nom: "QUAD & SSV",
     marques: [
       { nom: "T Motor", logo: "images/Images myctmotors/Images myctmotors/Tmotor.webp",  pdf: ""},
-      { nom: "Polaris", logo: "images/Images myctmotors/Images myctmotors/Polaris noir.webp", pdf: ""},
+      { nom: "Polaris", logo: "images/Images myctmotors/Images myctmotors/Polaris noir.webp", logoDark: "images/Images myctmotors/Images myctmotors/Polaris.webp", pdf: ""},
       { nom: "Kymco",   logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",   pdf: ""}
     ]
   },
   {
     nom: "TRICYCLE",
     marques: [
-      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", pdf: ""},
-      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: ""}
+      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", logoDark: "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp", pdf: ""},
+      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio.webp", logoDark: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: ""}
     ]
   }
 ];
@@ -106,6 +106,18 @@ function afficherMarques(pole) {
     logo.className = "brand-logo";
     logo.src = logoMarque;
     logo.alt = nomMarque;
+    if (typeof marque === "object" && marque.logoDark) {
+      logo.dataset.themeLogoLight = logoMarque;
+      logo.dataset.themeLogoDark = marque.logoDark;
+      logo.src = document.documentElement.dataset.theme === "dark"
+        ? marque.logoDark
+        : logoMarque;
+      document.addEventListener("ctmotors-theme-change", () => {
+        logo.src = document.documentElement.dataset.theme === "dark"
+          ? logo.dataset.themeLogoDark
+          : logo.dataset.themeLogoLight;
+      });
+    }
     logo.onerror = () => { logo.onerror = null; logo.src = LOGO_PAR_DEFAUT; };
 
     // Nom de la marque sous le logo

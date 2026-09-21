@@ -22,6 +22,25 @@ const brandLogo = document.getElementById("brandLogo");
 brandLogo.alt = nom;
 if (logo) {
   brandLogo.src = logo;
+  if (nom === "Polaris") {
+    brandLogo.dataset.themeLogoLight = "images/Images myctmotors/Images myctmotors/Polaris noir.webp";
+    brandLogo.dataset.themeLogoDark = "images/Images myctmotors/Images myctmotors/Polaris.webp";
+  } else if (nom === "Toyomax") {
+    brandLogo.dataset.themeLogoLight = "images/Images myctmotors/Images myctmotors/Toyomax.webp";
+    brandLogo.dataset.themeLogoDark = "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp";
+  } else if (nom === "Kawasaki") {
+    brandLogo.dataset.themeLogoLight = "images/Images myctmotors/Images myctmotors/Kawasaki. fond blancwebp.webp";
+    brandLogo.dataset.themeLogoDark = "images/Images myctmotors/Images myctmotors/Kawasaki.webp";
+  } else if (nom === "Horwin") {
+    brandLogo.dataset.themeLogoLight = "images/Images myctmotors/Images myctmotors/Horwin clair.webp";
+    brandLogo.dataset.themeLogoDark = "images/Images myctmotors/Images myctmotors/Horwin.webp";
+  } else if (nom === "Hero") {
+    brandLogo.dataset.themeLogoLight = "images/Images myctmotors/Images myctmotors/Hero.webp";
+    brandLogo.dataset.themeLogoDark = "images/Images myctmotors/Images myctmotors/Hero.webp";
+  } else if (nom === "Piaggio") {
+    brandLogo.dataset.themeLogoLight = "images/Images myctmotors/Images myctmotors/Piaggio.webp";
+    brandLogo.dataset.themeLogoDark = "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp";
+  }
   brandLogo.onerror = () => { brandLogo.onerror = null; brandLogo.style.display = "none"; };
 } else {
   brandLogo.style.display = "none";

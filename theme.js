@@ -8,12 +8,14 @@
 
   function updateLogos() {
     const isDark = document.documentElement.dataset.theme === "dark";
-    const logoPath = isDark
-      ? "images/Logo CTmotors Fond Noir.webp"
-      : "images/Logo CTmotors Fond Blanc.webp";
 
     document.querySelectorAll("[data-theme-logo]").forEach(function (logo) {
-      logo.src = logoPath;
+      logo.src = isDark
+        ? "images/Logo CTmotors Fond Noir.webp"
+        : "images/Logo CTmotors Fond Blanc.webp";
+    });
+    document.querySelectorAll("[data-theme-logo-light]").forEach(function (logo) {
+      logo.src = isDark ? logo.dataset.themeLogoDark : logo.dataset.themeLogoLight;
     });
   }
 
@@ -35,6 +37,7 @@
       document.documentElement.dataset.theme = nextTheme;
       localStorage.setItem(storageKey, nextTheme);
       updateLogos();
+      document.dispatchEvent(new CustomEvent("ctmotors-theme-change"));
       updateButton(button);
     });
   }
