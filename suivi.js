@@ -19,9 +19,9 @@ const SUIVI = (function () {
      les actions sont suivies mais AUCUN e-mail n'est envoyé.
      ------------------------------------------------------------------- */
   const CONFIG = {
-    PUBLIC_KEY:  "Lq9qTkEIXE_ubAqxQ",   // Account > API Keys > Public Key
-    SERVICE_ID:  "service_b3h30kk",   // Email Services > Service ID (service testé avec succès)
-    TEMPLATE_ID: "template_n9mpgcg",   // Email Templates > Template ID (ex. "template_xxx")
+    PUBLIC_KEY:  "2f0qqXgwHhH-j52kU",   // Account > API Keys > Public Key
+    SERVICE_ID:  "service_hno9y8q",   // Email Services > Service ID (service testé avec succès)
+    TEMPLATE_ID: "template_bldmh2d",   // Email Templates > Template ID (ex. "template_xxx")
     EMAIL_DEST:  "fiaro.loyola.andria@gmail.com"  // adresse qui recevra les stats
   };
 
@@ -145,47 +145,40 @@ const SUIVI = (function () {
     '</div>';
   }
 
-  // Envoie le récapitulatif par e-mail via l'API EmailJS. Renvoie une Promise<bool>.
-  // On utilise fetch({ keepalive:true }) : la requête se termine MÊME si la page
-  // change juste après (redirection) -> l'e-mail n'est plus jamais annulé.
+  // Envoie le récapitulatif par e-mail via l'API EmailJS.
+  // fetch({ keepalive:true }) : la requête se termine MÊME si la page change
+  // juste après (redirection) -> l'e-mail n'est jamais annulé.
   function envoyer(sujet) {
     const d = charger();
-    if (!CONFIG.PUBLIC_KEY || !CONFIG.SERVICE_ID || !CONFIG.TEMPLATE_ID) {
-      console.warn("EmailJS non configuré — e-mail non envoyé.\n" + construireTexte(d));
-      return Promise.resolve(false);
-    }
-
-    const payload = {
-      service_id:  CONFIG.SERVICE_ID,
-      template_id: CONFIG.TEMPLATE_ID,
-      user_id:     CONFIG.PUBLIC_KEY,
-      template_params: {
-        sujet:        sujet || "Suivi prospect - CT Motors",
-        nom:          d.prospect.nom,
-        tel:          d.prospect.tel,
-        mail:         d.prospect.mail,
-        catalogue:    d.catalogue,
-        pdf:          d.pdf,
-        nom_catalogue: d.catalogue,
-        nom_pdf:      d.pdf,
-        date_connexion: d.dateConnexion,
-        date_heure_connexion: dateLisible(d.dateConnexion),
-        date_telechargement: d.dateTelechargement,
-        date_heure_telechargement: dateLisible(d.dateTelechargement),
-        historique:   construireTexte(d),   // version texte (secours)
-        message_html: construireHTML(d),    // version HTML (jolie)
-        destinataire: CONFIG.EMAIL_DEST
-      }
-    };
+    const p = d.prospect;
 
     return fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method:  "POST",
-      headers: { "Content-Type": "application/json" },
-      body:    JSON.stringify(payload),
-      keepalive: true
-    })
-      .then((r) => r.ok)
-      .catch((err) => { console.error("Échec envoi e-mail :", err); return false; });
+      method:    "POST",
+      headers:   { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        service_id:  CONFIG.SERVICE_ID,
+        template_id: CONFIG.TEMPLATE_ID,
+        user_id:     CONFIG.PUBLIC_KEY,
+        template_params: {
+          sujet:         sujet || "Suivi prospect - CT Motors",
+          nom:           p.nom,
+          tel:           p.tel,
+          mail:          p.mail,
+          catalogue:     d.catalogue,
+          pdf:           d.pdf,
+          nom_catalogue: d.catalogue,
+          nom_pdf:       d.pdf,
+          date_connexion:            d.dateConnexion,
+          date_heure_connexion:      dateLisible(d.dateConnexion),
+          date_telechargement:       d.dateTelechargement,
+          date_heure_telechargement: dateLisible(d.dateTelechargement),
+          historique:    construireTexte(d),   // version texte (secours)
+          message_html:  construireHTML(d),     // version HTML (jolie)
+          destinataire:  CONFIG.EMAIL_DEST
+        }
+      })
+    });
   }
 
   // Vide l'historique (nouvelle visite)

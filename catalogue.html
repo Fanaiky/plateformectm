@@ -7,8 +7,25 @@
   <link rel="icon" type="image/png" href="images/Logo CTmotors Fond Noir.webp">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
+  <script src="loader.js"></script>
 </head>
 <body>
+  <!-- Écran de chargement (splash) affiché à l'ouverture de la page -->
+  <div class="ct-loader ct-loader--fixed" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
+    <div class="ct-loader__stage">
+      <div class="ct-loader__orbit">
+        <span class="ct-loader__hex" aria-hidden="true"></span>
+        <span class="ct-loader__dash" aria-hidden="true"></span>
+        <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="ct-loader__badge">
+          <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+        </div>
+      </div>
+      <p class="ct-loader__title">Chargement…</p>
+      <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <a class="brand-link" href="liste-pole.html" title="Accueil">
@@ -43,6 +60,23 @@
         </a>
       </div>
       <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
+
+      <!-- Écran de chargement affiché le temps que le PDF se charge -->
+      <div class="ct-loader" id="ctLoader" role="status" aria-live="polite" aria-label="Chargement du catalogue">
+        <div class="ct-loader__stage">
+          <div class="ct-loader__orbit">
+            <span class="ct-loader__hex" aria-hidden="true"></span>
+            <span class="ct-loader__dash" aria-hidden="true"></span>
+            <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="ct-loader__badge">
+              <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+            </div>
+          </div>
+          <p class="ct-loader__title">Préparation de votre catalogue</p>
+          <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+          <p class="ct-loader__hint">Un instant, nous chargeons le catalogue…</p>
+        </div>
+      </div>
     </div>
 
     <p id="noPdf" class="pdf-missing hidden">Aucun catalogue à afficher.</p>
