@@ -32,6 +32,25 @@
   --outline:rgba(63, 174, 78, .4);
 }
 
+[data-theme="dark"] {
+  --bg: #111511;
+  --bg-2: linear-gradient(145deg, #1a201a, #101310);
+  --bg-4: #222822;
+  --bg-5: rgba(0, 0, 0, .28);
+  --bg-6: #303530;
+  --bg-8: #1a201a;
+  --surface-2: #202620;
+  --line: #303a30;
+  --text: #f1f5f1;
+  --text-2: #b2bbb2;
+  --muted: #a5b0a5;
+  --brd: #4a554a;
+  --brd-3: #3b463b;
+  --brd-top: #455045;
+  --brd-4: rgba(0, 0, 0, .55);
+  --shadow-2: rgba(0, 0, 0, .5);
+}
+
 * { box-sizing: border-box; }
 
 html {
@@ -225,6 +244,28 @@ button { cursor: pointer; }
   height: clamp(44px, 6vw, 64px);
   display: block;
   object-fit: contain;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--text);
+  background: var(--accent);
+  transform: translateY(-1px);
 }
 
 /* Logo de l'entreprise dans la barre du haut */
@@ -464,6 +505,7 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   .topbar-actions { width: 100%; flex-wrap: wrap; justify-content: center; }
   .pill-button { flex: 1 1 auto; text-align: center; }
   .logout-button { flex: 1 1 auto; text-align: center; }
+  .theme-toggle { flex: 1 1 auto; }
 }
 
 .viewer {

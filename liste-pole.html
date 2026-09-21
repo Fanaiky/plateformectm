@@ -6,15 +6,19 @@
   <title>Pôles - Catalogue</title>
   <link rel="icon" type="image/png" href="images/Logo-%20CTmotors%20fond-blanc.png">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <a class="brand-link" href="liste-pole.html" title="Accueil">
-    <div class="brand"><img src="images/Logo CTmotors Fond Blanc.webp" alt="Ct Motors"></div>
+    <div class="brand"><img data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="Ct Motors"></div>
       </a>
     </div>
-    <a class="logout-button" href="formulaire.html">Déconnexion</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false">Mode sombre</button>
+      <a class="logout-button" href="formulaire.html">Déconnexion</a>
+    </div>
   </header>
 
   <main>
@@ -42,7 +46,7 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-col">
-        <img class="footer-logo" src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+        <img class="footer-logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
         <p>Votre catalogue de véhicules et accessoires.</p>
       </div>
       <div class="footer-col">
