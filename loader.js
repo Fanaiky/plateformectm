@@ -48,6 +48,16 @@
     if (e.persisted) hideSplash();
   });
 
+  // Affiche le loader CT Motors pendant la navigation vers la page contact
+  // (lien externe vers ctmotors.mg) : l'écran reste visible jusqu'à ce que
+  // le navigateur quitte la page en cours.
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest && e.target.closest('a[href*="ctmotors.mg/contact"]');
+    if (!link) return;
+    // On laisse la navigation se faire normalement ; on affiche juste le loader.
+    window.CTLoader.show("Redirection vers CT Motors…");
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", scheduleHide);
   } else {
