@@ -50,9 +50,10 @@
       </div>
     </div>
 
-    <!-- Zone d'affichage du PDF (seul le PDF est visible) -->
+    <!-- Zone d'affichage du PDF : rendu en images (PDF.js) pour empêcher
+         le téléchargement direct. Le PDF n'est jamais servi au lecteur natif. -->
     <div class="pdf-frame-wrap">
-      <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
+      <div id="pdfCanvas" class="pdf-canvas" aria-label="Catalogue"></div>
 
       <!-- Petit loader CT Motors affiché tant que le PDF n'est pas chargé -->
       <div class="ct-loader ct-loader--inline" id="pdfLoader" role="status" aria-live="polite" aria-label="Chargement du catalogue">
@@ -105,6 +106,7 @@
     <p class="footer-bottom">© 2026 CTMotors — Tous droits réservés.</p>
   </footer>
 
+  <script defer src="vendor/pdfjs/pdf.min.js"></script>
   <script defer src="suivi.js"></script>
   <script defer src="catalogue.js"></script>
 </body>
