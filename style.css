@@ -861,4 +861,177 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   font-size: 25px;
 }
 
+/* =====================================================================
+   ÉCRAN DE CHARGEMENT (splash) — .ct-loader
+   Superposé plein écran, se retire en fondu via .is-hidden.
+   ===================================================================== */
+.ct-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 30%, var(--bg-true) 0, transparent 60%),
+    var(--bg);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility 0s linear 0s;
+}
+
+.ct-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .5s ease, visibility 0s linear .5s;
+}
+
+.ct-loader__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+/* --- Anneau orbital central --- */
+.ct-loader__orbit {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin-bottom: 22px;
+}
+
+/* Anneau hexagonal / dégradé qui tourne */
+.ct-loader__hex {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--accent) 0deg,
+    transparent 90deg,
+    transparent 270deg,
+    var(--accent) 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px));
+  animation: ct-spin 1.4s linear infinite;
+}
+
+/* Anneau pointillé qui tourne en sens inverse */
+.ct-loader__dash {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px dashed var(--outline);
+  animation: ct-spin 6s linear infinite reverse;
+}
+
+/* Satellites : 4 points qui tournent autour du badge */
+.ct-loader__sat {
+  position: absolute;
+  inset: 0;
+  animation: ct-spin 3s linear infinite;
+}
+.ct-loader__sat i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.ct-loader__sat i:nth-child(1) { transform: rotate(0deg)   translateX(72px); }
+.ct-loader__sat i:nth-child(2) { transform: rotate(90deg)  translateX(72px); opacity: .75; }
+.ct-loader__sat i:nth-child(3) { transform: rotate(180deg) translateX(72px); opacity: .5; }
+.ct-loader__sat i:nth-child(4) { transform: rotate(270deg) translateX(72px); opacity: .75; }
+
+/* Badge central avec le logo */
+.ct-loader__badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-8);
+  border: 1px solid var(--brd-3);
+  box-shadow: 0 10px 30px var(--shadow-another);
+  animation: ct-pulse 2s ease-in-out infinite;
+}
+.ct-loader__logo {
+  width: 62%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Titre et indice */
+.ct-loader__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: .01em;
+}
+.ct-loader__hint {
+  margin: 0;
+  max-width: 320px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Barre de progression indéterminée */
+.ct-loader__bar {
+  position: relative;
+  width: 220px;
+  max-width: 70vw;
+  height: 4px;
+  margin: 8px 0 4px;
+  border-radius: 999px;
+  background: var(--bg-5);
+  overflow: hidden;
+}
+.ct-loader__bar span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: ct-slide 1.3s ease-in-out infinite;
+}
+
+@keyframes ct-spin { to { transform: rotate(360deg); } }
+@keyframes ct-pulse {
+  0%, 100% { transform: scale(1);    box-shadow: 0 10px 30px var(--shadow-another); }
+  50%      { transform: scale(1.05); box-shadow: 0 12px 38px var(--shadow-true); }
+}
+@keyframes ct-slide {
+  0%   { left: -40%; }
+  100% { left: 100%; }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .ct-loader__hex,
+  .ct-loader__dash,
+  .ct-loader__sat,
+  .ct-loader__badge,
+  .ct-loader__bar span {
+    animation-duration: 3s;
+  }
+}
+
   

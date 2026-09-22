@@ -13,7 +13,9 @@
   const start = Date.now();
 
   function getSplash() {
-    return document.getElementById("ctSplash");
+    return document.getElementById("ctSplash")
+        || document.getElementById("ctLoader")
+        || document.querySelector(".ct-loader");
   }
 
   function hideSplash() {

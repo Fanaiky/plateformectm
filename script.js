@@ -145,6 +145,7 @@ function afficherMarques(pole) {
           SUIVI.definirCatalogue(nomMarque, pdfMarque);
           SUIVI.ajouterAction(nomMarque + " sélectionné");
         }
+        if (window.CTLoader) CTLoader.show("Ouverture du catalogue " + nomMarque);
         window.location.href = lienCatalogue;
       });
     }
