@@ -1,27 +1,24 @@
 /* =====================================================================
-   DEMANDE DE TEST DRIVE
+   PAGE DEMANDE DE TEST DRIVE
    ---------------------------------------------------------------------
-   Formulaire affiché en fenêtre (modal) depuis la page catalogue.
+   Formulaire dédié (test-drive.html).
    - Récupère : nom, prénom, téléphone, e-mail, véhicule actuel,
      véhicule souhaité, date souhaitée, créneau souhaité, commentaire.
    - Pré-remplit les coordonnées si le prospect est déjà identifié
-     (données mémorisées par SUIVI lors de la connexion).
-   - Associe automatiquement le véhicule consulté (window.CATALOGUE_NOM).
+     (données mémorisées par SUIVI lors de la connexion) et le véhicule
+     consulté (transmis via sessionStorage "testdrive" ou l'URL).
    - Envoie la demande par e-mail via SUIVI.envoyerTestDrive().
-   Chargé après suivi.js et catalogue.js (voir catalogue.html).
+   Chargé après suivi.js (voir test-drive.html).
    ===================================================================== */
 
 (function () {
-  const btnOuvrir = document.getElementById("testDriveBtn");
-  const modal     = document.getElementById("testDriveModal");
-  const form      = document.getElementById("tdForm");
-  if (!btnOuvrir || !modal || !form) return;
+  const form = document.getElementById("tdForm");
+  if (!form) return;
 
-  const btnFermer  = document.getElementById("tdClose");
-  const btnAnnuler = document.getElementById("tdCancel");
   const btnEnvoyer = document.getElementById("tdSubmit");
   const erreur     = document.getElementById("tdError");
   const feedback   = document.getElementById("tdFeedback");
+  const titreVehicule = document.getElementById("tdVehiculeTitre");
 
   const champs = {
     nom:              document.getElementById("tdNom"),
@@ -37,10 +34,23 @@
 
   const mailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  /* ---------- VÉHICULE CONSULTÉ ---------- */
+
+  // Le véhicule souhaité arrive de la page catalogue via sessionStorage,
+  // avec repli sur l'URL (?vehicule=...) puis sur le dernier catalogue suivi.
+  function vehiculeConsulte() {
+    try {
+      const td = JSON.parse(sessionStorage.getItem("testdrive") || "{}");
+      if (td.vehicule) return td.vehicule;
+    } catch (e) {}
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("vehicule")) return params.get("vehicule");
+    try { return (window.SUIVI && SUIVI.charger().catalogue) || ""; } catch (e) { return ""; }
+  }
+
   /* ---------- PRÉ-REMPLISSAGE ---------- */
 
   function prefill() {
-    // Coordonnées du prospect déjà identifié (mémorisées à la connexion)
     let prospect = { nom: "", tel: "", mail: "" };
     try { prospect = (window.SUIVI && SUIVI.charger().prospect) || prospect; } catch (e) {}
 
@@ -54,38 +64,13 @@
     if (prospect.tel  && !champs.tel.value)  champs.tel.value  = prospect.tel;
     if (prospect.mail && !champs.mail.value) champs.mail.value = prospect.mail;
 
-    // Véhicule consulté associé automatiquement à la demande
-    if (window.CATALOGUE_NOM && !champs.vehiculeSouhaite.value) {
-      champs.vehiculeSouhaite.value = window.CATALOGUE_NOM;
-    }
+    const vehicule = vehiculeConsulte();
+    if (vehicule && !champs.vehiculeSouhaite.value) champs.vehiculeSouhaite.value = vehicule;
+    if (titreVehicule) titreVehicule.textContent = vehicule || "votre prochain véhicule";
 
     // Empêche de choisir une date passée
     champs.date.min = new Date().toISOString().slice(0, 10);
   }
-
-  /* ---------- OUVERTURE / FERMETURE ---------- */
-
-  function ouvrir(e) {
-    if (e) e.preventDefault();
-    prefill();
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    (champs.prenom.value ? champs.tel : champs.nom).focus();
-    window.SUIVI && SUIVI.ajouterAction("Formulaire test drive ouvert - " + (window.CATALOGUE_NOM || ""));
-  }
-
-  function fermer() {
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  btnOuvrir.addEventListener("click", ouvrir);
-  btnFermer.addEventListener("click", fermer);
-  btnAnnuler.addEventListener("click", fermer);
-  modal.addEventListener("click", (e) => { if (e.target === modal) fermer(); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) fermer();
-  });
 
   /* ---------- VALIDATION ---------- */
 
@@ -134,8 +119,7 @@
     };
 
     btnEnvoyer.disabled = true;
-    const texteInitial = btnEnvoyer.textContent;
-    btnEnvoyer.textContent = "Envoi en cours…";
+    btnEnvoyer.classList.add("loading");
 
     // Mémorise les coordonnées et trace l'action
     if (window.SUIVI) {
@@ -154,13 +138,13 @@
       : Promise.reject(new Error("SUIVI indisponible"));
 
     Promise.resolve(envoi)
-      .then((res) => {
-        if (res && res.ok === false) throw new Error("HTTP " + res.status);
+      .then((ok) => {
+        if (ok === false) throw new Error("Envoi refusé");
         feedback.textContent = "Votre demande de test drive a bien été envoyée. Nous vous recontacterons rapidement.";
         feedback.className = "td-feedback is-success";
         feedback.hidden = false;
         form.reset();
-        setTimeout(fermer, 2500);
+        prefill();
       })
       .catch(() => {
         feedback.textContent = "L'envoi a échoué. Vérifiez votre connexion et réessayez.";
@@ -169,7 +153,9 @@
       })
       .finally(() => {
         btnEnvoyer.disabled = false;
-        btnEnvoyer.textContent = texteInitial;
+        btnEnvoyer.classList.remove("loading");
       });
   });
+
+  prefill();
 })();

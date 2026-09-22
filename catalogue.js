@@ -60,14 +60,18 @@ function nomDuPdf(url) {
   }
 }
 
-// Boutons "Test drive" / "Rendez-vous" -> email pré-rempli avec la marque
-testDriveBtn.href = "mailto:" + EMAIL_CONTACT +
-  "?subject=" + encodeURIComponent("Demande de test drive - " + nom);
+// Bouton "Test drive" -> page dédiée (véhicule transmis via sessionStorage).
+// Bouton "Rendez-vous" -> email pré-rempli avec la marque.
+testDriveBtn.href = "test-drive.html?vehicule=" + encodeURIComponent(nom);
 rdvBtn.href = "mailto:" + EMAIL_CONTACT +
   "?subject=" + encodeURIComponent("Demande de rendez-vous - " + nom);
 
-testDriveBtn.addEventListener("click", () => {
+testDriveBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  sessionStorage.setItem("testdrive", JSON.stringify({ vehicule: nom }));
   window.SUIVI && SUIVI.ajouterAction("Test drive demandé - " + nom);
+  if (window.CTLoader) CTLoader.show("Ouverture du formulaire de test drive");
+  window.location.href = testDriveBtn.href;
 });
 rdvBtn.addEventListener("click", () => {
   window.SUIVI && SUIVI.ajouterAction("Rendez-vous demandé - " + nom);

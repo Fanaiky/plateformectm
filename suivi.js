@@ -145,13 +145,12 @@ const SUIVI = (function () {
     '</div>';
   }
 
-  // Envoie le récapitulatif par e-mail via l'API EmailJS. Renvoie une Promise<bool>.
+  // Poste des template_params vers l'API EmailJS. Renvoie une Promise<bool>.
   // On utilise fetch({ keepalive:true }) : la requête se termine MÊME si la page
   // change juste après (redirection) -> l'e-mail n'est plus jamais annulé.
-  function envoyer(sujet) {
-    const d = charger();
+  function poster(templateParams, texteSecours) {
     if (!CONFIG.PUBLIC_KEY || !CONFIG.SERVICE_ID || !CONFIG.TEMPLATE_ID) {
-      console.warn("EmailJS non configuré — e-mail non envoyé.\n" + construireTexte(d));
+      console.warn("EmailJS non configuré — e-mail non envoyé.\n" + (texteSecours || ""));
       return Promise.resolve(false);
     }
 
@@ -159,23 +158,7 @@ const SUIVI = (function () {
       service_id:  CONFIG.SERVICE_ID,
       template_id: CONFIG.TEMPLATE_ID,
       user_id:     CONFIG.PUBLIC_KEY,
-      template_params: {
-        sujet:        sujet || "Suivi prospect - CT Motors",
-        nom:          d.prospect.nom,
-        tel:          d.prospect.tel,
-        mail:         d.prospect.mail,
-        catalogue:    d.catalogue,
-        pdf:          d.pdf,
-        nom_catalogue: d.catalogue,
-        nom_pdf:      d.pdf,
-        date_connexion: d.dateConnexion,
-        date_heure_connexion: dateLisible(d.dateConnexion),
-        date_telechargement: d.dateTelechargement,
-        date_heure_telechargement: dateLisible(d.dateTelechargement),
-        historique:   construireTexte(d),   // version texte (secours)
-        message_html: construireHTML(d),    // version HTML (jolie)
-        destinataire: CONFIG.EMAIL_DEST
-      }
+      template_params: templateParams
     };
 
     return fetch("https://api.emailjs.com/api/v1.0/email/send", {
@@ -186,6 +169,96 @@ const SUIVI = (function () {
     })
       .then((r) => r.ok)
       .catch((err) => { console.error("Échec envoi e-mail :", err); return false; });
+  }
+
+  // Envoie le récapitulatif de suivi du prospect.
+  function envoyer(sujet) {
+    const d = charger();
+    return poster({
+      sujet:        sujet || "Suivi prospect - CT Motors",
+      nom:          d.prospect.nom,
+      tel:          d.prospect.tel,
+      mail:         d.prospect.mail,
+      catalogue:    d.catalogue,
+      pdf:          d.pdf,
+      nom_catalogue: d.catalogue,
+      nom_pdf:      d.pdf,
+      date_connexion: d.dateConnexion,
+      date_heure_connexion: dateLisible(d.dateConnexion),
+      date_telechargement: d.dateTelechargement,
+      date_heure_telechargement: dateLisible(d.dateTelechargement),
+      historique:   construireTexte(d),   // version texte (secours)
+      message_html: construireHTML(d),    // version HTML (jolie)
+      destinataire: CONFIG.EMAIL_DEST
+    }, construireTexte(d));
+  }
+
+  // Construit le récapitulatif texte d'une demande de test drive (secours).
+  function construireTexteTestDrive(infos) {
+    const creneaux = { matin: "Matin", "apres-midi": "Après-midi", journee: "Journée" };
+    let t = "DEMANDE DE TEST DRIVE\n";
+    t += "Client : " + ((infos.prenom + " " + infos.nom).trim() || "-") + "\n";
+    t += "Téléphone : " + (infos.tel || "-") + "\n";
+    t += "E-mail : " + (infos.mail || "-") + "\n";
+    t += "Véhicule souhaité : " + (infos.vehiculeSouhaite || "-") + "\n";
+    t += "Véhicule actuel : " + (infos.vehiculeActuel || "-") + "\n";
+    t += "Date souhaitée : " + (infos.date || "-") + "\n";
+    t += "Créneau : " + (creneaux[infos.creneau] || infos.creneau || "-") + "\n";
+    t += "Commentaire : " + (infos.commentaire || "-") + "\n";
+    return t;
+  }
+
+  // Construit l'e-mail HTML d'une demande de test drive (carte CT Motors).
+  function construireTestDriveHTML(infos) {
+    const creneaux = { matin: "Matin", "apres-midi": "Après-midi", journee: "Journée" };
+    const ligne = (label, valeur) =>
+      '<tr><td style="padding:6px 0;color:#7a857e;width:150px;">' + html(label) + '</td>' +
+      '<td style="padding:6px 0;color:#1c2620;">' + html(valeur || "-") + '</td></tr>';
+
+    return '' +
+    '<div style="margin:0;padding:24px;background:#f4f6f5;font-family:Arial,Helvetica,sans-serif;">' +
+      '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5e9e6;">' +
+        '<div style="background:#0d0f0d;padding:22px 26px;">' +
+          '<div style="color:#3cb54a;font-weight:700;letter-spacing:3px;font-size:14px;">CT MOTORS</div>' +
+          '<div style="color:#ffffff;font-size:20px;margin-top:6px;">Nouvelle demande de test drive</div>' +
+        '</div>' +
+        '<div style="padding:26px;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
+            ligne("Client", (infos.prenom + " " + infos.nom).trim()) +
+            ligne("Téléphone", infos.tel) +
+            ligne("E-mail", infos.mail) +
+            ligne("Véhicule souhaité", infos.vehiculeSouhaite) +
+            ligne("Véhicule actuel", infos.vehiculeActuel) +
+            ligne("Date souhaitée", infos.date) +
+            ligne("Créneau", creneaux[infos.creneau] || infos.creneau) +
+          '</table>' +
+          (infos.commentaire
+            ? '<h3 style="margin:22px 0 6px;font-size:13px;letter-spacing:2px;color:#3cb54a;text-transform:uppercase;">Commentaire</h3>' +
+              '<p style="margin:0;font-size:15px;color:#1c2620;line-height:1.6;">' + html(infos.commentaire) + '</p>'
+            : '') +
+        '</div>' +
+        '<div style="padding:14px 26px;background:#f0f2f0;color:#98a29b;font-size:12px;">' +
+          'Demande envoyée automatiquement depuis le catalogue en ligne CT Motors.' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // Envoie une demande de test drive par e-mail. Renvoie une Promise<bool>.
+  function envoyerTestDrive(infos) {
+    const nomComplet = (infos.prenom + " " + infos.nom).trim();
+    return poster({
+      sujet:        "Demande de test drive - " + (infos.vehiculeSouhaite || "CT Motors"),
+      nom:          nomComplet,
+      tel:          infos.tel,
+      mail:         infos.mail,
+      catalogue:    infos.vehiculeSouhaite,
+      nom_catalogue: infos.vehiculeSouhaite,
+      pdf:          "",
+      historique:   construireTexteTestDrive(infos),   // version texte (secours)
+      message_html: construireTestDriveHTML(infos),    // version HTML (jolie)
+      destinataire: CONFIG.EMAIL_DEST
+    }, construireTexteTestDrive(infos));
   }
 
   // Vide l'historique (nouvelle visite)
@@ -199,6 +272,7 @@ const SUIVI = (function () {
     construireTexte,
     construireHTML,
     envoyer,
+    envoyerTestDrive,
     reinitialiser,
     charger
   };

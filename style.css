@@ -1013,6 +1013,116 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
   animation: ct-slide 1.3s ease-in-out infinite;
 }
 
+/* =====================================================================
+   PAGE TEST DRIVE — formulaire dédié (.td-*)
+   ===================================================================== */
+.td-card {
+  width: min(640px, 100%);
+  text-align: left;
+}
+.td-card .back-button { margin-bottom: 18px; }
+.td-card .eyebrow,
+.td-card .auth-title { text-align: left; }
+
+.td-form { display: block; }
+
+.td-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  text-align: left;
+}
+.td-field { display: flex; flex-direction: column; gap: 7px; }
+.td-field--full { grid-column: 1 / -1; }
+
+.td-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  letter-spacing: .01em;
+}
+.td-optional { font-weight: 400; color: var(--muted); }
+
+.td-field input,
+.td-field select,
+.td-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.td-field textarea { resize: vertical; min-height: 80px; }
+
+.td-field input:hover,
+.td-field select:hover,
+.td-field textarea:hover { border-color: var(--brd-true); }
+
+.td-field input:focus,
+.td-field select:focus,
+.td-field textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg-true);
+  box-shadow: 0 0 0 4px var(--shadow-true);
+}
+
+.td-field input.invalid,
+.td-field select.invalid,
+.td-field textarea.invalid {
+  border-color: var(--brd-error);
+}
+.td-field input.invalid:focus,
+.td-field select.invalid:focus,
+.td-field textarea.invalid:focus {
+  box-shadow: 0 0 0 4px var(--shadow-3);
+}
+
+/* Uniformise l'apparence du sélecteur de créneau */
+.td-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233cb54a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.td-error,
+.td-feedback {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.td-error {
+  color: var(--err);
+  background: var(--bg-3);
+  border: 1px solid var(--brd-error);
+}
+.td-feedback.is-success {
+  color: var(--accent-dark);
+  background: var(--shadow-true);
+  border: 1px solid var(--outline);
+}
+.td-feedback.is-error {
+  color: var(--err);
+  background: var(--bg-3);
+  border: 1px solid var(--brd-error);
+}
+
+.td-form .primary-button { margin-top: 22px; }
+
+@media (max-width: 600px) {
+  .td-grid { grid-template-columns: 1fr; }
+}
+
 @keyframes ct-spin { to { transform: rotate(360deg); } }
 @keyframes ct-pulse {
   0%, 100% { transform: scale(1);    box-shadow: 0 10px 30px var(--shadow-another); }
