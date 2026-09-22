@@ -13,7 +13,9 @@
   const start = Date.now();
 
   function getSplash() {
-    return document.getElementById("ctSplash");
+    return document.getElementById("ctSplash")
+        || document.getElementById("ctLoader")
+        || document.querySelector(".ct-loader");
   }
 
   function hideSplash() {
@@ -44,6 +46,16 @@
   // (page restaurée depuis le cache : on ne veut pas d'écran figé).
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) hideSplash();
+  });
+
+  // Affiche le loader CT Motors pendant la navigation vers la page contact
+  // (lien externe vers ctmotors.mg) : l'écran reste visible jusqu'à ce que
+  // le navigateur quitte la page en cours.
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest && e.target.closest('a[href*="ctmotors.mg/contact"]');
+    if (!link) return;
+    // On laisse la navigation se faire normalement ; on affiche juste le loader.
+    window.CTLoader.show("Redirection vers CT Motors…");
   });
 
   if (document.readyState === "loading") {

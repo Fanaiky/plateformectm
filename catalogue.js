@@ -15,8 +15,6 @@ const nom  = params.get("nom") || stored.nom || "Marque";
 const pdf  = stored.pdf  || params.get("pdf");
 const logo = stored.logo || params.get("logo");
 
-const EMAIL_CONTACT = "contact@ctimotors.mg";
-
 // Logo de la marque (image seule, sans texte)
 const brandLogo = document.getElementById("brandLogo");
 brandLogo.alt = nom;
@@ -49,7 +47,6 @@ document.title = "Catalogue " + nom;
 
 const pdfFrame     = document.getElementById("pdfFrame");
 const testDriveBtn = document.getElementById("testDriveBtn");
-const rdvBtn       = document.getElementById("rdvBtn");
 const noPdf        = document.getElementById("noPdf");
 
 function nomDuPdf(url) {
@@ -60,29 +57,43 @@ function nomDuPdf(url) {
   }
 }
 
-// Boutons "Test drive" / "Rendez-vous" -> email pré-rempli avec la marque
-testDriveBtn.href = "mailto:" + EMAIL_CONTACT +
-  "?subject=" + encodeURIComponent("Demande de test drive - " + nom);
-rdvBtn.href = "mailto:" + EMAIL_CONTACT +
-  "?subject=" + encodeURIComponent("Demande de rendez-vous - " + nom);
+// Bouton "Test drive" -> page dédiée (véhicule transmis via sessionStorage).
+testDriveBtn.href = "test-drive.html?vehicule=" + encodeURIComponent(nom);
 
-testDriveBtn.addEventListener("click", () => {
+testDriveBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  sessionStorage.setItem("testdrive", JSON.stringify({ vehicule: nom }));
   window.SUIVI && SUIVI.ajouterAction("Test drive demandé - " + nom);
-});
-rdvBtn.addEventListener("click", () => {
-  window.SUIVI && SUIVI.ajouterAction("Rendez-vous demandé - " + nom);
+  if (window.CTLoader) CTLoader.show("Ouverture du formulaire de test drive");
+  window.location.href = testDriveBtn.href;
 });
 
 if (pdf) {
   const pdfNom = nomDuPdf(pdf);
   window.SUIVI && SUIVI.definirCatalogue(nom, pdfNom);
 
+  // Petit loader CT Motors dans la zone PDF, masqué une fois le PDF affiché.
+  const pdfLoader = document.getElementById("pdfLoader");
+  let pdfPret = false;
+  const masquerLoader = () => {
+    if (pdfPret) return;
+    pdfPret = true;
+    if (pdfLoader) pdfLoader.classList.add("is-hidden");
+  };
+
+  // Masque le loader une fois le PDF affiché, avec un filet de sécurité au cas
+  // où l'événement "load" ne se déclencherait pas (PDF bloqué, réseau lent...).
+  pdfFrame.addEventListener("load", masquerLoader);
+  setTimeout(masquerLoader, 15000);
+
   // Ajuste la page à la largeur : la hauteur reste défilable verticalement.
   pdfFrame.src = pdf + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
 
   window.SUIVI && SUIVI.ajouterAction("Catalogue " + nom + " ouvert");
 } else {
-  // Aucun PDF fourni : on masque la zone et on affiche un message
+  // Aucun PDF fourni : on masque la zone (et son loader) et on affiche un message
   pdfFrame.classList.add("hidden");
+  const pdfLoader = document.getElementById("pdfLoader");
+  if (pdfLoader) pdfLoader.classList.add("is-hidden");
   noPdf.classList.remove("hidden");
 }

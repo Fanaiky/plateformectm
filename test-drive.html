@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demande de test drive - CT Motors</title>
+  <link rel="icon" type="image/png" href="images/Logo CTmotors Fond Noir.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="loader.js"></script>
+</head>
+<body>
+  <!-- ===== Écran de chargement (splash) ===== -->
+  <div class="ct-loader" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
+    <div class="ct-loader__stage">
+      <div class="ct-loader__orbit">
+        <span class="ct-loader__hex" aria-hidden="true"></span>
+        <span class="ct-loader__dash" aria-hidden="true"></span>
+        <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="ct-loader__badge">
+          <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+        </div>
+      </div>
+      <p class="ct-loader__title">Réservation de votre test drive</p>
+      <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+      <p class="ct-loader__hint">Un instant, nous préparons votre demande…</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-link" href="liste-pole.html" title="Accueil">
+        <div class="brand"><img data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="Ct Motors"></div>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false">Mode sombre</button>
+      <a class="logout-button" href="formulaire.html">Déconnexion</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card td-card">
+      <a class="back-button" href="javascript:history.back()">← Retour</a>
+      <p class="eyebrow">ESSAI SUR ROUTE</p>
+      <h1 class="auth-title titre-vert">Demander un test drive</h1>
+      <p class="auth-subtitle">
+        Réservez un essai de <strong id="tdVehiculeTitre">votre prochain véhicule</strong>.
+        Renseignez vos informations, nous vous recontacterons pour confirmer le créneau.
+      </p>
+
+      <form id="tdForm" class="td-form" novalidate>
+        <div class="td-grid">
+          <div class="td-field">
+            <label for="tdNom">Nom</label>
+            <input type="text" id="tdNom" name="nom" autocomplete="family-name" required>
+          </div>
+          <div class="td-field">
+            <label for="tdPrenom">Prénom</label>
+            <input type="text" id="tdPrenom" name="prenom" autocomplete="given-name" required>
+          </div>
+          <div class="td-field">
+            <label for="tdTel">Téléphone</label>
+            <input type="tel" id="tdTel" name="tel" autocomplete="tel" required>
+          </div>
+          <div class="td-field">
+            <label for="tdMail">Adresse e-mail</label>
+            <input type="email" id="tdMail" name="mail" autocomplete="email" required>
+          </div>
+          <div class="td-field">
+            <label for="tdVehiculeSouhaite">Véhicule souhaité</label>
+            <input type="text" id="tdVehiculeSouhaite" name="vehiculeSouhaite" required>
+          </div>
+          <div class="td-field">
+            <label for="tdVehiculeActuel">Véhicule actuel <span class="td-optional">(facultatif)</span></label>
+            <input type="text" id="tdVehiculeActuel" name="vehiculeActuel">
+          </div>
+          <div class="td-field">
+            <label for="tdDate">Date souhaitée</label>
+            <input type="date" id="tdDate" name="date" required>
+          </div>
+          <div class="td-field">
+            <label for="tdCreneau">Créneau souhaité</label>
+            <select id="tdCreneau" name="creneau" required>
+              <option value="" disabled selected>Choisir un créneau…</option>
+              <option value="matin">Matin</option>
+              <option value="apres-midi">Après-midi</option>
+              <option value="journee">Journée</option>
+            </select>
+          </div>
+          <div class="td-field td-field--full">
+            <label for="tdCommentaire">Commentaire <span class="td-optional">(facultatif)</span></label>
+            <textarea id="tdCommentaire" name="commentaire" rows="3" placeholder="Une précision sur votre demande ?"></textarea>
+          </div>
+        </div>
+
+        <p class="td-error" id="tdError" hidden>Merci de remplir correctement les champs obligatoires.</p>
+        <p class="td-feedback" id="tdFeedback" hidden></p>
+
+        <button type="submit" id="tdSubmit" class="primary-button">Envoyer ma demande</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img class="footer-logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+        <p>Votre catalogue de véhicules et accessoires.</p>
+      </div>
+      <div class="footer-col footer-partner">
+        <img class="footer-partner-logo" src="images/Logo-socoteg.webp" alt="Socoteg">
+      </div>
+      <div class="footer-col">
+        <h3>Adresse</h3>
+        <div class="footer-map">
+          <iframe
+            src="https://www.google.com/maps?q=CT+Motors,+Rue+Docteur+Joseph+Raseta,+Antananarivo,+Madagascar&output=embed"
+            title="Localisation de CT Motors"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>
+          Tél : <a href="tel:0202332052">020 23 320 52</a><br>
+          <a href="https://ctmotors.mg/contact-ctmotors/" class="contact">Contactez-nous</a>
+        </p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 CTMotors — Tous droits réservés.</p>
+  </footer>
+
+  <script defer src="suivi.js"></script>
+  <script defer src="test-drive.js"></script>
+</body>
+</html>

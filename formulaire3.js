@@ -172,5 +172,6 @@ form.addEventListener('submit', function (e) {
 
   form.reset();
 
+  if (window.CTLoader) CTLoader.show("Connexion en cours…");
   window.location.href = "liste-pole.html";
 });
