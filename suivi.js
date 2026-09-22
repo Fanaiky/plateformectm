@@ -19,9 +19,9 @@ const SUIVI = (function () {
      les actions sont suivies mais AUCUN e-mail n'est envoyé.
      ------------------------------------------------------------------- */
   const CONFIG = {
-    PUBLIC_KEY:  "Lq9qTkEIXE_ubAqxQ",   // Account > API Keys > Public Key
-    SERVICE_ID:  "service_b3h30kk",   // Email Services > Service ID (service testé avec succès)
-    TEMPLATE_ID: "template_n9mpgcg",   // Email Templates > Template ID (ex. "template_xxx")
+    PUBLIC_KEY:  "2f0qqXgwHhH-j52kU",   // Account > API Keys > Public Key
+    SERVICE_ID:  "service_hno9y8q",   // Email Services > Service ID (service testé avec succès)
+    TEMPLATE_ID: "template_bldmh2d",   // Email Templates > Template ID (ex. "template_xxx")
     EMAIL_DEST:  "fiaro.loyola.andria@gmail.com"  // adresse qui recevra les stats
   };
 

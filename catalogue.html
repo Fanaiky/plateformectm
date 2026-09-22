@@ -53,6 +53,22 @@
     <!-- Zone d'affichage du PDF (seul le PDF est visible) -->
     <div class="pdf-frame-wrap">
       <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
+
+      <!-- Petit loader CT Motors affiché tant que le PDF n'est pas chargé -->
+      <div class="ct-loader ct-loader--inline" id="pdfLoader" role="status" aria-live="polite" aria-label="Chargement du catalogue">
+        <div class="ct-loader__stage">
+          <div class="ct-loader__orbit">
+            <span class="ct-loader__hex" aria-hidden="true"></span>
+            <span class="ct-loader__dash" aria-hidden="true"></span>
+            <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="ct-loader__badge">
+              <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+            </div>
+          </div>
+          <p class="ct-loader__title">Chargement du catalogue…</p>
+          <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
     </div>
 
     <p id="noPdf" class="pdf-missing hidden">Aucun catalogue à afficher.</p>
