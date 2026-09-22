@@ -15,8 +15,6 @@ const nom  = params.get("nom") || stored.nom || "Marque";
 const pdf  = stored.pdf  || params.get("pdf");
 const logo = stored.logo || params.get("logo");
 
-const EMAIL_CONTACT = "contact@ctimotors.mg";
-
 // Logo de la marque (image seule, sans texte)
 const brandLogo = document.getElementById("brandLogo");
 brandLogo.alt = nom;
@@ -49,7 +47,6 @@ document.title = "Catalogue " + nom;
 
 const pdfFrame     = document.getElementById("pdfFrame");
 const testDriveBtn = document.getElementById("testDriveBtn");
-const rdvBtn       = document.getElementById("rdvBtn");
 const noPdf        = document.getElementById("noPdf");
 
 function nomDuPdf(url) {
@@ -61,10 +58,7 @@ function nomDuPdf(url) {
 }
 
 // Bouton "Test drive" -> page dédiée (véhicule transmis via sessionStorage).
-// Bouton "Rendez-vous" -> email pré-rempli avec la marque.
 testDriveBtn.href = "test-drive.html?vehicule=" + encodeURIComponent(nom);
-rdvBtn.href = "mailto:" + EMAIL_CONTACT +
-  "?subject=" + encodeURIComponent("Demande de rendez-vous - " + nom);
 
 testDriveBtn.addEventListener("click", (e) => {
   e.preventDefault();
@@ -72,9 +66,6 @@ testDriveBtn.addEventListener("click", (e) => {
   window.SUIVI && SUIVI.ajouterAction("Test drive demandé - " + nom);
   if (window.CTLoader) CTLoader.show("Ouverture du formulaire de test drive");
   window.location.href = testDriveBtn.href;
-});
-rdvBtn.addEventListener("click", () => {
-  window.SUIVI && SUIVI.ajouterAction("Rendez-vous demandé - " + nom);
 });
 
 if (pdf) {
