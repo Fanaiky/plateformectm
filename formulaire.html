@@ -8,25 +8,8 @@
     <link rel="icon" type="image/webp" href="images/Logo- CTmotors fond-blanc.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/23.0.9/css/intlTelInput.css">
   <script src="theme.js"></script>
-  <script src="loader.js"></script>
 </head>
 <body>
-  <!-- Écran de chargement (splash) affiché à l'ouverture de la page -->
-  <div class="ct-loader ct-loader--fixed" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
-    <div class="ct-loader__stage">
-      <div class="ct-loader__orbit">
-        <span class="ct-loader__hex" aria-hidden="true"></span>
-        <span class="ct-loader__dash" aria-hidden="true"></span>
-        <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <div class="ct-loader__badge">
-          <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
-        </div>
-      </div>
-      <p class="ct-loader__title">Chargement…</p>
-      <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="brand"><img data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="Ct Motors"></div>
     <button class="theme-toggle" type="button" aria-pressed="false">Mode sombre</button>
@@ -43,7 +26,7 @@
       <h1 class="auth-title titre-vert">Connectez-vous</h1>
       <p class="auth-subtitle">Renseignez vos informations pour accéder à nos catalogues.</p>
 
-      <form class="auth-form" action="#" novalidate>
+      <form class="auth-form" action="liste-pole.html" novalidate>
         <div class="field">
           <input type="text" id="nom" name="nom" placeholder=" " required>
           <label for="nom">Nom et prénom</label>

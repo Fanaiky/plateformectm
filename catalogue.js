@@ -48,15 +48,9 @@ if (logo) {
 document.title = "Catalogue " + nom;
 
 const pdfFrame     = document.getElementById("pdfFrame");
-const downloadBtn  = document.getElementById("downloadBtn");
+const testDriveBtn = document.getElementById("testDriveBtn");
 const rdvBtn       = document.getElementById("rdvBtn");
 const noPdf        = document.getElementById("noPdf");
-const ctLoader     = document.getElementById("ctLoader");
-
-// Masque l'écran de chargement (fondu géré en CSS via .is-hidden)
-function masquerLoader() {
-  if (ctLoader) ctLoader.classList.add("is-hidden");
-}
 
 function nomDuPdf(url) {
   try {
@@ -66,15 +60,15 @@ function nomDuPdf(url) {
   }
 }
 
-// Véhicule en cours de consultation : partagé avec le formulaire de test drive
-// (test-drive.js) pour l'associer automatiquement à la demande.
-window.CATALOGUE_NOM = nom;
-
-// Le bouton "Test drive" ouvre le formulaire dédié (voir test-drive.js).
-// "Rendez-vous" reste un e-mail pré-rempli avec la marque.
+// Boutons "Test drive" / "Rendez-vous" -> email pré-rempli avec la marque
+testDriveBtn.href = "mailto:" + EMAIL_CONTACT +
+  "?subject=" + encodeURIComponent("Demande de test drive - " + nom);
 rdvBtn.href = "mailto:" + EMAIL_CONTACT +
   "?subject=" + encodeURIComponent("Demande de rendez-vous - " + nom);
 
+testDriveBtn.addEventListener("click", () => {
+  window.SUIVI && SUIVI.ajouterAction("Test drive demandé - " + nom);
+});
 rdvBtn.addEventListener("click", () => {
   window.SUIVI && SUIVI.ajouterAction("Rendez-vous demandé - " + nom);
 });
@@ -83,42 +77,12 @@ if (pdf) {
   const pdfNom = nomDuPdf(pdf);
   window.SUIVI && SUIVI.definirCatalogue(nom, pdfNom);
 
-  // #toolbar=0&navpanes=0&scrollbar=0 : cache la barre d'outils / zoom du PDF
+  // Ajuste la page à la largeur : la hauteur reste défilable verticalement.
   pdfFrame.src = pdf + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
-  downloadBtn.href = pdf;
-
-  // Cacher le loader dès que le PDF est chargé ; repli de sécurité au cas où
-  // l'événement "load" de l'iframe ne se déclenche pas (visionneuse native).
-  pdfFrame.addEventListener("load", masquerLoader);
-  setTimeout(masquerLoader, 6000);
 
   window.SUIVI && SUIVI.ajouterAction("Catalogue " + nom + " ouvert");
-
-  const telecharger = () => {
-    const lien = document.createElement("a");
-    lien.href = pdf;
-    lien.download = "catalogue-" + nom + ".pdf";
-    document.body.appendChild(lien);
-    lien.click();
-    lien.remove();
-  };
-
-  // Clic "Télécharger" : téléchargement IMMÉDIAT, e-mail de suivi en arrière-plan.
-  downloadBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    telecharger();
-
-    if (window.SUIVI) {
-      SUIVI.definirCatalogue(nom, pdfNom);
-      SUIVI.enregistrerTelechargement();
-      SUIVI.ajouterAction("Catalogue " + nom + " téléchargé");
-      SUIVI.envoyer("Téléchargement catalogue - " + nom);   // non bloquant
-    }
-  });
 } else {
   // Aucun PDF fourni : on masque la zone et on affiche un message
   pdfFrame.classList.add("hidden");
-  downloadBtn.classList.add("hidden");
   noPdf.classList.remove("hidden");
-  masquerLoader();
 }

@@ -167,13 +167,10 @@ form.addEventListener('submit', function (e) {
   SUIVI.definirProspect(nom, tel, mail);
   SUIVI.ajouterAction("Connexion au catalogue");
 
-  // Envoi de l'e-mail (keepalive : survit à la redirection)
+  // Envoi (non bloquant, survit à la redirection) puis on passe à la suite
   SUIVI.envoyer("Nouveau prospect - " + (nom || "sans nom"));
 
   form.reset();
-
-  // Écran de chargement pendant le passage aux pôles
-  if (window.CTLoader) CTLoader.show("Connexion en cours…");
 
   window.location.href = "liste-pole.html";
 });

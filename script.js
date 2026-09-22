@@ -29,27 +29,27 @@ const POLES = [
   {
     nom: "AUTO",
     marques: [
-      { nom: "Kaiyi", logo: "images/Images myctmotors/Images myctmotors/Kaiyi.webp", pdf: ""},
-      { nom: "GWM",   logo: "images/Images myctmotors/Images myctmotors/GWM.webp",   pdf: ""}
+      { nom: "Kaiyi", logo: "images/Images myctmotors/Images myctmotors/Kaiyi.webp", pdf: "pdf/290908 - Catalogue - Auto - Kaiyi-V2.pdf"},
+      { nom: "GWM",   logo: "images/Images myctmotors/Images myctmotors/GWM.webp",   pdf: "pdf/290908 - Catalogue - Auto - GWM.pdf"}
     ]
   },
   {
     nom: "MOTO",
     marques: [
-      { nom: "Kawasaki",      logo: "images/Images myctmotors/Images myctmotors/Kawasaki. fond blancwebp.webp", logoDark: "images/Images myctmotors/Images myctmotors/Kawasaki.webp", pdf: ""},
-      { nom: "Royal Enfield", logo: "images/Images myctmotors/Images myctmotors/Poyal Enfield.webp", pdf: ""},
-      { nom: "Kymco",         logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",        pdf: ""},
-      { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin clair.webp", logoDark: "images/Images myctmotors/Images myctmotors/Horwin.webp", pdf: ""},
-      { nom: "Motomorini",    logo: "images/Images myctmotors/Images myctmotors/Motomorini.webp",   pdf: ""},
-      { nom: "Hero",          logo: "images/Images myctmotors/Images myctmotors/Hero.webp", logoDark: "images/Images myctmotors/Images myctmotors/Hero.webp", pdf: ""}
+      { nom: "Kawasaki",      logo: "images/Images myctmotors/Images myctmotors/Kawasaki. fond blancwebp.webp", logoDark: "images/Images myctmotors/Images myctmotors/Kawasaki.webp", pdf: "pdf/catalogue kawasaki.pdf"},
+      { nom: "Royal Enfield", logo: "images/Images myctmotors/Images myctmotors/Poyal Enfield.webp", pdf: "pdf/catalogue RE.pdf"},
+      { nom: "Kymco",         logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",        pdf: "pdf/catalogue KYMCO.pdf"},
+      { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin clair.webp", logoDark: "images/Images myctmotors/Images myctmotors/Horwin.webp", pdf: "pdf/catalogue HORWIN.pdf"},
+      { nom: "Motomorini",    logo: "images/Images myctmotors/Images myctmotors/Motomorini.webp",   pdf: "pdf/"},
+      { nom: "Hero",          logo: "images/Images myctmotors/Images myctmotors/Hero.webp", logoDark: "images/Images myctmotors/Images myctmotors/Hero.webp", pdf: "pdf/catalogue HERO.pdf"}
     ]
   },
   {
     nom: "QUAD & SSV",
     marques: [
       { nom: "T Motor", logo: "images/Images myctmotors/Images myctmotors/Tmotor.webp",  pdf: ""},
-      { nom: "Polaris", logo: "images/Images myctmotors/Images myctmotors/Polaris noir.webp", logoDark: "images/Images myctmotors/Images myctmotors/Polaris.webp", pdf: ""},
-      { nom: "Kymco",   logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",   pdf: ""}
+      { nom: "Polaris", logo: "images/Images myctmotors/Images myctmotors/Polaris noir.webp", logoDark: "images/Images myctmotors/Images myctmotors/Polaris.webp", pdf: "pdf/260917 - Catalogue - POLARIS.pdf"},
+      { nom: "Kymco",   logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",   pdf: "pdf/catalogue KYMCO.pdf"}
     ]
   },
   {
@@ -145,7 +145,6 @@ function afficherMarques(pole) {
           SUIVI.definirCatalogue(nomMarque, pdfMarque);
           SUIVI.ajouterAction(nomMarque + " sélectionné");
         }
-        if (window.CTLoader) CTLoader.show("Ouverture du catalogue…");
         window.location.href = lienCatalogue;
       });
     }

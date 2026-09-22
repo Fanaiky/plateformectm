@@ -7,25 +7,8 @@
   <link rel="icon" type="image/png" href="images/Logo CTmotors Fond Noir.webp">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
-  <script src="loader.js"></script>
 </head>
 <body>
-  <!-- Écran de chargement (splash) affiché à l'ouverture de la page -->
-  <div class="ct-loader ct-loader--fixed" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
-    <div class="ct-loader__stage">
-      <div class="ct-loader__orbit">
-        <span class="ct-loader__hex" aria-hidden="true"></span>
-        <span class="ct-loader__dash" aria-hidden="true"></span>
-        <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <div class="ct-loader__badge">
-          <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
-        </div>
-      </div>
-      <p class="ct-loader__title">Chargement…</p>
-      <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="brand">
       <a class="brand-link" href="liste-pole.html" title="Accueil">
@@ -52,97 +35,11 @@
 
     <!-- Zone d'affichage du PDF (seul le PDF est visible) -->
     <div class="pdf-frame-wrap">
-      <!-- Boutons flottants en haut à droite du PDF -->
-      <div class="pdf-fab-group">
-        <a id="downloadBtn" class="download-fab" href="#" download title="Télécharger le catalogue" aria-label="Télécharger">
-          <span class="download-fab-icon">&#8681;</span>
-          <span class="download-fab-text">Télécharger</span>
-        </a>
-      </div>
       <iframe id="pdfFrame" class="pdf-frame" title="Catalogue PDF"></iframe>
-
-      <!-- Écran de chargement affiché le temps que le PDF se charge -->
-      <div class="ct-loader" id="ctLoader" role="status" aria-live="polite" aria-label="Chargement du catalogue">
-        <div class="ct-loader__stage">
-          <div class="ct-loader__orbit">
-            <span class="ct-loader__hex" aria-hidden="true"></span>
-            <span class="ct-loader__dash" aria-hidden="true"></span>
-            <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <div class="ct-loader__badge">
-              <img class="ct-loader__logo" data-theme-logo src="images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
-            </div>
-          </div>
-          <p class="ct-loader__title">Préparation de votre catalogue</p>
-          <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
-          <p class="ct-loader__hint">Un instant, nous chargeons le catalogue…</p>
-        </div>
-      </div>
     </div>
 
     <p id="noPdf" class="pdf-missing hidden">Aucun catalogue à afficher.</p>
   </main>
-
-  <!-- ===== Fenêtre : demande de test drive ===== -->
-  <div class="td-overlay" id="testDriveModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle" hidden>
-    <div class="td-modal">
-      <button type="button" class="td-close" id="tdClose" aria-label="Fermer">&times;</button>
-      <p class="eyebrow">CT MOTORS</p>
-      <h2 id="tdTitle" class="titre-vert">Demander un test drive</h2>
-      <p class="td-subtitle">Renseignez vos coordonnées et vos préférences, nous vous recontacterons pour organiser votre essai.</p>
-
-      <form class="td-form" id="tdForm" novalidate>
-        <div class="td-field">
-          <label for="tdNom">Nom *</label>
-          <input type="text" id="tdNom" name="nom" autocomplete="family-name" required>
-        </div>
-        <div class="td-field">
-          <label for="tdPrenom">Prénom *</label>
-          <input type="text" id="tdPrenom" name="prenom" autocomplete="given-name" required>
-        </div>
-        <div class="td-field">
-          <label for="tdTel">Téléphone *</label>
-          <input type="tel" id="tdTel" name="tel" autocomplete="tel" required>
-        </div>
-        <div class="td-field">
-          <label for="tdMail">E-mail *</label>
-          <input type="email" id="tdMail" name="mail" autocomplete="email" required>
-        </div>
-        <div class="td-field">
-          <label for="tdVehiculeActuel">Véhicule actuel</label>
-          <input type="text" id="tdVehiculeActuel" name="vehiculeActuel" placeholder="Ex. : Yamaha NMAX">
-        </div>
-        <div class="td-field">
-          <label for="tdVehiculeSouhaite">Véhicule souhaité *</label>
-          <input type="text" id="tdVehiculeSouhaite" name="vehiculeSouhaite" required>
-        </div>
-        <div class="td-field">
-          <label for="tdDate">Date souhaitée *</label>
-          <input type="date" id="tdDate" name="date" required>
-        </div>
-        <div class="td-field">
-          <label for="tdCreneau">Créneau souhaité *</label>
-          <select id="tdCreneau" name="creneau" required>
-            <option value="" selected disabled>Choisir un créneau</option>
-            <option value="Matin (08h - 12h)">Matin (08h - 12h)</option>
-            <option value="Après-midi (12h - 17h)">Après-midi (12h - 17h)</option>
-            <option value="Fin de journée (17h - 19h)">Fin de journée (17h - 19h)</option>
-          </select>
-        </div>
-        <div class="td-field td-field--full">
-          <label for="tdCommentaire">Commentaire éventuel</label>
-          <textarea id="tdCommentaire" name="commentaire" rows="3" placeholder="Une précision sur votre demande ?"></textarea>
-        </div>
-
-        <p class="td-error" id="tdError" hidden>Veuillez remplir correctement les champs obligatoires (*).</p>
-
-        <div class="td-actions">
-          <button type="button" class="pill-button" id="tdCancel">Annuler</button>
-          <button type="submit" class="pill-button pill-button-fill" id="tdSubmit">Envoyer la demande</button>
-        </div>
-        <p class="td-feedback" id="tdFeedback" hidden></p>
-      </form>
-    </div>
-  </div>
 
   <!-- ===== Pied de page : contacts et adresse ===== -->
   <footer class="site-footer">
@@ -156,13 +53,19 @@
       </div>
       <div class="footer-col">
         <h3>Adresse</h3>
-        <p>ANDRAHARO<br>Madagascar</p>
+        <div class="footer-map">
+          <iframe
+            src="https://www.google.com/maps?q=CT+Motors,+Rue+Docteur+Joseph+Raseta,+Antananarivo,+Madagascar&output=embed"
+            title="Localisation de CT Motors"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
       <div class="footer-col">
         <h3>Contact</h3>
         <p>
           Tél : <a href="tel:+261000000000">+261 00 000 00 00</a><br>
-          Email : <a href="mailto:contact@ctimotors.mg">contact@ctimotors.mg</a>
+          <a href="https://ctmotors.mg/contact-ctmotors/">Contactez-nous</a>    
         </p>
       </div>
     </div>
@@ -171,6 +74,5 @@
 
   <script defer src="suivi.js"></script>
   <script defer src="catalogue.js"></script>
-  <script defer src="test-drive.js"></script>
 </body>
 </html>
