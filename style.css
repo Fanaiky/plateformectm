@@ -910,6 +910,10 @@ h1 { font-size: clamp(34px, 5vw, 58px); }
 .ct-loader--inline .ct-loader__sat i:nth-child(3) { transform: rotate(180deg) translateX(50px); opacity: .5; }
 .ct-loader--inline .ct-loader__sat i:nth-child(4) { transform: rotate(270deg) translateX(50px); opacity: .75; }
 .ct-loader--inline .ct-loader__title { font-size: 15px; }
+/* Une fois masqué, on le retire du flux : sinon, sur mobile (iOS notamment),
+   un overlay au-dessus de l'iframe continue de bloquer le défilement tactile
+   du PDF, même avec pointer-events:none. */
+.ct-loader--inline.is-hidden { display: none; }
 
 .ct-loader__stage {
   display: flex;
