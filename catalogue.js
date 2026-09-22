@@ -85,19 +85,27 @@ if (pdf) {
   // n'est pas terminé (réseau lent, PDF volumineux...).
   const filet = setTimeout(masquerLoader, 15000);
 
-  // On empêche le clic droit sur la zone (menu "Enregistrer l'image sous...").
-  pdfCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  // Deux modes selon le contexte :
+  //  - Servi par un serveur (http/https) : rendu PDF.js en images, donc pas
+  //    de bouton "Télécharger" (protection des catalogues confidentiels).
+  //  - Ouvert en local par double-clic (file://) : les navigateurs bloquent
+  //    fetch()/PDF.js, on affiche donc le PDF via son chemin dans une iframe
+  //    pour qu'il reste consultable sur la machine.
+  if (location.protocol === "file:") {
+    afficherPdfLocal(pdf, masquerLoader);
+  } else {
+    // On empêche le clic droit sur la zone (menu "Enregistrer l'image sous...").
+    pdfCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
-  // Rendu du PDF page par page dans des <canvas> : le fichier n'est jamais
-  // remis au lecteur natif du navigateur, donc pas de bouton "Télécharger".
-  afficherPdf(pdf, masquerLoader).catch((err) => {
-    console.error("Échec du rendu PDF :", err);
-    clearTimeout(filet);
-    masquerLoader();
-    pdfCanvas.classList.add("hidden");
-    noPdf.textContent = "Impossible d'afficher le catalogue.";
-    noPdf.classList.remove("hidden");
-  });
+    afficherPdf(pdf, masquerLoader).catch((err) => {
+      console.error("Échec du rendu PDF :", err);
+      clearTimeout(filet);
+      masquerLoader();
+      pdfCanvas.classList.add("hidden");
+      noPdf.textContent = "Impossible d'afficher le catalogue.";
+      noPdf.classList.remove("hidden");
+    });
+  }
 
   window.SUIVI && SUIVI.ajouterAction("Catalogue " + nom + " ouvert");
 } else {
@@ -106,6 +114,22 @@ if (pdf) {
   const pdfLoader = document.getElementById("pdfLoader");
   if (pdfLoader) pdfLoader.classList.add("is-hidden");
   noPdf.classList.remove("hidden");
+}
+
+// ---------------------------------------------------------------------------
+// Affichage local (file://) : le lecteur PDF natif via une iframe.
+// C'est le seul moyen d'afficher un PDF en double-cliquant sur le HTML, car
+// les navigateurs bloquent fetch()/PDF.js sur file://. Sur un serveur, on
+// utilise afficherPdf() ci-dessous (protégé contre le téléchargement).
+// ---------------------------------------------------------------------------
+function afficherPdfLocal(url, onCharge) {
+  const frame = document.createElement("iframe");
+  frame.className = "pdf-frame";
+  frame.title = "Catalogue PDF";
+  frame.addEventListener("load", onCharge);
+  frame.src = url + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
+  pdfCanvas.classList.add("pdf-canvas--native");
+  pdfCanvas.appendChild(frame);
 }
 
 // ---------------------------------------------------------------------------
