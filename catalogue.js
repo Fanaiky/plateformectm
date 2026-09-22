@@ -72,12 +72,28 @@ if (pdf) {
   const pdfNom = nomDuPdf(pdf);
   window.SUIVI && SUIVI.definirCatalogue(nom, pdfNom);
 
+  // Petit loader CT Motors dans la zone PDF, masqué une fois le PDF affiché.
+  const pdfLoader = document.getElementById("pdfLoader");
+  let pdfPret = false;
+  const masquerLoader = () => {
+    if (pdfPret) return;
+    pdfPret = true;
+    if (pdfLoader) pdfLoader.classList.add("is-hidden");
+  };
+
+  // Masque le loader une fois le PDF affiché, avec un filet de sécurité au cas
+  // où l'événement "load" ne se déclencherait pas (PDF bloqué, réseau lent...).
+  pdfFrame.addEventListener("load", masquerLoader);
+  setTimeout(masquerLoader, 15000);
+
   // Ajuste la page à la largeur : la hauteur reste défilable verticalement.
   pdfFrame.src = pdf + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
 
   window.SUIVI && SUIVI.ajouterAction("Catalogue " + nom + " ouvert");
 } else {
-  // Aucun PDF fourni : on masque la zone et on affiche un message
+  // Aucun PDF fourni : on masque la zone (et son loader) et on affiche un message
   pdfFrame.classList.add("hidden");
+  const pdfLoader = document.getElementById("pdfLoader");
+  if (pdfLoader) pdfLoader.classList.add("is-hidden");
   noPdf.classList.remove("hidden");
 }
