@@ -146,8 +146,10 @@
         form.reset();
         prefill();
       })
-      .catch(() => {
-        feedback.textContent = "L'envoi a échoué. Vérifiez votre connexion et réessayez.";
+      .catch((err) => {
+        console.error("Échec de l'envoi du test drive :", err);
+        const detail = err && err.message ? " " + err.message : "";
+        feedback.textContent = "Le service d'envoi a refusé la demande." + detail;
         feedback.className = "td-feedback is-error";
         feedback.hidden = false;
       })

@@ -19,10 +19,11 @@ const SUIVI = (function () {
      les actions sont suivies mais AUCUN e-mail n'est envoyé.
      ------------------------------------------------------------------- */
   const CONFIG = {
-    PUBLIC_KEY:  "2f0qqXgwHhH-j52kU",   // Account > API Keys > Public Key
-    SERVICE_ID:  "service_hno9y8q",   // Email Services > Service ID (service testé avec succès)
-    TEMPLATE_ID: "template_bldmh2d",   // Email Templates > Template ID (ex. "template_xxx")
-    EMAIL_DEST:  "fiaro.loyola.andria@gmail.com"  // adresse qui recevra les stats
+    PUBLIC_KEY:  "Lq9qTkEIXE_ubAqxQ",   // Account > API Keys > Public Key
+    SERVICE_ID:  "service_b3h30kk",   // Email Services > Service ID (service testé avec succès)
+    TEMPLATE_ID: "template_n9mpgcg",   // Email Templates > Template ID (ex. "template_xxx")
+    TEST_DRIVE_TEMPLATE_ID: "template_ye3olrv",        // Template dédiée au test drive (optionnelle)
+    EMAIL_DEST:  "fehizoro2401@gmail.com"  // adresse qui recevra les stats
   };
 
   function vide()  {
@@ -148,15 +149,16 @@ const SUIVI = (function () {
   // Poste des template_params vers l'API EmailJS. Renvoie une Promise<bool>.
   // On utilise fetch({ keepalive:true }) : la requête se termine MÊME si la page
   // change juste après (redirection) -> l'e-mail n'est plus jamais annulé.
-  function poster(templateParams, texteSecours) {
-    if (!CONFIG.PUBLIC_KEY || !CONFIG.SERVICE_ID || !CONFIG.TEMPLATE_ID) {
+  function poster(templateParams, texteSecours, templateId) {
+    const identifiantTemplate = templateId || CONFIG.TEMPLATE_ID;
+    if (!CONFIG.PUBLIC_KEY || !CONFIG.SERVICE_ID || !identifiantTemplate) {
       console.warn("EmailJS non configuré — e-mail non envoyé.\n" + (texteSecours || ""));
       return Promise.resolve(false);
     }
 
     const payload = {
       service_id:  CONFIG.SERVICE_ID,
-      template_id: CONFIG.TEMPLATE_ID,
+      template_id: identifiantTemplate,
       user_id:     CONFIG.PUBLIC_KEY,
       template_params: templateParams
     };
@@ -167,8 +169,16 @@ const SUIVI = (function () {
       body:    JSON.stringify(payload),
       keepalive: true
     })
-      .then((r) => r.ok)
-      .catch((err) => { console.error("Échec envoi e-mail :", err); return false; });
+      .then(async (r) => {
+        if (r.ok) return true;
+        const detail = await r.text();
+        console.error("EmailJS a refusé l'envoi :", r.status, detail);
+        throw new Error("EmailJS " + r.status + (detail ? " : " + detail : ""));
+      })
+      .catch((err) => {
+        console.error("Échec envoi e-mail :", err);
+        throw err;
+      });
   }
 
   // Envoie le récapitulatif de suivi du prospect.
@@ -190,7 +200,7 @@ const SUIVI = (function () {
       historique:   construireTexte(d),   // version texte (secours)
       message_html: construireHTML(d),    // version HTML (jolie)
       destinataire: CONFIG.EMAIL_DEST
-    }, construireTexte(d));
+    }, construireTexte(d)).catch(() => false);
   }
 
   // Construit le récapitulatif texte d'une demande de test drive (secours).
@@ -247,18 +257,32 @@ const SUIVI = (function () {
   // Envoie une demande de test drive par e-mail. Renvoie une Promise<bool>.
   function envoyerTestDrive(infos) {
     const nomComplet = (infos.prenom + " " + infos.nom).trim();
+    const creneaux = { matin: "Matin", "apres-midi": "Après-midi", journee: "Journée" };
     return poster({
       sujet:        "Demande de test drive - " + (infos.vehiculeSouhaite || "CT Motors"),
-      nom:          nomComplet,
+      nom:          infos.nom,
+      prenom:       infos.prenom,
+      nom_famille:  infos.nom,
       tel:          infos.tel,
       mail:         infos.mail,
+      vehiculeSouhaite: infos.vehiculeSouhaite,
+      vehiculeActuel: infos.vehiculeActuel,
+      date:          infos.date,
+      creneau:       infos.creneau,
+      commentaire:   infos.commentaire,
+      telephone:     infos.tel,
+      email:         infos.mail,
+      vehicule_souhaite: infos.vehiculeSouhaite,
+      vehicule_actuel:   infos.vehiculeActuel,
+      date_souhaitee:    infos.date,
+      creneau_souhaite:  creneaux[infos.creneau] || infos.creneau,
       catalogue:    infos.vehiculeSouhaite,
       nom_catalogue: infos.vehiculeSouhaite,
       pdf:          "",
       historique:   construireTexteTestDrive(infos),   // version texte (secours)
       message_html: construireTestDriveHTML(infos),    // version HTML (jolie)
       destinataire: CONFIG.EMAIL_DEST
-    }, construireTexteTestDrive(infos));
+    }, construireTexteTestDrive(infos), CONFIG.TEST_DRIVE_TEMPLATE_ID);
   }
 
   // Vide l'historique (nouvelle visite)
