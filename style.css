@@ -116,7 +116,7 @@ button { cursor: pointer; }
   background-color: var(--bg-6);
 }
 .iti__selected-country-primary{
-  border-radius: 20px 0px 0px 20px;
+  border-radius: 23px 0px 0px 23px;
 }
 
 .field label[for="tel"] {
