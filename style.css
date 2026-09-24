@@ -19,14 +19,14 @@
   --muted: #9aa39c;      /* texte secondaire */
   --accent: #3cb54a;     /* vert vif du logo CT motors */
   --accent-dark: #2b8f38;
-  --danger: #ff6b6b;
+  --danger: #fc0303;
   --brd:#333;
   --brd-3:#e2e6e2;
   --brd-top:#000;
   --brd-4:rgba(0, 0, 0, .35);
-  --brd-error:rgba(255, 154, 154, .7);
+  --brd-error:rgba(196, 42, 42, 0.842);
   --brd-true:#3a423a;
-  --err:#e11d2a;
+  --err:#e91220;
   --shadow-2:rgba(19, 18, 18, 0.918);
   --shadow-3:rgba(255, 154, 154, .12);
   --shadow-true:rgba(63, 174, 78, .12);
@@ -108,12 +108,15 @@ button { cursor: pointer; }
 }
 
 .iti__country-list {
-  background-color: var(--bg-4);
+  background-color: var(--bg);
   color: var(--text);
   border: 1px solid var(--brd);
 }
 .iti__country-list .iti__country:hover {
-  background-color: var(--bg-4);
+  background-color: var(--bg-6);
+}
+.iti__selected-country-primary{
+  border-radius: 20px 0px 0px 20px;
 }
 
 .field label[for="tel"] {
@@ -169,7 +172,7 @@ button { cursor: pointer; }
 }
 
 .error {
-    color: var(--error);              /* rouge adouci, moins agressif sur fond sombre */
+    color: var(--err);              /* rouge adouci, moins agressif sur fond sombre */
     font-size: 13px;
     line-height: 1.4;
     text-align: left;
