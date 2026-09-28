@@ -81,20 +81,20 @@ Le plan gratuit permet **200 e-mails / mois** — largement suffisant pour comme
    - `{{nom}}` : nom et prénom
    - `{{mail}}` : adresse e-mail
    - `{{tel}}` : téléphone
+   - `{{secteur}}` : secteur d'activité
    - `{{catalogue}}` : catalogue choisi par le client
-   - `{{pdf}}` : nom du fichier PDF téléchargé
+   - `{{catalogues_consultes}}` : résumé des catalogues consultés
    - `{{date_heure_connexion}}` : date et heure de connexion
-   - `{{date_heure_telechargement}}` : date et heure du téléchargement
 
    Pour afficher directement ces informations sans la mise en forme HTML, tu peux utiliser :
    ```html
    <p><strong>Client :</strong> {{nom}}</p>
    <p><strong>E-mail :</strong> {{mail}}</p>
    <p><strong>Téléphone :</strong> {{tel}}</p>
+   <p><strong>Secteur :</strong> {{secteur}}</p>
    <p><strong>Catalogue choisi :</strong> {{catalogue}}</p>
-   <p><strong>PDF téléchargé :</strong> {{pdf}}</p>
+   <p><strong>Catalogues consultés :</strong> {{catalogues_consultes}}</p>
    <p><strong>Connexion :</strong> {{date_heure_connexion}}</p>
-   <p><strong>Téléchargement :</strong> {{date_heure_telechargement}}</p>
    {{{message_html}}}
    ```
 

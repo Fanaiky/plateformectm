@@ -85,12 +85,7 @@ if (pdf) {
   // n'est pas terminé (réseau lent, PDF volumineux...).
   const filet = setTimeout(masquerLoader, 15000);
 
-  // Deux modes selon le contexte :
-  //  - Servi par un serveur (http/https) : rendu PDF.js en images, donc pas
-  //    de bouton "Télécharger" (protection des catalogues confidentiels).
-  //  - Ouvert en local par double-clic (file://) : les navigateurs bloquent
-  //    fetch()/PDF.js, on affiche donc le PDF via son chemin dans une iframe
-  //    pour qu'il reste consultable sur la machine.
+  // En local, PDF.js ne peut pas récupérer le fichier via fetch().
   if (location.protocol === "file:") {
     afficherPdfLocal(pdf, masquerLoader);
   } else {
@@ -116,12 +111,6 @@ if (pdf) {
   noPdf.classList.remove("hidden");
 }
 
-// ---------------------------------------------------------------------------
-// Affichage local (file://) : le lecteur PDF natif via une iframe.
-// C'est le seul moyen d'afficher un PDF en double-cliquant sur le HTML, car
-// les navigateurs bloquent fetch()/PDF.js sur file://. Sur un serveur, on
-// utilise afficherPdf() ci-dessous (protégé contre le téléchargement).
-// ---------------------------------------------------------------------------
 function afficherPdfLocal(url, onCharge) {
   const frame = document.createElement("iframe");
   frame.className = "pdf-frame";

@@ -14,10 +14,12 @@
 const nomInput  = document.getElementById('nom');
 const mailInput = document.getElementById('mail');
 const telInput  = document.getElementById('tel');
+const secteurInput = document.getElementById('secteur');
 
 const errNom  = document.getElementById('errNom');
 const errMail = document.getElementById('errMail');
 const errTel  = document.getElementById('errTel');
+const errSecteur = document.getElementById('errSecteur');
 
 /* ---------- TÉLÉPHONE INTERNATIONAL (intl-tel-input) ---------- */
 
@@ -56,6 +58,9 @@ function isMailValid(mail) {
 function isTelValid() {
   // utilise la validation propre à intl-tel-input (dépend du pays choisi)
   return telInput.value.trim() !== '' && iti.isValidNumber();
+}
+function isSecteurValid(secteur) {
+  return secteur.trim().length >= 3;
 }
 
 /* ---------- HELPER : bascule erreur (message + bordure rouge) ---------- */
@@ -111,6 +116,16 @@ telInput.addEventListener('input', function () {
   }
 });
 
+secteurInput.addEventListener('input', function () {
+  if (isSecteurValid(secteurInput.value)) {
+    setFieldState(secteurInput, errSecteur, true);
+  }
+});
+
+secteurInput.addEventListener('blur', function () {
+  setFieldState(secteurInput, errSecteur, isSecteurValid(secteurInput.value));
+});
+
 // intl-tel-input déclenche cet événement quand le pays change
 telInput.addEventListener('countrychange', function () {
   if (telInput.value.trim() !== '') {
@@ -128,10 +143,12 @@ function validateForm(nom, mail) {
   const nomOk  = isNomValid(nom);
   const mailOk = isMailValid(mail);
   const telOk  = isTelValid();
+  const secteurOk = isSecteurValid(secteurInput.value);
 
   setFieldState(nomInput, errNom, nomOk);
   setFieldState(mailInput, errMail, mailOk);
   setFieldState(telInput, errTel, telOk);
+  setFieldState(secteurInput, errSecteur, secteurOk);
 
   return nomOk && mailOk && telOk;
 }
@@ -148,7 +165,7 @@ form.addEventListener('submit', function (e) {
   const nom  = nomInput.value.trim();
   const mail = mailInput.value.trim();
   const tel  = iti.getNumber(); // numéro complet au format international, ex: +33612345678
-
+  const secteur = secteurInput.value.trim();
   // À partir d'ici, on autorise l'affichage des erreurs (validation live ensuite)
   formSubmitted = true;
 
@@ -164,7 +181,7 @@ form.addEventListener('submit', function (e) {
 
   // Nouvelle visite : on repart d'un historique propre
   SUIVI.reinitialiser();
-  SUIVI.definirProspect(nom, tel, mail);
+  SUIVI.definirProspect(nom, tel, mail, secteur);
   SUIVI.ajouterAction("Connexion au catalogue");
 
   // Envoi (non bloquant, survit à la redirection) puis on passe à la suite
