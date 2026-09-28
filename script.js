@@ -19,11 +19,11 @@
    ===================================================================== */
 
 // Logo utilisé quand une marque n'a pas d'image propre
-const LOGO_PAR_DEFAUT = "images/Kaiyi-Logo.png";
+// const LOGO_PAR_DEFAUT = "images/Kaiyi-Logo.png";
 
 // PDF utilisé par défaut pour TOUTES les marques (temporaire : catalogue Yamaha)
 // -> quand chaque marque aura son PDF, mettez-le dans son bloc "pdf: ..."
-const PDF_PAR_DEFAUT = "pdf/catalogue-yamaha.pdf";
+const PDF_PAR_DEFAUT = "none";
 
 const POLES = [
   {
@@ -40,7 +40,7 @@ const POLES = [
       { nom: "Royal Enfield", logo: "images/Images myctmotors/Images myctmotors/Poyal Enfield.webp", pdf: "pdf/catalogue RE.pdf"},
       { nom: "Kymco",         logo: "images/Images myctmotors/Images myctmotors/Kymco.webp",        pdf: "pdf/catalogue KYMCO.pdf"},
       { nom: "Horwin",        logo: "images/Images myctmotors/Images myctmotors/Horwin clair.webp", logoDark: "images/Images myctmotors/Images myctmotors/Horwin.webp", pdf: "pdf/catalogue HORWIN.pdf"},
-      { nom: "Motomorini",    logo: "images/Images myctmotors/Images myctmotors/Motomorini.webp",   pdf: "pdf/"},
+      { nom: "Motomorini",    logo: "images/Images myctmotors/Images myctmotors/Motomorini.webp",   pdf: ""},
       { nom: "Hero",          logo: "images/Images myctmotors/Images myctmotors/Hero.webp", logoDark: "images/Images myctmotors/Images myctmotors/Hero.webp", pdf: "pdf/catalogue HERO.pdf"}
     ]
   },
