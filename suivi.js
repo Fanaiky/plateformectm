@@ -28,24 +28,28 @@ const SUIVI = (function () {
 
   function vide()  {
     return {
-      prospect: { nom: "", tel: "", mail: "" },
+      prospect: { nom: "", tel: "", mail: "" , secteur: ""},
       catalogue: "",
       pdf: "",
       dateConnexion: "",
-      dateTelechargement: "",
+      cataloguesConsultes: [],
       historique: []
     };
   }
   function charger() {
-    try { return JSON.parse(localStorage.getItem(CLE)) || vide(); }
+    try {
+      const d = JSON.parse(localStorage.getItem(CLE)) || vide();
+      if (!Array.isArray(d.cataloguesConsultes)) d.cataloguesConsultes = [];
+      return d;
+    }
     catch (e) { return vide(); }
   }
   function sauver(d) { localStorage.setItem(CLE, JSON.stringify(d)); }
 
   // Enregistre les informations du prospect
-  function definirProspect(nom, tel, mail) {
+  function definirProspect(nom, tel, mail, secteur) {
     const d = charger();
-    d.prospect = { nom: nom || "", tel: tel || "", mail: mail || "" };
+    d.prospect = { nom: nom || "", tel: tel || "", mail: mail || "", secteur: secteur || "" };
     d.dateConnexion = new Date().toISOString();
     sauver(d);
   }
@@ -54,12 +58,10 @@ const SUIVI = (function () {
     const d = charger();
     d.catalogue = catalogue || "";
     d.pdf = pdf || "";
-    sauver(d);
-  }
-
-  function enregistrerTelechargement() {
-    const d = charger();
-    d.dateTelechargement = new Date().toISOString();
+    if (!Array.isArray(d.cataloguesConsultes)) d.cataloguesConsultes = [];
+    if (catalogue && !d.cataloguesConsultes.includes(catalogue)) {
+      d.cataloguesConsultes.push(catalogue);
+    }
     sauver(d);
   }
 
@@ -90,10 +92,10 @@ const SUIVI = (function () {
     t += "Nom : " + (p.nom || "-") + "\n";
     t += "Téléphone : " + (p.tel || "-") + "\n";
     t += "E-mail : " + (p.mail || "-") + "\n";
+    t += "Secteur : " + (p.secteur || "-") + "\n";
     t += "Catalogue choisi : " + (d.catalogue || "-") + "\n";
-    t += "PDF téléchargé : " + (d.pdf || "-") + "\n";
+    t += "Catalogues consultés : " + (d.cataloguesConsultes.length ? d.cataloguesConsultes.join(", ") : "-") + "\n";
     t += "Date de connexion : " + dateLisible(d.dateConnexion) + "\n";
-    t += "Date de téléchargement : " + dateLisible(d.dateTelechargement) + "\n";
     t += "Historique\n";
     if (d.historique.length === 0) t += "• (aucune action)\n";
     else d.historique.forEach((a) => { t += "• " + a + "\n"; });
@@ -131,10 +133,10 @@ const SUIVI = (function () {
             '<tr><td style="padding:6px 0;color:#7a857e;width:120px;">Prospect</td><td style="padding:6px 0;font-weight:700;">' + html(p.nom) + '</td></tr>' +
             '<tr><td style="padding:6px 0;color:#7a857e;">Téléphone</td><td style="padding:6px 0;">' + html(p.tel) + '</td></tr>' +
             '<tr><td style="padding:6px 0;color:#7a857e;">E-mail</td><td style="padding:6px 0;">' + html(p.mail) + '</td></tr>' +
+            '<tr><td style="padding:6px 0;color:#7a857e;">Secteur</td><td style="padding:6px 0;font-weight:700;">' + html(p.secteur) + '</td></tr>' +
             '<tr><td style="padding:6px 0;color:#7a857e;">Catalogue</td><td style="padding:6px 0;font-weight:700;">' + html(d.catalogue) + '</td></tr>' +
-            '<tr><td style="padding:6px 0;color:#7a857e;">PDF téléchargé</td><td style="padding:6px 0;">' + html(d.pdf) + '</td></tr>' +
+            '<tr><td style="padding:6px 0;color:#7a857e;">Catalogues consultés</td><td style="padding:6px 0;font-weight:700;">' + html(d.cataloguesConsultes.join(", ")) + '</td></tr>' +
             '<tr><td style="padding:6px 0;color:#7a857e;">Connexion</td><td style="padding:6px 0;">' + html(dateLisible(d.dateConnexion)) + '</td></tr>' +
-            '<tr><td style="padding:6px 0;color:#7a857e;">Téléchargement</td><td style="padding:6px 0;">' + html(dateLisible(d.dateTelechargement)) + '</td></tr>' +
           '</table>' +
           '<h3 style="margin:22px 0 6px;font-size:13px;letter-spacing:2px;color:#3cb54a;text-transform:uppercase;">Historique</h3>' +
           '<ul style="list-style:none;margin:0;padding:0;font-size:15px;">' + lignes + '</ul>' +
@@ -189,14 +191,12 @@ const SUIVI = (function () {
       nom:          d.prospect.nom,
       tel:          d.prospect.tel,
       mail:         d.prospect.mail,
+      secteur:      d.prospect.secteur,
       catalogue:    d.catalogue,
-      pdf:          d.pdf,
       nom_catalogue: d.catalogue,
-      nom_pdf:      d.pdf,
+      catalogues_consultes: d.cataloguesConsultes.join(", "),
       date_connexion: d.dateConnexion,
       date_heure_connexion: dateLisible(d.dateConnexion),
-      date_telechargement: d.dateTelechargement,
-      date_heure_telechargement: dateLisible(d.dateTelechargement),
       historique:   construireTexte(d),   // version texte (secours)
       message_html: construireHTML(d),    // version HTML (jolie)
       destinataire: CONFIG.EMAIL_DEST
@@ -291,7 +291,6 @@ const SUIVI = (function () {
   return {
     definirProspect,
     definirCatalogue,
-    enregistrerTelechargement,
     ajouterAction,
     construireTexte,
     construireHTML,
@@ -305,3 +304,12 @@ const SUIVI = (function () {
 // Rend SUIVI accessible partout via window.SUIVI
 // (un "const" global n'est pas automatiquement attaché à window)
 window.SUIVI = SUIVI;
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const bouton = event.target.closest(".logout-button");
+  if (!bouton) return;
+
+  const prospect = SUIVI.charger().prospect;
+  SUIVI.envoyer("Déconnexion - " + (prospect.nom || "CT Motors"));
+});
