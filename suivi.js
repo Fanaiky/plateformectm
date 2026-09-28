@@ -307,12 +307,9 @@ window.SUIVI = SUIVI;
 
 document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
-  const bouton = event.target.closest(".back-button, .logout-button");
+  const bouton = event.target.closest(".logout-button");
   if (!bouton) return;
 
   const prospect = SUIVI.charger().prospect;
-  const sujet = bouton.classList.contains("logout-button")
-    ? "Déconnexion - " + (prospect.nom || "CT Motors")
-    : "Retour - catalogue consulté - " + (prospect.nom || "CT Motors");
-  SUIVI.envoyer(sujet);
+  SUIVI.envoyer("Déconnexion - " + (prospect.nom || "CT Motors"));
 });
