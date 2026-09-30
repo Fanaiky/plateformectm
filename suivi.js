@@ -36,6 +36,7 @@ const SUIVI = (function () {
       historique: []
     };
   }
+
   function charger() {
     try {
       const d = JSON.parse(localStorage.getItem(CLE)) || vide();
@@ -44,6 +45,7 @@ const SUIVI = (function () {
     }
     catch (e) { return vide(); }
   }
+  
   function sauver(d) { localStorage.setItem(CLE, JSON.stringify(d)); }
 
   // Enregistre les informations du prospect
