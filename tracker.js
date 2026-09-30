@@ -1,11 +1,18 @@
 (function () {
-  // Récupère l'URL relative de la page actuelle (ex: "/index.html", "/contact.html")
   const pagePath = window.location.pathname || '/';
+
+  // 1. Exclure la page d'administration du tracking
+  if (pagePath.includes('dashboard.html')) {
+    return; // Interrompt l'exécution du script
+  }
+
+  // Adresse de votre serveur Express Node.js
+  const BACKEND_URL = 'http://localhost:3000';
   const entryTime = Date.now();
 
-  // 1. Enregistrer immédiatement la visite au chargement de la page
+  // 2. Enregistrer immédiatement la visite au chargement
   function trackView() {
-    fetch('/api/track-visit', {
+    fetch(`${BACKEND_URL}/api/track-visit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -17,7 +24,7 @@
     });
   }
 
-  // 2. Calculer et envoyer le temps passé lors du départ
+  // 3. Calculer et envoyer le temps passé lors du départ
   function trackTimeSpent() {
     const timeSpentSeconds = Math.round((Date.now() - entryTime) / 1000);
 
@@ -31,9 +38,9 @@
 
     // navigator.sendBeacon garantit l'envoi même si le navigateur se ferme
     if (navigator.sendBeacon) {
-      navigator.sendBeacon('/api/track-time', data);
+      navigator.sendBeacon(`${BACKEND_URL}/api/track-time`, data);
     } else {
-      fetch('/api/track-time', {
+      fetch(`${BACKEND_URL}/api/track-time`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: data,
@@ -45,7 +52,7 @@
   // Lancer le suivi de la visite initiale
   trackView();
 
-  // Écouter le changement de visibilité (fermeture d'onglet, changement d'onglet ou fermeture du navigateur)
+  // Écouter le changement de visibilité (fermeture d'onglet, changement d'onglet)
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') {
       trackTimeSpent();
