@@ -142,6 +142,7 @@ function afficherMarques(pole) {
           nom: nomMarque, pdf: pdfMarque, logo: logoMarque
         }));
         if (window.SUIVI) {
+          SUIVI.enregistrerClicCatalogue(nomMarque);
           SUIVI.definirCatalogue(nomMarque, pdfMarque);
           SUIVI.ajouterAction(nomMarque + " sélectionné");
         }
