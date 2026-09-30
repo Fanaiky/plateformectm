@@ -19,11 +19,11 @@ const SUIVI = (function () {
      les actions sont suivies mais AUCUN e-mail n'est envoyé.
      ------------------------------------------------------------------- */
   const CONFIG = {
-    PUBLIC_KEY:  "Lq9qTkEIXE_ubAqxQ",   // Account > API Keys > Public Key
-    SERVICE_ID:  "service_b3h30kk",   // Email Services > Service ID (service testé avec succès)
-    TEMPLATE_ID: "template_n9mpgcg",   // Email Templates > Template ID (ex. "template_xxx")
-    TEST_DRIVE_TEMPLATE_ID: "template_ye3olrv",        // Template dédiée au test drive (optionnelle)
-    EMAIL_DEST:  "fehizoro2401@gmail.com"  // adresse qui recevra les stats
+    PUBLIC_KEY:  "6Oy4r0_ZXWLve7UHZ",   // Account > API Keys > Public Key
+    SERVICE_ID:  "service_evcvztc",   // Email Services > Service ID (service testé avec succès)
+    TEMPLATE_ID: "template_zndx3vh",   // Email Templates > Template ID (ex. "template_xxx")
+    TEST_DRIVE_TEMPLATE_ID: "template_lpd2bei",        // Template dédiée au test drive (optionnelle)
+    EMAIL_DEST:  "rajonahsonfan@gmail.com"  // adresse qui recevra les stats
   };
 
   function vide()  {
@@ -36,6 +36,7 @@ const SUIVI = (function () {
       historique: []
     };
   }
+
   function charger() {
     try {
       const d = JSON.parse(localStorage.getItem(CLE)) || vide();
@@ -44,6 +45,7 @@ const SUIVI = (function () {
     }
     catch (e) { return vide(); }
   }
+  
   function sauver(d) { localStorage.setItem(CLE, JSON.stringify(d)); }
 
   // Enregistre les informations du prospect

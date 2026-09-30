@@ -19,11 +19,11 @@
    ===================================================================== */
 
 // Logo utilisé quand une marque n'a pas d'image propre
-const LOGO_PAR_DEFAUT = "images/Kaiyi-Logo.png";
+// const LOGO_PAR_DEFAUT = "images/Kaiyi-Logo.png";
 
 // PDF utilisé par défaut pour TOUTES les marques (temporaire : catalogue Yamaha)
 // -> quand chaque marque aura son PDF, mettez-le dans son bloc "pdf: ..."
-const PDF_PAR_DEFAUT = "pdf/catalogue-yamaha.pdf";
+const PDF_PAR_DEFAUT = "none";
 
 const POLES = [
   {
@@ -55,8 +55,8 @@ const POLES = [
   {
     nom: "TRICYCLE",
     marques: [
-      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", logoDark: "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp", pdf: ""},
-      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio.webp", logoDark: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: ""}
+      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", logoDark: "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp", pdf: "pdf/catalogue tricycles.pdf"},
+      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio.webp", logoDark: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: "pdf/catalogue tricycles.pdf"}
     ]
   }
 ];
