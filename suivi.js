@@ -19,12 +19,28 @@ const SUIVI = (function () {
      les actions sont suivies mais AUCUN e-mail n'est envoyé.
      ------------------------------------------------------------------- */
   const CONFIG = {
-    PUBLIC_KEY:  "6Oy4r0_ZXWLve7UHZ",   // Account > API Keys > Public Key
-    SERVICE_ID:  "service_evcvztc",   // Email Services > Service ID (service testé avec succès)
-    TEMPLATE_ID: "template_zndx3vh",   // Email Templates > Template ID (ex. "template_xxx")
-    TEST_DRIVE_TEMPLATE_ID: "template_lpd2bei",        // Template dédiée au test drive (optionnelle)
-    EMAIL_DEST:  "rajonahsonfan@gmail.com"  // adresse qui recevra les stats
+    PUBLIC_KEY:  "Lq9qTkEIXE_ubAqxQ",   // Account > API Keys > Public Key
+    SERVICE_ID:  "service_b3h30kk",   // Email Services > Service ID (service testé avec succès)
+    TEMPLATE_ID: "template_n9mpgcg",   // Email Templates > Template ID (ex. "template_xxx")
+    TEST_DRIVE_TEMPLATE_ID: "",        // Template dédiée au test drive (optionnelle)
+    EMAIL_DEST:  "fehizoro2401@gmail.com"  // adresse qui recevra les stats
   };
+
+  // Configuration indépendante, réservée aux statistiques de clics catalogue.
+  // Renseigner les identifiants d'un service et d'un template EmailJS dédiés.
+  const CONFIG_CLICS = {
+    PUBLIC_KEY:  "sEXVuZf2kVWiVMJ9M",
+    SERVICE_ID:  "service_r1dxe4g",
+    TEMPLATE_ID: "template_g4xrrdc",
+    EMAIL_DEST:  "fehizoroharijaonaidealy@gmail.com"
+  };
+
+  const CLE_CLICS_CATALOGUE = "cti_catalogue_clicks_v1";
+  const CLE_CLICS_EN_ATTENTE = "cti_catalogue_clicks_pending_since";
+  const CLE_CLICS_DERNIER_ESSAI = "cti_catalogue_clicks_last_attempt";
+  const DELAI_ENVOI_CLICS = 60 * 1000;
+  let minuteurClics = null;
+  let envoiClicsEnCours = false;
 
   function vide()  {
     return {
@@ -185,6 +201,125 @@ const SUIVI = (function () {
       });
   }
 
+  function chargerCompteursCatalogue() {
+    try {
+      const sauvegarde = JSON.parse(localStorage.getItem(CLE_CLICS_CATALOGUE) || "{}");
+      if (sauvegarde && typeof sauvegarde === "object" && !Array.isArray(sauvegarde)) {
+        return sauvegarde;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function envoyerStatistiquesClics() {
+    minuteurClics = null;
+    if (envoiClicsEnCours) return;
+    const compteurs = chargerCompteursCatalogue();
+    const enAttenteDepuis = Number(localStorage.getItem(CLE_CLICS_EN_ATTENTE));
+    if (!enAttenteDepuis || !Object.keys(compteurs).length) return;
+
+    const dernierEssai = Number(localStorage.getItem(CLE_CLICS_DERNIER_ESSAI)) || 0;
+    const prochainEnvoi = Math.max(
+      enAttenteDepuis + DELAI_ENVOI_CLICS,
+      dernierEssai + DELAI_ENVOI_CLICS
+    );
+    if (Date.now() < prochainEnvoi) {
+      programmerEnvoiClics();
+      return;
+    }
+
+    if (!CONFIG_CLICS.PUBLIC_KEY || !CONFIG_CLICS.SERVICE_ID ||
+        !CONFIG_CLICS.TEMPLATE_ID || !CONFIG_CLICS.EMAIL_DEST) return;
+
+    const instantane = JSON.stringify(compteurs);
+      const statistiquesTriees = Object.keys(compteurs)
+        .map((nom) => ({ nom, clics: Number(compteurs[nom]) || 0 }))
+        .sort((a, b) => a.clics - b.clics || a.nom.localeCompare(b.nom, "fr"));
+      const formatStatistique = (statistique) =>
+        statistique.nom + " (" + statistique.clics + " clic(s))";
+      const statistiquesTexte = statistiquesTriees
+        .map((statistique) => formatStatistique(statistique))
+      .join("\n");
+      const moinsClique = statistiquesTriees[0];
+      const plusClique = statistiquesTriees[statistiquesTriees.length - 1];
+
+    const payload = {
+      service_id: CONFIG_CLICS.SERVICE_ID,
+      template_id: CONFIG_CLICS.TEMPLATE_ID,
+      user_id: CONFIG_CLICS.PUBLIC_KEY,
+      template_params: {
+        sujet: "Statistiques des clics catalogue - CT Motors",
+          generated_at: new Date().toLocaleString("fr-FR"),
+          most_clicked: plusClique ? formatStatistique(plusClique) : "Aucun clic",
+          least_clicked: moinsClique ? formatStatistique(moinsClique) : "Aucun clic",
+          stats_text: statistiquesTexte || "Aucun clic enregistré",
+        destinataire: CONFIG_CLICS.EMAIL_DEST
+      }
+    };
+
+    try { localStorage.setItem(CLE_CLICS_DERNIER_ESSAI, String(Date.now())); } catch (e) {}
+  envoiClicsEnCours = true;
+
+    fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).then(async (reponse) => {
+      if (reponse.ok) {
+        const compteursActuels = JSON.stringify(chargerCompteursCatalogue());
+        if (compteursActuels === instantane) {
+          localStorage.removeItem(CLE_CLICS_EN_ATTENTE);
+        } else {
+          localStorage.setItem(CLE_CLICS_EN_ATTENTE, String(Date.now()));
+        }
+        return;
+      }
+      const detail = await reponse.text();
+      throw new Error("EmailJS clics " + reponse.status + (detail ? " : " + detail : ""));
+    }).catch((erreur) => {
+      console.error("Échec d'envoi des statistiques de clics :", erreur);
+    }).finally(() => {
+      envoiClicsEnCours = false;
+      programmerEnvoiClics();
+    });
+  }
+
+  function programmerEnvoiClics() {
+    if (envoiClicsEnCours) return;
+    if (minuteurClics !== null) clearTimeout(minuteurClics);
+    minuteurClics = null;
+
+    if (!CONFIG_CLICS.PUBLIC_KEY || !CONFIG_CLICS.SERVICE_ID ||
+        !CONFIG_CLICS.TEMPLATE_ID || !CONFIG_CLICS.EMAIL_DEST) return;
+
+    const enAttenteDepuis = Number(localStorage.getItem(CLE_CLICS_EN_ATTENTE));
+    if (!enAttenteDepuis) return;
+
+    const dernierEssai = Number(localStorage.getItem(CLE_CLICS_DERNIER_ESSAI)) || 0;
+    const prochainEnvoi = Math.max(
+      enAttenteDepuis + DELAI_ENVOI_CLICS,
+      dernierEssai + DELAI_ENVOI_CLICS
+    );
+    minuteurClics = setTimeout(envoyerStatistiquesClics, Math.max(0, prochainEnvoi - Date.now()));
+  }
+
+  // Cumule les clics localement; un seul e-mail regroupe chaque fenêtre d'une minute.
+  function enregistrerClicCatalogue(nomCatalogue) {
+    if (!nomCatalogue) return;
+
+    const compteurs = chargerCompteursCatalogue();
+    compteurs[nomCatalogue] = (Number(compteurs[nomCatalogue]) || 0) + 1;
+    try {
+      localStorage.setItem(CLE_CLICS_CATALOGUE, JSON.stringify(compteurs));
+      if (!localStorage.getItem(CLE_CLICS_EN_ATTENTE)) {
+        localStorage.setItem(CLE_CLICS_EN_ATTENTE, String(Date.now()));
+      }
+    } catch (e) {}
+
+    programmerEnvoiClics();
+  }
+
   // Envoie le récapitulatif de suivi du prospect.
   function envoyer(sujet) {
     const d = charger();
@@ -290,9 +425,12 @@ const SUIVI = (function () {
   // Vide l'historique (nouvelle visite)
   function reinitialiser() { localStorage.removeItem(CLE); }
 
+  programmerEnvoiClics();
+
   return {
     definirProspect,
     definirCatalogue,
+    enregistrerClicCatalogue,
     ajouterAction,
     construireTexte,
     construireHTML,
