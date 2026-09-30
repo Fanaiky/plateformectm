@@ -184,7 +184,9 @@
   </div>
 
   <script>
-    const BACKEND_URL = 'http://localhost:3000';
+    // Laisser vide ('') pour utiliser le même domaine/hôte en production,
+    // ou indiquez 'http://localhost:3000' si votre backend tourne séparément en local.
+    const BACKEND_URL = '';
 
     // 1. Vérification de la session
     if (sessionStorage.getItem('dashboard_auth') === 'true') {
@@ -229,7 +231,7 @@
           errorEl.classList.remove('hidden');
         }
       } catch (err) {
-        alert('Erreur : Impossible de contacter le serveur backend Node.js sur le port 3000.');
+        alert('Erreur : Impossible de contacter le serveur backend.');
       }
     }
 

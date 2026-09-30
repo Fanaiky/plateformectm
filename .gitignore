@@ -1,6 +1,9 @@
 # Dépendances (à ne jamais envoyer sur Git)
 node_modules/
 
+# Fichier de statistiques généré localement
+stats.json
+
 # Logs
 logs
 *.log

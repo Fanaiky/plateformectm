@@ -1,111 +1,100 @@
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
 const fs = require('fs');
+const path = require('path');
 
-// 1. Déclaration de l'application Express
 const app = express();
-const PORT = 3000;
+
+// Utiliser le port fourni par l'environnement (cPanel/Passenger) ou 3000 par défaut
+const PORT = process.env.PORT || 3000;
 const STATS_FILE = path.join(__dirname, 'stats.json');
 
-// --- MOT DE PASSE DU DASHBOARD ---
-const DASHBOARD_PASSWORD = "admin123";
+// Mot de passe d'administration (modifiable via la variable d'environnement cPanel)
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "votre_mot_de_passe_securise";
 
-// 2. Middlewares
-app.use(cors()); // Autorise le port 5500 à communiquer avec le port 3000
+app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(express.text());
 
-// Stockage des statistiques
-let stats = {
-  visits: {},
-  timeSpent: {}
-};
+// Servir tous les fichiers statiques directement depuis la racine du projet
+app.use(express.static(__dirname));
 
-function loadStats() {
-  if (fs.existsSync(STATS_FILE)) {
-    try {
-      const data = fs.readFileSync(STATS_FILE, 'utf8');
-      stats = JSON.parse(data);
-    } catch (err) {
-      console.error('Erreur lecture stats.json:', err);
-    }
-  } else {
-    saveStats();
+// Helper pour lire les données
+function readStats() {
+  if (!fs.existsSync(STATS_FILE)) {
+    return { visits: {}, timeSpent: {} };
   }
-}
-
-function saveStats() {
   try {
-    fs.writeFileSync(STATS_FILE, JSON.stringify(stats, null, 2), 'utf8');
+    const data = fs.readFileSync(STATS_FILE, 'utf8');
+    return JSON.parse(data);
   } catch (err) {
-    console.error('Erreur sauvegarde stats.json:', err);
+    return { visits: {}, timeSpent: {} };
   }
 }
 
-loadStats();
+// Helper pour sauvegarder les données
+function saveStats(stats) {
+  fs.writeFileSync(STATS_FILE, JSON.stringify(stats, null, 2), 'utf8');
+}
 
-// 3. ROUTES API
+// Routes API
 app.post('/api/login', (req, res) => {
-  const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-  const password = data ? data.password : null;
-
-  if (password === DASHBOARD_PASSWORD) {
-    return res.status(200).json({ status: 'ok', authenticated: true });
-  } else {
-    return res.status(401).json({ status: 'error', message: 'Mot de passe incorrect' });
+  const { password } = req.body;
+  if (password === ADMIN_PASSWORD) {
+    return res.status(200).json({ success: true, message: 'Connexion réussie' });
   }
+  return res.status(401).json({ success: false, message: 'Mot de passe incorrect' });
+});
+
+app.post('/api/track', (req, res) => {
+  const { page, timeSpent } = req.body;
+  if (!page) return res.status(400).json({ error: 'Nom de page requis' });
+
+  const stats = readStats();
+  if (!stats.visits[page]) stats.visits[page] = 0;
+  if (!stats.timeSpent[page]) stats.timeSpent[page] = 0;
+
+  stats.visits[page] += 1;
+  if (timeSpent && typeof timeSpent === 'number') {
+    stats.timeSpent[page] += timeSpent;
+  }
+
+  saveStats(stats);
+  res.json({ success: true });
 });
 
 app.get('/api/stats', (req, res) => {
-  res.json(stats);
+  res.json(readStats());
 });
 
-// Route pour télécharger les statistiques au format CSV
 app.get('/api/stats/download-csv', (req, res) => {
-  let csv = 'Page;Nombre de visites;Temps total (secondes);Temps moyen (secondes)\n';
+  const stats = readStats();
+  const pages = Object.keys(stats.visits || {});
 
-  const pages = Object.keys(stats.visits);
-  pages.sort((a, b) => stats.visits[b] - stats.visits[a]);
+  let csvContent = '\uFEFF'; // BOM UTF-8
+  csvContent += 'Page;Nombre de visites;Temps total passe (s);Temps moyen / visite (s)\n';
 
   pages.forEach(page => {
     const visits = stats.visits[page] || 0;
     const totalTime = stats.timeSpent[page] || 0;
     const avgTime = visits > 0 ? Math.round(totalTime / visits) : 0;
-    csv += `"${page}";${visits};${totalTime};${avgTime}\n`;
+    csvContent += `"${page}";${visits};${totalTime};${avgTime}\n`;
   });
 
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="statistiques.csv"');
-  res.status(200).send('\uFEFF' + csv); // \uFEFF garantit la prise en compte de l'UTF-8 par Excel
+  res.setHeader('Content-Disposition', 'attachment; filename=statistiques_audience.csv');
+  res.send(csvContent);
 });
 
-app.post('/api/track-visit', (req, res) => {
-  const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-  const page = data.page || 'inconnue';
-  stats.visits[page] = (stats.visits[page] || 0) + 1;
-  saveStats();
-  res.status(200).json({ status: 'ok' });
+// Redirection pour le tableau de bord
+app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dashboard.html'));
 });
 
-app.post('/api/track-time', (req, res) => {
-  const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-  const page = data.page || 'inconnue';
-  const time = parseInt(data.timeSpent, 10) || 0;
-  stats.timeSpent[page] = (stats.timeSpent[page] || 0) + time;
-  saveStats();
-  res.status(200).json({ status: 'ok' });
+// Route par défaut (s'il s'agit d'une page non trouvée, sert dashboard.html)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dashboard.html'));
 });
 
-app.get('/', (req, res) => {
-  res.redirect('/catalogue.html');
-});
-
-// 4. Fichiers statiques
-app.use(express.static(__dirname));
-
-// 5. Démarrage
 app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
+  console.log(`Serveur prêt sur le port ${PORT}`);
 });
