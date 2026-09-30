@@ -55,8 +55,8 @@ const POLES = [
   {
     nom: "TRICYCLE",
     marques: [
-      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", logoDark: "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp", pdf: ""},
-      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio.webp", logoDark: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: ""}
+      { nom: "Toyomax", logo: "images/Images myctmotors/Images myctmotors/Toyomax.webp", logoDark: "images/Images myctmotors/Images myctmotors/Toyomax blanxc.webp", pdf: "pdf/catalogue tricycles.pdf"},
+      { nom: "Piaggio", logo: "images/Images myctmotors/Images myctmotors/Piaggio.webp", logoDark: "images/Images myctmotors/Images myctmotors/Piaggio fond blanc.webp", pdf: "pdf/catalogue tricycles.pdf"}
     ]
   }
 ];
