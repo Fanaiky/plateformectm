@@ -1,0 +1,2 @@
+# Accès direct interdit : les PDF ne sont servis que par pdf.php (affichage et téléchargement contrôlés)
+Require all denied

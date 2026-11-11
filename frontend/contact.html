@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/Logo CTmotors Fond Noir.webp">
+    <link rel="stylesheet" href="assets/css/style.css?v=37">
+    <title>Contact | CT Motors</title>
+    <script src="assets/js/theme.js?v=3"></script>
+    <script src="assets/js/loader.js"></script>
+    <style>
+        :root {
+            --green: #2e9b67;
+            --green-light: #76e6a1;
+            --black: #071b18;
+            --white: #ffffff;
+            --text: #192d3b;
+            --muted: #8492a3;
+            --border: #e1e8ed;
+            --bg: #f7f9fa;
+            --contact-surface: #ffffff;
+        }
+
+        html[data-theme="dark"] {
+            --green: #58c787;
+            --green-light: #8cf0ad;
+            --text: #e5ece8;
+            --muted: #a9b5b0;
+            --border: #394842;
+            --bg: #111815;
+            --contact-surface: #18221d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== EN-TETE ===== */
+
+        .contact-page .hero {
+            max-width: none;
+            margin: 0;
+            width: 100%;
+            min-height: 295px;
+            padding: 45px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 75% 20%,
+                    rgba(46, 155, 103, 0.17), transparent 35%),
+                linear-gradient(120deg, #071512, #101d20 65%, #07100f);
+            color: var(--white);
+        }
+
+        .contact-page .hero::before {
+            display: none;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            color: var(--green-light);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .contact-page .hero h1 {
+            color: var(--white);
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+            font-weight: 750;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--green-light);
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #d0d9d7;
+            font-size: 15px;
+        }
+
+        /* .hero-line {
+            width: 55px;
+            height: 3px;
+            margin-top: 23px;
+            background: var(--green-light);
+            border-radius: 10px;
+        } */
+
+        /* ===== CONTENU PRINCIPAL ===== */
+
+        .contact-page main.contact-container {
+            width: 84%;
+            max-width: 1240px;
+            padding: 0;
+            margin: 38px auto;
+            display: grid;
+            grid-template-columns: 0.82fr 1.45fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        /* ===== PANNEAU COORDONNEES ===== */
+
+        .contact-info {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 100% 0%,
+                    rgba(87, 173, 118, 0.18), transparent 40%),
+                linear-gradient(145deg, #031c18, #0b211d 65%, #061511);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 34px 32px;
+            box-shadow: 0 12px 35px rgba(5, 28, 22, 0.08);
+        }
+
+        .info-heading,
+        .message-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .icon-circle {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(77, 195, 128, 0.22);
+            color: var(--green-light);
+            font-size: 24px;
+        }
+
+        .info-heading h2,
+        .message-heading h2 {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .info-intro {
+            color: #d1dfdb;
+            font-size: 14px;
+            margin-top: -14px;
+            margin-bottom: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .info-item .icon-circle {
+            width: 48px;
+            height: 48px;
+            font-size: 21px;
+        }
+
+        .info-item h3 {
+            color: #a6f0c0;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .info-item p,
+        .info-item a {
+            color: #f1f5f4;
+            font-size: 13px;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .info-item a:hover {
+            color: var(--green-light);
+        }
+
+        .info-item small {
+            display: block;
+            color: #a9bbb5;
+            margin-top: 4px;
+            font-size: 12px;
+        }
+
+        .social-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.17);
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+
+        .social-section h3 {
+            font-size: 14px;
+            color: #a6f0c0;
+            margin-bottom: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--green);
+            border-color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        /* ===== FORMULAIRE ===== */
+
+        .contact-form {
+            background: var(--contact-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 35px rgba(21, 44, 55, 0.035);
+        }
+
+        .message-heading {
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+
+        .message-heading .icon-circle {
+            background: #e5f8ed;
+            color: var(--green);
+        }
+
+        html[data-theme="dark"] .message-heading .icon-circle {
+            background: #203b2b;
+        }
+
+        .message-heading p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        label span {
+            color: var(--green);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        input,
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--contact-surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .input-wrap input,
+        .input-wrap select {
+            padding-left: 44px;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: auto;
+        }
+
+        textarea {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--muted);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(46, 155, 103, 0.11);
+        }
+
+        .form-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 1px;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #29985f, #238653);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 155, 103, 0.25);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #8a99a8;
+            font-size: 12px;
+        }
+
+        .form-status {
+            display: none;
+            margin-top: 20px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .form-status.success {
+            display: block;
+            background: #e8f8ef;
+            color: #176c42;
+        }
+
+        .form-status.error {
+            display: block;
+            background: #fff0f0;
+            color: #a52b2b;
+        }
+
+        .form-status.info {
+            display: block;
+            background: #eef6f1;
+            color: #245c3e;
+        }
+
+        html[data-theme="dark"] .form-status.info {
+            background: #203b2b;
+            color: #b6f0ca;
+        }
+
+        /* ===== PIED DE PAGE ===== */
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 900px) {
+            .contact-page main.contact-container {
+                width: 90%;
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                padding: 30px;
+            }
+
+            .hero {
+                padding: 40px 6%;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero {
+                min-height: 270px;
+                padding: 35px 6%;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .contact-page main.contact-container {
+                width: 92%;
+                margin: 22px auto;
+                gap: 18px;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 23px 19px;
+                border-radius: 13px;
+            }
+
+            .info-heading h2,
+            .message-heading h2 {
+                font-size: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-bottom {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+
+            .security-note {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="public-site contact-page">
+
+    <!-- EN-TETE -->
+    <!-- ===== Écran de chargement (splash) ===== -->
+    <div class="ct-loader" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
+        <div class="ct-loader__stage">
+            <div class="ct-loader__orbit">
+                <span class="ct-loader__hex" aria-hidden="true"></span>
+                <span class="ct-loader__dash" aria-hidden="true"></span>
+                <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div class="ct-loader__badge">
+                    <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp"
+                        alt="CT Motors">
+                </div>
+            </div>
+            <p class="ct-loader__title">Chargement des catalogues</p>
+            <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+            <p class="ct-loader__hint">Un instant, nous rassemblons les meilleurs modèles pour vous…</p>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="brand">
+            <a class="brand-link" href="liste-pole.html" title="Accueil">
+                <img data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+            </a>
+        </div>
+        <nav class="catalog-nav" aria-label="Navigation principale">
+            <div class="nav-dropdown">
+                <button class="nav-link nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false"
+                    aria-controls="productsMenu">Nos produits
+                    <svg viewBox="0 0 12 8" aria-hidden="true">
+                        <path d="m1 1 5 5 5-5"></path>
+                    </svg>
+                </button>
+                <div class="nav-dropdown-menu nav-products-menu" id="productsMenu" aria-label="Nos produits" hidden>
+                </div>
+            </div>
+            <a href="liste-pole.html#polesContainer">Nos marques</a>
+            <a href="contact.html#showroom" aria-current="location">Nos showrooms</a>
+        </nav>
+        <div class="topbar-actions">
+            <a href="test-drive.html" class="btn-rdv">Réservation</a>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre"
+                title="Activer le mode sombre">
+                <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path
+                        d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                    </path>
+                </svg>
+                <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                </svg>
+            </button>
+            <a class="logout-button" href="../backend/deconnexion.php" aria-label="Déconnexion" title="Déconnexion">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="contactTitle">
+        <div class="hero-content">
+            <div class="eyebrow">Contact</div>
+
+            <h1 id="contactTitle">
+                Une question ?
+                <span>Nous sommes là pour vous !</span>
+            </h1>
+
+            <p>
+                Une question sur un véhicule, un catalogue ou nos services ?
+                Écrivez-nous ou contactez directement notre équipe.
+            </p>
+
+            <div class="hero-line"></div>
+        </div>
+    </section>
+
+    <!-- CONTENU -->
+    <main class="contact-container" id="contact">
+
+        <!-- COORDONNEES -->
+        <aside class="contact-info">
+
+            <div class="info-heading">
+                <div class="icon-circle" aria-hidden="true">➤</div>
+                <h2>Nos coordonnées</h2>
+            </div>
+
+            <p class="info-intro">
+                Notre équipe est à votre écoute pour vous accompagner dans votre projet.
+            </p>
+
+            <div class="info-item">
+                <div class="icon-circle" aria-hidden="true">
+                    <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path
+                            d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.3 10a16 16 0 0 0 6.7 6.7l1.6-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.6 2Z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Téléphone</h3>
+                    <a href="tel:+261202332052">020 23 320 52</a>
+                    <small>Appelez notre équipe pour échanger sur votre demande.</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="icon-circle" aria-hidden="true">✉</div>
+                <div>
+                    <h3>Email</h3>
+                    <a href="mailto:contact@ctmotors.mg">
+                        contact@ctmotors.mg
+                    </a>
+                    <small>Nous vous répondrons dès que possible.</small>
+                </div>
+            </div>
+
+            <div class="info-item" id="showroom">
+                <div class="icon-circle" aria-hidden="true">
+                    <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="2.5"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Adresse</h3>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=CT+Motors%2C+Rue+Docteur+Joseph+Raseta%2C+Antananarivo%2C+Madagascar"
+                        target="_blank" rel="noopener noreferrer">Rue Docteur Joseph Raseta</a>
+                    <p>Antananarivo, Madagascar</p>
+                </div>
+            </div>
+
+            <div class="social-section">
+                <h3>Suivez-nous</h3>
+
+                <div class="social-links">
+                    <a href="http://facebook.com/ctmotors.mg" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.youtube.com/@ctmotorsmarketing9574" aria-label="YouTube" target="_blank"
+                        rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.instagram.com/ctmotors_madagascar/" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.linkedin.com/company/ct-motors/" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- FORMULAIRE -->
+        <section class="contact-form">
+
+            <div class="message-heading">
+                <div class="icon-circle" aria-hidden="true">▣</div>
+
+                <div>
+                    <h2>Envoyez-nous un message</h2>
+                    <p>
+                        Votre message sera préparé dans votre application de messagerie.
+                    </p>
+                </div>
+            </div>
+
+            <form id="contactForm" action="mailto:contact@ctmotors.mg?subject=Contact%20CT%20Motors" method="post"
+                enctype="text/plain">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nom">Nom complet <span>*</span></label>
+
+                        <div class="input-wrap">
+                            <span class="input-icon" aria-hidden="true">♙</span>
+                            <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="name"
+                                maxlength="120" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span>*</span></label>
+
+                        <div class="input-wrap">
+                            <span class="input-icon" aria-hidden="true">✉</span>
+                            <input type="email" id="email" name="email" placeholder="Votre adresse email"
+                                autocomplete="email" maxlength="254" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="telephone">Téléphone</label>
+
+                        <div class="input-wrap">
+                            <span class="input-icon" aria-hidden="true">
+                                <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path
+                                        d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.3 10a16 16 0 0 0 6.7 6.7l1.6-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.6 2Z">
+                                    </path>
+                                </svg>
+                            </span>
+                            <input type="tel" id="telephone" name="telephone" placeholder="Votre numéro de téléphone"
+                                autocomplete="tel" maxlength="30">
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="sujet">Sujet <span>*</span></label>
+
+                        <div class="input-wrap">
+                            <span class="input-icon" aria-hidden="true">◇</span>
+
+                            <select id="sujet" name="sujet" required>
+                                <option value="" disabled selected>
+                                    Choisissez un sujet
+                                </option>
+                                <option value="Information">Demande d'information</option>
+                                <option value="Service">Nos services</option>
+                                <option value="Devis">Demande de devis</option>
+                                <option value="Support">Assistance technique</option>
+                                <option value="Partenariat">Partenariat</option>
+                                <option value="Autre">Autre demande</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="message">Message <span>*</span></label>
+
+                        <textarea id="message" name="message" placeholder="Écrivez votre message ici..." minlength="10"
+                            maxlength="2000" required></textarea>
+                    </div>
+
+                </div>
+                <input type="text" name="site_web" style="display:none" tabindex="-1" autocomplete="off"
+                    aria-hidden="true">
+                <div class="form-bottom">
+                    <button type="submit" class="submit-btn">
+                        <span aria-hidden="true">➤</span>
+                        Envoyer le message
+                    </button>
+
+                    <div class="security-note">
+                        <span aria-hidden="true">♙</span>
+                        Aucun envoi sans votre confirmation
+                    </div>
+                </div>
+
+                <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img class="footer-logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp"
+                    alt="CT Motors">
+                <p>Le <span>Spécialiste</span> de tous vos déplacements</p>
+            </div>
+
+            <!-- <div class="footer-col" id="showroomFooter">
+        <h3 class="footer-heading"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>Adresse</h3>
+        <div class="footer-map">
+          <iframe
+            src="https://www.google.com/maps?q=CT+Motors,+Rue+Docteur+Joseph+Raseta,+Antananarivo,+Madagascar&output=embed"
+            title="Localisation de CT Motors" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div> -->
+            <!-- <div class="footer-col">
+        <h3>Contact</h3>
+        <ul class="footer-contact-list">
+          <li><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.3 10a16 16 0 0 0 6.7 6.7l1.6-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.6 2Z">
+              </path>
+            </svg><a href="tel:0202332052">020 23 320 52</a></li>
+          <li><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 6-10 7L2 6"></path>
+            </svg><a
+              href="mailto:contact@ctmotors.mg?bcc=webmaster@rianis.mg,resp.marketing@rianis.mg,projet.marketing@rianis.mg,hasnein.tahora@rianis.mg,reza.tahora@rianis.mg">contact@ctmotors.mg</a>
+          </li>
+          <li><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path
+                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z">
+              </path>
+            </svg><a href="https://www.facebook.com/ctmotors.mg">Facebook</a></li>
+        </ul>
+      </div> -->
+            <div class="footer-col">
+                <h3>NAVIGATION</h3>
+                <ul class="footer-nav">
+                    <li class="nos-produits"><a href="#Nos-produits">Nos produits</a></li>
+                    <li><a href="#brandsGallery">Nos marques</a></li>
+                    <li><a href="#showroom">Nos showroom</a></li>
+                </ul>
+            </div>
+            <div class="Follow">
+                <h3>Suivez-nous</h3>
+                <div>
+                    <ul class="plateforme">
+                        <li>
+                            <a href="https://www.youtube.com/@ctmotorsmarketing9574" aria-label="YouTube">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                                    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="http://facebook.com/ctmotors.mg" aria-label="Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/company/ct-motors/" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/ctmotors_madagascar/" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-col footer-partner">
+                <img class="footer-partner-logo" src="assets/images/cert.webp" alt="Socoteg">
+            </div>
+        </div>
+        <p class="footer-bottom">© 2026 CTMotors — Tous droits réservés.</p>
+    </footer>
+
+    <script defer src="assets/js/navigation.js?v=1"></script>
+    <script defer src="assets/js/pole-nav.js?v=3"></script>
+    <script src="assets/js/suivi.js"></script>
+    <script>
+        const form = document.getElementById("contactForm");
+        const status = document.getElementById("formStatus");
+
+        const prospect = window.SUIVI ? window.SUIVI.charger().prospect : null;
+        if (prospect) {
+            const nameInput = document.getElementById("nom");
+            const emailInput = document.getElementById("email");
+            const phoneInput = document.getElementById("telephone");
+
+            if (prospect.nom && !nameInput.value) nameInput.value = prospect.nom;
+            if (prospect.mail && !emailInput.value) emailInput.value = prospect.mail;
+            if (prospect.tel && !phoneInput.value) phoneInput.value = prospect.tel;
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const formData = new FormData(form);
+            const subject = `Contact CT Motors - ${formData.get("sujet")}`;
+            const body = [
+                `Nom : ${formData.get("nom")}`,
+                `Téléphone : ${formData.get("telephone") || "Non renseigné"}`,
+                `Email : ${formData.get("email")}`,
+                "",
+                String(formData.get("message"))
+            ].join("\n");
+
+            status.className = "form-status info";
+            status.textContent =
+                "Un brouillon va s'ouvrir pour vérification. Si rien ne s'ouvre, appelez le 020 23 320 52 ou écrivez à contact@ctmotors.mg.";
+            window.location.href =
+                `mailto:contact@ctmotors.mg?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+
+</body>
+
+</html>

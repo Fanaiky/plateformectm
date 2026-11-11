@@ -1,0 +1,62 @@
+# Page d'accueil : index.php en premier, index.html à défaut
+DirectoryIndex index.php index.html
+
+RewriteEngine On
+RewriteBase /
+
+Options -Indexes
+
+# ==========================================
+# SECURITE HTTP
+# ==========================================
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# ==========================================
+# PROTECTION DES FICHIERS SENSIBLES
+# ==========================================
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(?i)\.(bak|conf|dist|ini|log|old|orig|sql|swp|tmp)$">
+    Require all denied
+</FilesMatch>
+
+# Même protection par réécriture (OpenLiteSpeed ignore parfois FilesMatch).
+# .well-known reste ouvert pour le renouvellement du certificat HTTPS.
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule \.(bak|conf|dist|ini|log|old|orig|sql|swp|tmp)$ - [F,NC,L]
+
+# ==========================================
+# PROTECTION DES DOSSIERS INTERNES
+# ==========================================
+# Seuls les sous-dossiers sensibles sont bloqués. Les scripts de backend/
+# (enregistrer.php, verifier-client.php, test-drive.php, pdf.php...) restent
+# appelables par les pages du site.
+
+RewriteRule ^backend/(config|database|pdf)(/|$) - [F,L]
+RewriteRule ^(config|vendor)(/|$) - [F,L]
+
+# ==========================================
+# RESSOURCES CSS, JS ET IMAGES
+# ==========================================
+
+# Les anciennes URL /assets/... sont servies en interne
+# depuis /frontend/assets/...
+
+RewriteRule ^assets/(.*)$ frontend/assets/$1 [NC,L]
+
+# ==========================================
+# PAGE D'ACCUEIL
+# ==========================================
+
+RewriteRule ^$ index.php [L]
+
+#
