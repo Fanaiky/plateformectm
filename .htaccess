@@ -48,6 +48,12 @@ RewriteRule ^(config|vendor)(/|$) - [F,L]
 # RESSOURCES CSS, JS ET IMAGES
 # ==========================================
 
+# Les pages frontend restent accessibles avec des URL propres.
+RewriteCond %{THE_REQUEST} \s/+frontend/ [NC]
+RewriteRule ^frontend/(.+\.html)$ /$1 [R=301,L,NC]
+RewriteRule ^frontend/?$ / [R=301,L]
+RewriteRule ^([A-Za-z0-9_-]+\.html)$ frontend/$1 [NC,L]
+
 # Les anciennes URL /assets/... sont servies en interne
 # depuis /frontend/assets/...
 

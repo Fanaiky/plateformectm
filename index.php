@@ -24,8 +24,8 @@ if ($html === false) {
 // Supprimer une éventuelle ancienne balise BASE
 $html = preg_replace('/<base\b[^>]*>/i', '', $html);
 
-// Ajouter la bonne balise BASE juste après <head>
-$base = '<base href="/frontend/">';
+// Utiliser la racine du site pour garder les URL des pages frontend propres.
+$base = '<base href="/">';
 
 if (!preg_match('/<head\b[^>]*>/i', $html)) {
     http_response_code(500);

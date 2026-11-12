@@ -1,8 +1,7 @@
 <?php
-// Authentification par mot de passe puis code e-mail, et activation des anciens comptes.
+// Authentification client par adresse e-mail et mot de passe.
 require_once __DIR__ . '/config/security.php';
 ctmStartSecureSession();
-require_once __DIR__ . '/config/client-auth.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -73,7 +72,7 @@ try {
         if ($prospect && (!is_string($prospect['password_hash']) || $prospect['password_hash'] === '')) {
             repondreConnexion(
                 false,
-                'Ce compte doit être activé. Utilisez « Première connexion ou mot de passe oublié ? » pour définir votre mot de passe.',
+                'Ce compte ne possède pas encore de mot de passe. Contactez CT Motors pour activer votre accès.',
                 409
             );
         }
@@ -82,95 +81,11 @@ try {
             repondreConnexion(false, 'Adresse e-mail ou mot de passe incorrect.', 401);
         }
 
-        if ($isLocalRequest && !$isProduction) {
-            connecterProspect($pdo, (int)$prospect['id_prosp']);
-        }
-
-        ctmCreateClientAuthCode($pdo, (int)$prospect['id_prosp'], $prospect['email'], 'login');
-        unset($_SESSION['pending_client_activation_id']);
-        $_SESSION['pending_client_auth_id'] = (int)$prospect['id_prosp'];
-        repondreConnexion(true, 'Un code de vérification vous a été envoyé par e-mail.', 200, [
-            'code_required' => true,
-        ]);
-    }
-
-    if ($action === 'send_activation_code') {
-        $statement = $pdo->prepare(
-            'SELECT id_prosp, email FROM prospect WHERE LOWER(email) = LOWER(?) LIMIT 1'
-        );
-        $statement->execute([$email]);
-        $account = $statement->fetch();
-        unset($_SESSION['pending_client_auth_id']);
-
-        if ($account) {
-            $idProsp = (int)$account['id_prosp'];
-            ctmCreateClientAuthCode($pdo, $idProsp, $account['email'], 'activation');
-            $_SESSION['pending_client_activation_id'] = $idProsp;
-        } else {
-            unset($_SESSION['pending_client_activation_id']);
-        }
-
-        repondreConnexion(true, 'Si cette adresse est associée à un compte, un code vient de lui être envoyé.', 200, [
-            'code_required' => true,
-        ]);
-    }
-
-    if ($action === 'resend_code') {
-        $idProsp = (int)($_SESSION['pending_client_auth_id']
-            ?? $_SESSION['pending_client_activation_id']
-            ?? 0);
-        $purpose = isset($_SESSION['pending_client_auth_id']) ? 'login' : 'activation';
-        if ($idProsp <= 0) {
-            repondreConnexion(false, 'Veuillez recommencer la vérification.', 400);
-        }
-        $statement = $pdo->prepare('SELECT email FROM prospect WHERE id_prosp = ?');
-        $statement->execute([$idProsp]);
-        $savedEmail = $statement->fetchColumn();
-        if (!is_string($savedEmail)) {
-            repondreConnexion(false, 'Compte introuvable.', 404);
-        }
-        ctmCreateClientAuthCode($pdo, $idProsp, $savedEmail, $purpose);
-        repondreConnexion(true, 'Un nouveau code vous a été envoyé par e-mail.');
-    }
-
-    if ($action === 'verify_code' || $action === 'activate_account') {
-        $isActivation = $action === 'activate_account';
-        $purpose = $isActivation ? 'activation' : 'login';
-        $sessionKey = $isActivation ? 'pending_client_activation_id' : 'pending_client_auth_id';
-        $idProsp = (int)($_SESSION[$sessionKey] ?? 0);
-        $codeInput = $_POST['code'] ?? '';
-        $code = is_string($codeInput) ? trim($codeInput) : '';
-        if ($idProsp <= 0 || !preg_match('/^\d{6}$/', $code)) {
-            repondreConnexion(false, 'Code invalide ou expiré. Recommencez la vérification.', 422);
-        }
-
-        if ($isActivation) {
-            $newPassword = $_POST['password'] ?? '';
-            if (!is_string($newPassword) || mb_strlen($newPassword) < 10 || strlen($newPassword) > 72) {
-                repondreConnexion(false, 'Le mot de passe doit contenir au moins 10 caractères.', 422);
-            }
-        }
-
-        if (!ctmVerifyClientAuthCode($pdo, $idProsp, $purpose, $code)) {
-            repondreConnexion(false, 'Code invalide ou expiré.', 401);
-        }
-
-        if ($isActivation) {
-            $statement = $pdo->prepare(
-                'UPDATE prospect SET password_hash = ? WHERE id_prosp = ?'
-            );
-            $statement->execute([password_hash($newPassword, PASSWORD_DEFAULT), $idProsp]);
-        }
-
-        connecterProspect($pdo, $idProsp);
+        connecterProspect($pdo, (int)$prospect['id_prosp']);
     }
 
     repondreConnexion(false, 'Action non reconnue.', 400);
-} catch (ClientAuthRateLimitException $e) {
-    repondreConnexion(false, $e->getMessage(), 429);
 } catch (PDOException $e) {
     error_log('Échec de l’authentification client : ' . $e->getMessage());
     repondreConnexion(false, 'Impossible de vérifier le compte pour le moment.', 500);
-} catch (RuntimeException $e) {
-    repondreConnexion(false, $e->getMessage(), 503);
 }

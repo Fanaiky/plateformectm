@@ -144,8 +144,7 @@
 
       <section id="loginPanel" hidden>
         <h2 class="auth-title titre-vert">Connexion client</h2>
-        <p class="auth-subtitle">Connectez-vous avec votre e-mail et votre mot de passe. En production, un code de
-          vérification vous sera aussi envoyé par e-mail.</p>
+        <p class="auth-subtitle">Connectez-vous avec votre adresse e-mail et votre mot de passe.</p>
 
         <form class="auth-form" id="loginForm">
           <div class="field">
@@ -156,50 +155,11 @@
             <input type="password" id="loginPassword" placeholder=" " autocomplete="current-password" required>
             <label for="loginPassword">Mot de passe</label>
           </div>
-          <button type="submit" class="primary-button">Continuer</button>
+          <button type="submit" class="primary-button">Se connecter</button>
           <p class="auth-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
-          <button type="button" class="text-button auth-recovery" id="showActivation">Première connexion ou mot de passe
-            oublié ?</button>
+          <p class="auth-step-copy">Mot de passe oublié ou compte sans mot de passe ? Contactez CT Motors pour rétablir
+            votre accès.</p>
         </form>
-
-        <form class="auth-form" id="loginCodeForm" hidden>
-          <input type="hidden" id="loginCodeEmail">
-          <p class="auth-step-copy">Saisissez le code à 6 chiffres envoyé à votre adresse e-mail.</p>
-          <div class="field">
-            <input type="text" id="loginCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
-              autocomplete="one-time-code" placeholder=" " required>
-            <label for="loginCode">Code de vérification</label>
-          </div>
-          <button type="submit" class="primary-button">Vérifier le code</button>
-          <button type="button" class="text-button auth-recovery" id="resendLoginCode">Renvoyer le code</button>
-          <p class="auth-message" id="loginCodeMessage" role="status" aria-live="polite" hidden></p>
-        </form>
-
-        <form class="auth-form" id="activationForm" hidden>
-          <p class="auth-step-copy">Un code sera envoyé à l'adresse e-mail associée à votre compte. Il vous permettra de
-            créer ou réinitialiser votre mot de passe.</p>
-          <div class="field" id="activationEmailField">
-            <input type="email" id="activationEmail" placeholder=" " autocomplete="email" required>
-            <label for="activationEmail">Adresse e-mail</label>
-          </div>
-          <div class="field" id="activationCodeField" hidden>
-            <input type="text" id="activationCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
-              autocomplete="one-time-code" placeholder=" ">
-            <label for="activationCode">Code de vérification</label>
-          </div>
-          <div class="field" id="activationPasswordField" hidden>
-            <input type="password" id="activationPassword" minlength="10" maxlength="72" autocomplete="new-password"
-              placeholder=" ">
-            <label for="activationPassword">Nouveau mot de passe (10 caractères minimum)</label>
-          </div>
-          <button type="submit" class="primary-button" id="activationSubmit">Envoyer un code</button>
-          <button type="button" class="text-button auth-recovery" id="resendActivationCode" hidden>Renvoyer le
-            code</button>
-          <p class="auth-message" id="activationMessage" role="status" aria-live="polite" hidden></p>
-          <button type="button" class="text-button auth-recovery" id="backToLogin">Retour à la connexion</button>
-
-        </form>
-        <br>
         <p class="auth-alternate">
           Vous n'avez pas encore de compte ?
           <button type="button" class="text-button" id="showRegistration">Créer un compte.</button>
@@ -222,7 +182,7 @@
 
   <script defer src="assets/js/suivi.js"></script>
   <script defer src="assets/js/pole-nav.js?v=2"></script>
-  <script defer src="assets/js/formulaire3.js?v=11"></script>
+  <script defer src="assets/js/formulaire3.js?v=12"></script>
   <script src="assets/js/tracker.js?v=3" defer></script>
 </body>
 
