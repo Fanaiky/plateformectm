@@ -2883,7 +2883,8 @@ h1 {
   display: none;
 }
 
-.public-site .hero h1 {
+.public-site .hero h1,
+.public-site .hero h2#productsTitle {
   color: var(--site-ink);
   font-size: clamp(26px, 3.2vw, 34px);
   font-weight: 800;

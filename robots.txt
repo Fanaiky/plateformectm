@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /backend/
+Disallow: /pdf.php
+
+Sitemap: https://myctmotors.mg/sitemap.xml
