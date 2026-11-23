@@ -32,7 +32,6 @@ const SUIVI = (function () {
     // PUBLIC_KEY:  "sEXVuZf2kVWiVMJ9M",
     // SERVICE_ID:  "service_r1dxe4g",
     // TEMPLATE_ID: "template_g4xrrdc",
-    // EMAIL_DEST:  "fehizoroharijaonaidealy@gmail.com"
   };
 
   const CLE_CLICS_CATALOGUE = "cti_catalogue_clicks_v1";
