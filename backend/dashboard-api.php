@@ -161,11 +161,25 @@ if ($method === 'POST') {
 
     if ($action === 'login') {
         require_once __DIR__ . '/config/db.php';
+        require_once __DIR__ . '/config/login-rate-limit.php';
 
         $login = $input['login'] ?? null;
         $password = $input['password'] ?? null;
         if (!is_string($login) || !is_string($password) || $login === '' || $password === '') {
             dashboardResponse(['error' => 'Identifiant ou mot de passe incorrect.'], 401);
+        }
+
+        try {
+            $rateLimitKeys = ctmLoginRateLimitKeys($login);
+            ctmAssertLoginAllowed($pdo, $rateLimitKeys);
+        } catch (ClientAuthRateLimitException $error) {
+            dashboardResponse(['error' => 'Trop de tentatives. Réessayez dans quelques minutes.'], 429);
+        } catch (ClientAuthRateLimitConfigurationException $error) {
+            error_log('Configuration de limitation de débit invalide.');
+            dashboardResponse(['error' => 'Authentification temporairement indisponible.'], 503);
+        } catch (PDOException $error) {
+            error_log('Échec du contrôle de limitation de débit administrateur : ' . $error->getMessage());
+            dashboardResponse(['error' => 'Authentification temporairement indisponible.'], 503);
         }
 
         try {
@@ -181,7 +195,21 @@ if ($method === 'POST') {
         $dummyHash = '$2y$10$usesomesillystringforeVJqXH0yE3r1rC1Ke0C0pC8kZ5nXxO';
         $valid = password_verify($password, is_string($hash) ? $hash : $dummyHash);
         if (!is_string($hash) || !$valid) {
+            try {
+                ctmRecordLoginFailure($pdo, $rateLimitKeys);
+            } catch (PDOException $error) {
+                error_log('Échec de l’enregistrement de la limitation de débit administrateur : ' . $error->getMessage());
+                dashboardResponse(['error' => 'Authentification temporairement indisponible.'], 503);
+            }
             dashboardResponse(['error' => 'Identifiant ou mot de passe incorrect.'], 401);
+        }
+        try {
+            foreach ($rateLimitKeys as $rateLimitKey) {
+                ctmClearLoginFailure($pdo, $rateLimitKey);
+            }
+        } catch (PDOException $error) {
+            error_log('Échec de la remise à zéro de la limitation de débit administrateur : ' . $error->getMessage());
+            dashboardResponse(['error' => 'Authentification temporairement indisponible.'], 503);
         }
         session_regenerate_id(true);
         $_SESSION['dashboard_admin'] = true;

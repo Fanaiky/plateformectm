@@ -48,6 +48,7 @@ if (!ctmRequestHasSameOrigin()) {
 }
 
 require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/config/login-rate-limit.php';
 
 $emailInput = $_POST['mail'] ?? $_POST['email'] ?? '';
 $email = is_string($emailInput) ? trim($emailInput) : '';
@@ -64,6 +65,9 @@ try {
             repondreConnexion(false, 'Adresse e-mail ou mot de passe incorrect.', 401);
         }
 
+        $rateLimitKeys = ctmLoginRateLimitKeys($email);
+        ctmAssertLoginAllowed($pdo, $rateLimitKeys);
+
         $statement = $pdo->prepare(
             'SELECT id_prosp, email, password_hash FROM prospect WHERE LOWER(email) = LOWER(?) LIMIT 1'
         );
@@ -78,13 +82,22 @@ try {
         }
         if (!$prospect || !is_string($prospect['password_hash'])
             || !password_verify($password, $prospect['password_hash'])) {
+            ctmRecordLoginFailure($pdo, $rateLimitKeys);
             repondreConnexion(false, 'Adresse e-mail ou mot de passe incorrect.', 401);
         }
 
+        foreach ($rateLimitKeys as $rateLimitKey) {
+            ctmClearLoginFailure($pdo, $rateLimitKey);
+        }
         connecterProspect($pdo, (int)$prospect['id_prosp']);
     }
 
     repondreConnexion(false, 'Action non reconnue.', 400);
+} catch (ClientAuthRateLimitException $e) {
+    repondreConnexion(false, $e->getMessage(), 429);
+} catch (ClientAuthRateLimitConfigurationException $e) {
+    error_log('Configuration de limitation de débit invalide.');
+    repondreConnexion(false, 'Authentification temporairement indisponible.', 503);
 } catch (PDOException $e) {
     error_log('Échec de l’authentification client : ' . $e->getMessage());
     repondreConnexion(false, 'Impossible de vérifier le compte pour le moment.', 500);
