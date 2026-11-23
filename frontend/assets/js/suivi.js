@@ -12,6 +12,12 @@
 
 const SUIVI = (function () {
   const CLE = "cti_suivi";
+  const CLE_CONSENTEMENT = "ctmotors-consent";
+
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE_CONSENTEMENT) === "accepted"; }
+    catch (e) { return false; }
+  }
 
   /* -------------------------------------------------------------------
      RÉGLAGES EmailJS  (compte gratuit : https://dashboard.emailjs.com/)
@@ -55,6 +61,7 @@ const SUIVI = (function () {
   }
 
   function charger() {
+    if (!consentementAccorde()) return vide();
     try {
       const d = JSON.parse(localStorage.getItem(CLE)) || vide();
       if (!d.prospect) d.prospect = vide().prospect;
@@ -64,10 +71,14 @@ const SUIVI = (function () {
     } catch (e) { return vide(); }
   }
 
-  function sauver(d) { localStorage.setItem(CLE, JSON.stringify(d)); }
+  function sauver(d) {
+    if (!consentementAccorde()) return;
+    localStorage.setItem(CLE, JSON.stringify(d));
+  }
 
   // Enregistre les informations du prospect
   function definirProspect(nom, tel, mail, secteur) {
+    if (!consentementAccorde()) return;
     const d = charger();
     d.prospect = { nom: nom || "", tel: tel || "", mail: mail || "", secteur: secteur || "" };
     d.dateConnexion = new Date().toISOString();
@@ -75,6 +86,7 @@ const SUIVI = (function () {
   }
 
   function definirCatalogue(catalogue, pdf) {
+    if (!consentementAccorde()) return;
     const d = charger();
     d.catalogue = catalogue || "";
     d.pdf = pdf || "";
@@ -96,6 +108,7 @@ const SUIVI = (function () {
 
   // Ajoute une action à l'historique (évite les doublons consécutifs)
   function ajouterAction(texte) {
+    if (!consentementAccorde()) return;
     const d = charger();
     if (d.historique[d.historique.length - 1] !== texte) {
       d.historique.push(texte);
@@ -171,6 +184,7 @@ const SUIVI = (function () {
   // On utilise fetch({ keepalive:true }) : la requête se termine MÊME si la page
   // change juste après (redirection) -> l'e-mail n'est plus jamais annulé.
   function poster(templateParams, texteSecours, templateId) {
+    if (!consentementAccorde()) return Promise.resolve(false);
     const identifiantTemplate = templateId || CONFIG.TEMPLATE_ID;
     if (!CONFIG.PUBLIC_KEY || !CONFIG.SERVICE_ID || !identifiantTemplate) {
       console.warn("EmailJS non configuré — e-mail non envoyé.\n" + (texteSecours || ""));
@@ -219,6 +233,7 @@ const SUIVI = (function () {
 
   function envoyerStatistiquesClics() {
     minuteurClics = null;
+    if (!consentementAccorde()) return;
     if (envoiClicsEnCours) return;
     const compteurs = chargerCompteursCatalogue();
     const enAttenteDepuis = Number(localStorage.getItem(CLE_CLICS_EN_ATTENTE));
@@ -291,6 +306,7 @@ const SUIVI = (function () {
   }
 
   function programmerEnvoiClics() {
+    if (!consentementAccorde()) return;
     if (envoiClicsEnCours) return;
     if (minuteurClics !== null) clearTimeout(minuteurClics);
     minuteurClics = null;
@@ -310,6 +326,7 @@ const SUIVI = (function () {
 
   // Cumule les clics localement; un seul e-mail regroupe chaque fenêtre d'une minute.
   function enregistrerClicCatalogue(nomCatalogue) {
+    if (!consentementAccorde()) return;
     if (!nomCatalogue) return;
 
     const compteurs = chargerCompteursCatalogue();
@@ -326,6 +343,7 @@ const SUIVI = (function () {
 
   // Envoie le récapitulatif de suivi du prospect.
   function envoyer(sujet) {
+    if (!consentementAccorde()) return Promise.resolve(false);
     const d = charger();
     return poster({
       sujet: sujet || "Suivi prospect - CT Motors",
@@ -397,6 +415,7 @@ const SUIVI = (function () {
 
   // Envoie une demande de test drive par e-mail. Renvoie une Promise<bool>.
   function envoyerTestDrive(infos) {
+    if (!consentementAccorde()) return Promise.resolve(false);
     const vehiculeSouhaite = [infos.marqueSouhaitee, infos.vehiculeSouhaite]
       .filter(Boolean).join(" ");
     return poster({
@@ -431,6 +450,13 @@ const SUIVI = (function () {
   // Vide l'historique (nouvelle visite)
   function reinitialiser() { localStorage.removeItem(CLE); }
 
+  function effacerDonneesSuivi() {
+    [CLE, CLE_CLICS_CATALOGUE, CLE_CLICS_EN_ATTENTE, CLE_CLICS_DERNIER_ESSAI]
+      .forEach((cle) => localStorage.removeItem(cle));
+    if (minuteurClics !== null) clearTimeout(minuteurClics);
+    minuteurClics = null;
+  }
+
   programmerEnvoiClics();
 
   return {
@@ -443,6 +469,7 @@ const SUIVI = (function () {
     envoyer,
     envoyerTestDrive,
     reinitialiser,
+    effacerDonneesSuivi,
     charger
   };
 })();

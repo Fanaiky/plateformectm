@@ -1,42 +1,37 @@
 (function () {
   const pagePath = window.location.pathname || '/';
-
-  // 1. Exclure la page d'administration du tracking
-  if (pagePath.includes('dashboard.html')) {
-    return; // Interrompt l'exécution du script
-  }
-
-  let visibleSince = Date.now();
+  const consentKey = 'ctmotors-consent';
+  let trackingStarted = false;
+  let visibleSince = null;
   let untrackedMilliseconds = 0;
 
-  window.CTTrackEvent = function (type, subject) {
-    const payload = {
-      type,
-      page: pagePath,
-      subject: typeof subject === 'string' ? subject.slice(0, 200) : ''
-    };
-    fetch('../backend/dashboard-api.php?action=event', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch((error) => {
-      console.error('Échec de l’enregistrement de l’activité du dashboard :', error);
-    });
-  };
+  function consentementAccorde() {
+    try { return localStorage.getItem(consentKey) === 'accepted'; }
+    catch (error) { return false; }
+  }
 
-  // 3. Enregistrer immédiatement la visite au chargement
-  function trackView() {
-    fetch('../backend/dashboard-api.php?action=visit', {
+  function envoyer(action, payload, keepalive = false) {
+    if (!consentementAccorde()) return;
+    fetch('../backend/dashboard-api.php?action=' + action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: pagePath })
-    }).catch(() => {
-      console.error('Échec de l’enregistrement de la visite.');
+      body: JSON.stringify(payload),
+      keepalive
+    }).catch((error) => {
+      console.error('Échec de l’enregistrement du suivi :', error);
     });
   }
 
-  // 4. Comptabiliser uniquement le temps passé à consulter la page.
+  function trackView() {
+    envoyer('visit', { page: pagePath });
+  }
+
   function trackTimeSpent() {
+    if (!consentementAccorde()) {
+      visibleSince = null;
+      untrackedMilliseconds = 0;
+      return;
+    }
     if (visibleSince === null) return;
 
     untrackedMilliseconds += Date.now() - visibleSince;
@@ -44,27 +39,44 @@
     const timeSpentSeconds = Math.floor(untrackedMilliseconds / 1000);
     if (timeSpentSeconds <= 0) return;
     untrackedMilliseconds -= timeSpentSeconds * 1000;
-
-    fetch('../backend/dashboard-api.php?action=time', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: pagePath, timeSpent: timeSpentSeconds }),
-      keepalive: true
-    }).catch((error) => {
-      console.error('Échec de l’enregistrement du temps passé :', error);
-    });
+    envoyer('time', { page: pagePath, timeSpent: timeSpentSeconds }, true);
   }
 
-  // Lancer le suivi de la visite initiale
-  trackView();
+  function startTracking() {
+    if (!consentementAccorde() || pagePath.includes('dashboard.html')) return;
 
-  // Écouter le changement de visibilité (fermeture/changement d'onglet)
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') {
-      trackTimeSpent();
-    } else if (visibleSince === null) {
-      visibleSince = Date.now();
+    if (!trackingStarted) {
+      trackingStarted = true;
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          trackTimeSpent();
+        } else if (consentementAccorde() && visibleSince === null) {
+          visibleSince = Date.now();
+        }
+      });
+      window.addEventListener('pagehide', trackTimeSpent);
     }
+
+    visibleSince = Date.now();
+    window.CTTrackEvent = function (type, subject) {
+      if (!consentementAccorde()) return;
+      envoyer('event', {
+        type,
+        page: pagePath,
+        subject: typeof subject === 'string' ? subject.slice(0, 200) : ''
+      });
+    };
+    trackView();
+  }
+
+  document.addEventListener('ctmotors-consent-updated', function () {
+    if (!consentementAccorde()) {
+      visibleSince = null;
+      untrackedMilliseconds = 0;
+      return;
+    }
+    startTracking();
   });
-  window.addEventListener('pagehide', trackTimeSpent);
+
+  startTracking();
 })();
