@@ -984,6 +984,37 @@ h1 {
   accent-color: var(--accent);
 }
 
+.privacy-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-form .privacy-consent-row input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.privacy-consent-row label {
+  position: static;
+  display: block;
+  margin: 0 0 4px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.privacy-consent-row input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .duplicate-client-alert {
   margin: 0;
   padding: 12px 16px;

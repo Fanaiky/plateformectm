@@ -21,6 +21,8 @@ Le compte de l'application doit disposer des droits nécessaires sur les tables 
 3. Accorder au compte MySQL de l'application les droits `SELECT`, `INSERT`, `UPDATE` et `DELETE` sur `client_auth_rate_limits`, ainsi que les droits nécessaires aux opérations habituelles de l'application sur ses autres tables.
 4. Vérifier que la table apparaît dans `information_schema.TABLES` et que l'utilisateur applicatif peut la lire et y écrire.
 
+La création de compte requiert également les colonnes `privacy_consent_at` et `privacy_policy_version` sur `prospect`. Le SQL proposé dans `backend/config/privacy-consent.sql` n'a pas été exécuté. Vérifier le schéma et faire valider la politique avant d'appliquer cette migration ; le nouveau code d'inscription dépend de ces colonnes.
+
 ## Paquet et fonctionnalités
 
 Ne pas inclure `out.txt` ni `backend/debug-body.log` dans le paquet. Ils sont ignorés par Git; vérifier aussi le contenu de toute archive ou copie FTP avant envoi. Ne pas envoyer `.git`, fichiers locaux, secrets ou journaux.

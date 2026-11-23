@@ -7,12 +7,18 @@ const telCountryFlag = document.getElementById('telCountryFlag');
 const telDialCode = document.getElementById('telDialCode');
 const secteurInput = document.getElementById('secteur');
 const registrationPassword = document.getElementById('registrationPassword');
+const privacyConsent = document.getElementById('privacyConsent');
+const errPrivacyConsent = document.getElementById('errPrivacyConsent');
 const errNom = document.getElementById('errNom');
 const errPrenom = document.getElementById('errPrenom');
 const errMail = document.getElementById('errMail');
 const errTel = document.getElementById('errTel');
 const errSecteur = document.getElementById('errSecteur');
 const errPassword = document.getElementById('errPassword');
+
+privacyConsent.addEventListener('change', function () {
+  if (privacyConsent.checked) errPrivacyConsent.style.display = 'none';
+});
 
 function updateTelCountryDisplay() {
   const selectedCountry = telCountryInput.selectedOptions[0];
@@ -152,6 +158,7 @@ function validateRegistration() {
   const sectorValid = isSecteurValid(secteurInput.value);
   const passwordValid = registrationPassword.value.length >= 10
     && new TextEncoder().encode(registrationPassword.value).length <= 72;
+  const privacyConsentValid = privacyConsent.checked;
 
   setFieldState(nomInput, errNom, nameValid);
   setFieldState(prenomInput, errPrenom, firstNameValid);
@@ -160,7 +167,9 @@ function validateRegistration() {
   setFieldState(secteurInput, errSecteur, sectorValid);
   errPassword.style.display = passwordValid ? 'none' : 'block';
   registrationPassword.classList.toggle('invalid', !passwordValid);
-  return nameValid && firstNameValid && mailValid && phoneValid && sectorValid && passwordValid;
+  errPrivacyConsent.style.display = privacyConsentValid ? 'none' : 'block';
+  return nameValid && firstNameValid && mailValid && phoneValid && sectorValid
+    && passwordValid && privacyConsentValid;
 }
 
 function finishLogin(data, trackingLabel) {
@@ -188,7 +197,8 @@ registrationForm.addEventListener('submit', async function (event) {
       mail: mailInput.value.trim(),
       secteur: secteurInput.value.trim(),
       tel: getInternationalPhone(),
-      password: registrationPassword.value
+      password: registrationPassword.value,
+      privacy_consent: privacyConsent.checked ? '1' : ''
     });
     SUIVI.reinitialiser();
     const fullName = [nomInput.value.trim(), prenomInput.value.trim()].join(' ');

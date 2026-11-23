@@ -133,6 +133,15 @@
           </div>
           <p class="error" id="errPassword">Choisissez un mot de passe d'au moins 10 caractères.</p>
 
+          <div class="privacy-consent-row">
+            <input type="checkbox" id="privacyConsent" name="privacy_consent" value="1" required>
+            <div>
+              <label for="privacyConsent">J’accepte la politique de confidentialité (brouillon version draft-2026-11-23-v1).</label>
+              <a href="/confidentialite.html" target="_blank" rel="noopener">Lire la politique</a>
+            </div>
+          </div>
+          <p class="error" id="errPrivacyConsent">Vous devez accepter la politique de confidentialité pour créer un compte.</p>
+
           <button type="submit" class="primary-button">Créer</button>
           <p class="auth-message" id="registrationMessage" role="status" aria-live="polite" hidden></p>
           <p class="auth-alternate">
@@ -180,10 +189,10 @@
     </section>
   </main>
 
-  <script defer src="assets/js/suivi.js"></script>
+  <script defer src="assets/js/suivi.js?v=2"></script>
   <script defer src="assets/js/pole-nav.js?v=2"></script>
-  <script defer src="assets/js/formulaire3.js?v=12"></script>
-  <script src="assets/js/tracker.js?v=3" defer></script>
+  <script defer src="assets/js/formulaire3.js?v=13"></script>
+  <script src="assets/js/tracker.js?v=4" defer></script>
   <script src="assets/js/consent.js" defer></script>
 </body>
 
