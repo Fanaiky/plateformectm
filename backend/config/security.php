@@ -11,7 +11,8 @@ function ctmStartSecureSession(): void
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_trans_sid', '0');
 
-    $https = isset($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+    $https = getenv('CTMOTORS_FORCE_HTTPS') === '1'
+        || (isset($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
@@ -34,7 +35,8 @@ function ctmRequestHasSameOrigin(): bool
         return false;
     }
 
-    $requestIsHttps = isset($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+    $requestIsHttps = getenv('CTMOTORS_FORCE_HTTPS') === '1'
+        || (isset($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off');
     $requestScheme = $requestIsHttps ? 'https' : 'http';
     if (strtolower($originParts['scheme']) !== $requestScheme
         || strtolower($originParts['host']) !== strtolower($requestParts['host'])) {
