@@ -41,9 +41,11 @@ $pageRoutes = [
     '/catalogues-admin.html' => 'frontend/catalogues-admin.html',
     '/chargement.html' => 'frontend/chargement.html',
     '/contact.html' => 'frontend/contact.html',
+    '/confidentialite.html' => 'frontend/confidentialite.html',
     '/dashboard.html' => 'frontend/dashboard.html',
     '/formulaire.html' => 'frontend/formulaire.html',
     '/liste-pole.html' => 'frontend/liste-pole.html',
+    '/mentions-legales.html' => 'frontend/mentions-legales.html',
     '/modeles.html' => 'frontend/modeles.html',
     '/test-drive.html' => 'frontend/test-drive.html',
 ];

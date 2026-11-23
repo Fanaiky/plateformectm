@@ -69,7 +69,12 @@
 
   const description = document.createElement('p');
   description.id = 'ct-consent-description';
-  description.textContent = 'Le suivi facultatif enregistre les pages consultées et certaines actions dans ce navigateur. Accepter autorise ce suivi et les e-mails de suivi via EmailJS. Refuser désactive le suivi et efface les données de suivi enregistrées dans ce navigateur. Les données nécessaires au traitement d’une demande envoyée, comme un essai routier, peuvent toujours être enregistrées pour répondre à cette demande.';
+  description.textContent = 'Le suivi facultatif enregistre les pages consultées et certaines actions dans ce navigateur. Accepter autorise ce suivi et les e-mails de suivi via EmailJS. Refuser désactive le suivi et efface les données de suivi enregistrées dans ce navigateur. Les données nécessaires au traitement d’une demande envoyée, comme un essai routier, peuvent toujours être enregistrées pour répondre à cette demande. Consultez la politique de confidentialité pour les détails.';
+  const policyLink = document.createElement('a');
+  policyLink.href = '/confidentialite.html';
+  policyLink.textContent = 'Politique de confidentialité';
+  policyLink.style.display = 'inline-block';
+  policyLink.style.marginBottom = '1rem';
 
   const actions = document.createElement('div');
   actions.className = 'ct-consent-actions';
@@ -114,7 +119,7 @@
     actions.appendChild(button);
   });
 
-  banner.append(title, description, actions);
+  banner.append(title, description, policyLink, actions);
   document.body.appendChild(banner);
 
   function ouvrirGestion(event) {
@@ -127,7 +132,7 @@
   document.querySelectorAll('[data-manage-consent]').forEach((link) => {
     link.addEventListener('click', ouvrirGestion);
   });
-  if (!document.querySelector('[data-manage-consent]')) {
+  if (!document.querySelector('footer')) {
     const footer = document.createElement('footer');
     footer.className = 'ct-consent-footer';
     const manageLink = document.createElement('a');
@@ -135,8 +140,15 @@
     manageLink.href = '#preferences';
     manageLink.textContent = 'Gérer mes choix';
     manageLink.setAttribute('data-manage-consent', '');
+    const policyFooterLink = document.createElement('a');
+    policyFooterLink.href = '/confidentialite.html';
+    policyFooterLink.textContent = 'Politique de confidentialité';
+    const legalFooterLink = document.createElement('a');
+    legalFooterLink.href = '/mentions-legales.html';
+    legalFooterLink.textContent = 'Mentions légales';
     manageLink.addEventListener('click', ouvrirGestion);
-    footer.appendChild(manageLink);
+    footer.append(manageLink, document.createTextNode(' · '), policyFooterLink,
+      document.createTextNode(' · '), legalFooterLink);
     document.body.appendChild(footer);
   }
 
