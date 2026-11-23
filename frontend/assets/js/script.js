@@ -142,6 +142,22 @@ function ouvrirTestDrive(marque, modele = null) {
   window.location.href = "test-drive.html?" + params.toString();
 }
 
+let pdfjsLoadPromise;
+
+function chargerPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve();
+  if (!pdfjsLoadPromise) {
+    pdfjsLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "assets/vendor/pdfjs/pdf.min.js";
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("PDF.js indisponible"));
+      document.head.appendChild(script);
+    });
+  }
+  return pdfjsLoadPromise;
+}
+
 async function afficherCatalogueIntegre(marque) {
   const galerie = document.getElementById("brandsGallery");
   const lecteur = document.getElementById("inlineCatalogue");
@@ -185,6 +201,7 @@ async function afficherCatalogueIntegre(marque) {
     const nomPdf = String(marque.pdf).replace(/\\/g, "/").split("/").pop().split("?")[0];
     const urlView = window.CTCatalogue?.urlFor("view", nomPdf);
     const urlDownload = window.CTCatalogue?.urlFor("download", nomPdf);
+    if (urlView && window.CTCatalogue) await chargerPdfJs().catch(() => {});
     if (urlView && window.CTCatalogue && window.pdfjsLib) {
       telecharger.href = urlDownload;
       telecharger.classList.remove("hidden");
