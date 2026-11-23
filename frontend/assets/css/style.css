@@ -706,6 +706,11 @@ h1 {
     font-size: 12px;
   }
 
+.back-button--standalone {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
   .topbar-actions {
     gap: 8px;
   }

@@ -19,11 +19,11 @@ const SUIVI = (function () {
      les actions sont suivies mais AUCUN e-mail n'est envoyé.
      ------------------------------------------------------------------- */
   const CONFIG = {
-    PUBLIC_KEY: "sEXVuZf2kVWiVMJ9M",
-    SERVICE_ID: "service_r1dxe4g",
+    PUBLIC_KEY: "d4RQhNOt5DOUu7SQG",
+    SERVICE_ID: "service_08vuxxf",
     TEMPLATE_ID: "...",
-    TEST_DRIVE_TEMPLATE_ID: "template_g4xrrdc",
-    EMAIL_DEST: "fehizoroharijaonaidealy@gmail.com"   // utilisé comme {{destinataire}} dans le template
+    TEST_DRIVE_TEMPLATE_ID: "template_ptyzf1q",
+    EMAIL_DEST: "PateformeCtmotors@outlook.com"   // utilisé comme {{destinataire}} dans le template
   };
 
   // Configuration indépendante, réservée aux statistiques de clics catalogue.

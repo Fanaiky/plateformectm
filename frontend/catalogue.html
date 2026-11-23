@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catalogue</title>
   <link rel="icon" type="image/png" href="assets/images/Logo CTmotors Fond Noir.webp">
-  <link rel="stylesheet" href="assets/css/style.css?v=49">
+  <link rel="stylesheet" href="assets/css/style.css?v=50">
   <script src="assets/js/theme.js?v=3"></script>
   <script src="assets/js/loader.js"></script>
 </head>
+
 <body class="public-site catalogue-page">
   <!-- ===== Écran de chargement (splash) ===== -->
   <div class="ct-loader" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
@@ -18,7 +20,8 @@
         <span class="ct-loader__dash" aria-hidden="true"></span>
         <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <div class="ct-loader__badge">
-          <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+          <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp"
+            alt="CT Motors">
         </div>
       </div>
       <p class="ct-loader__title">Préparation de votre catalogue</p>
@@ -37,7 +40,9 @@
       <div class="nav-dropdown">
         <button class="nav-link nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false"
           aria-controls="productsMenu">Nos produits
-          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"></path></svg>
+          <svg viewBox="0 0 12 8" aria-hidden="true">
+            <path d="m1 1 5 5 5-5"></path>
+          </svg>
         </button>
         <div class="nav-dropdown-menu nav-products-menu" id="productsMenu" aria-label="Nos produits" hidden></div>
       </div>
@@ -46,12 +51,22 @@
     </nav>
     <div class="topbar-actions">
       <a id="testDriveBtn" class="btn-rdv" href="test-drive.html">Réservation</a>
-      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre" title="Activer le mode sombre">
-        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre"
+        title="Activer le mode sombre">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+          </path>
+        </svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+        </svg>
       </button>
       <a class="logout-button" href="../backend/deconnexion.php" aria-label="Déconnexion" title="Déconnexion">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+        </svg>
       </a>
     </div>
   </header>
@@ -60,12 +75,21 @@
     <!-- Bouton retour + logo de la marque sur la même ligne -->
     <div class="viewer-head">
       <a class="back-button" href="liste-pole.html" aria-label="Retour" title="Retour">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 10l6 6M3 10h11a5 5 0 0 1 0 10h-3"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9 4 3 10l6 6M3 10h11a5 5 0 0 1 0 10h-3"></path>
+        </svg>
       </a>
       <div class="brand-showcase">
+        <a class="back-button back-button--standalone" href="liste-pole.html" aria-label="Retour aux marques"
+          title="Retour aux marques" style="position:absolute; top:28px; left:32px; z-index:2;">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 4 3 10l6 6M3 10h11a5 5 0 0 1 0 10h-3"></path>
+          </svg>
+        </a>
         <img id="brandLogo" class="brand-showcase-logo" src="" alt="Marque">
       </div>
     </div>
+
     <p id="catalogueDescription" class="catalogue-description hidden"></p>
 
     <!-- Zone d'affichage du PDF : rendu en images (PDF.js) pour empêcher
@@ -77,14 +101,16 @@
       <div id="pdfCanvas" class="pdf-canvas" aria-label="Catalogue"></div>
 
       <!-- Petit loader CT Motors affiché tant que le PDF n'est pas chargé -->
-      <div class="ct-loader ct-loader--inline" id="pdfLoader" role="status" aria-live="polite" aria-label="Chargement du catalogue">
+      <div class="ct-loader ct-loader--inline" id="pdfLoader" role="status" aria-live="polite"
+        aria-label="Chargement du catalogue">
         <div class="ct-loader__stage">
           <div class="ct-loader__orbit">
             <span class="ct-loader__hex" aria-hidden="true"></span>
             <span class="ct-loader__dash" aria-hidden="true"></span>
             <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <div class="ct-loader__badge">
-              <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+              <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp"
+                alt="CT Motors">
             </div>
           </div>
           <p class="ct-loader__title">Chargement du catalogue…</p>
@@ -205,4 +231,5 @@
   <script src="assets/js/tracker.js?v=3" defer></script>
   <script defer src="assets/js/catalogue.js?v=12"></script>
 </body>
+
 </html>
