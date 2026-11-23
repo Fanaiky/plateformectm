@@ -2816,10 +2816,6 @@ h1 {
   color: var(--site-green);
 }
 
-.public-site .catalog-nav a:focus-visible {
-  outline: none;
-}
-
 .public-site .topbar-actions {
   flex: 0 0 auto;
   align-items: center;

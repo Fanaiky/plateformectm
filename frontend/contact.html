@@ -120,7 +120,7 @@
 
         /* ===== CONTENU PRINCIPAL ===== */
 
-        .contact-page main.contact-container {
+        .contact-page .contact-container {
             width: 84%;
             max-width: 1240px;
             padding: 0;
@@ -476,7 +476,7 @@
         /* ===== RESPONSIVE ===== */
 
         @media (max-width: 900px) {
-            .contact-page main.contact-container {
+            .contact-page .contact-container {
                 width: 90%;
                 grid-template-columns: 1fr;
             }
@@ -504,7 +504,7 @@
                 font-size: 13px;
             }
 
-            .contact-page main.contact-container {
+            .contact-page .contact-container {
                 width: 92%;
                 margin: 22px auto;
                 gap: 18px;
@@ -609,6 +609,7 @@
         </div>
     </header>
 
+    <main>
     <section class="hero" aria-labelledby="contactTitle">
         <a class="back-button back-button--standalone" href="liste-pole.html" aria-label="Retour aux marques"
             title="Retour aux marques" style="position:absolute; top:28px; left:32px; z-index:2;">
@@ -635,7 +636,7 @@
     </section>
 
     <!-- CONTENU -->
-    <main class="contact-container" id="contact">
+    <div class="contact-container" id="contact">
 
         <!-- COORDONNEES -->
         <aside class="contact-info">
@@ -876,9 +877,10 @@
             </form>
         </section>
 
+    </div>
     </main>
 
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
         <div class="footer-grid">
             <div class="footer-col">
                 <img class="footer-logo" loading="lazy" decoding="async" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp"
