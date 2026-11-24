@@ -12,18 +12,10 @@ final class ClientAuthRateLimitConfigurationException extends RuntimeException
 function ctmLoginRateLimitKeys(string $login): array
 {
     $secret = getenv('CTMOTORS_AUTH_RATE_LIMIT_KEY');
-    $isProduction = strtolower((string)(getenv('CTMOTORS_ENV') ?: '')) === 'production';
-    if ($isProduction && (!is_string($secret) || strlen($secret) < 32)) {
+    if (!is_string($secret) || strlen($secret) < 32) {
         throw new ClientAuthRateLimitConfigurationException(
-            'CTMOTORS_AUTH_RATE_LIMIT_KEY must contain at least 32 characters in production.'
+            'CTMOTORS_AUTH_RATE_LIMIT_KEY must contain at least 32 characters.'
         );
-    }
-
-    if (!$isProduction && (!is_string($secret) || $secret === '')) {
-        $secret = getenv('CTMOTORS_DB_PASSWORD');
-    }
-    if (!$isProduction && (!is_string($secret) || $secret === '')) {
-        $secret = 'ctmotors-local-development-rate-limit-key';
     }
 
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';

@@ -7,10 +7,14 @@ Configurer les variables d'environnement dans le panneau de l'hébergeur (ne pas
 - `CTMOTORS_ENV=production`
 - `CTMOTORS_DB_HOST`, `CTMOTORS_DB_PORT`, `CTMOTORS_DB_NAME`
 - `CTMOTORS_DB_USER` et `CTMOTORS_DB_PASSWORD` : compte MySQL dédié, jamais `root`
-- `CTMOTORS_AUTH_RATE_LIMIT_KEY` : secret aléatoire d'au moins 32 caractères (par exemple 64 caractères hexadécimaux)
+- `CTMOTORS_AUTH_RATE_LIMIT_KEY` : secret aléatoire d'au moins 32 caractères (par exemple 64 caractères hexadécimaux), requis en développement comme en production
 - `CTMOTORS_FORCE_HTTPS=1` si le site est servi uniquement en HTTPS, notamment si TLS se termine sur un proxy
 
 Pour générer un secret, utiliser le générateur cryptographique de l'hébergeur ou `bin2hex(random_bytes(32))` en PHP. Ne pas réutiliser le mot de passe MySQL. Si HTTPS se termine sur un proxy, celui-ci doit transmettre le nom d'hôte public dans `Host`; `CTMOTORS_FORCE_HTTPS=1` indique à l'application que les requêtes publiques sont en HTTPS.
+
+En développement local, définir `CTMOTORS_AUTH_RATE_LIMIT_KEY` dans l'environnement du processus PHP. L'application refuse le traitement des connexions si cette variable est absente ou contient moins de 32 caractères; elle ne fournit aucune clé intégrée ni aucun repli sur le mot de passe de la base.
+
+Les identifiants EmailJS nommés `PUBLIC_KEY`, `SERVICE_ID` et `TEMPLATE_ID` dans les scripts du navigateur sont des valeurs publiques nécessaires à l'API cliente; ils ne doivent pas contenir de clé privée ou de jeton privilégié. Restreindre leur usage aux domaines, modèles et quotas nécessaires dans le compte EmailJS. Toute clé privée EmailJS ou d'un autre fournisseur doit rester dans une variable d'environnement et être utilisée uniquement par un endpoint serveur.
 
 Le compte de l'application doit disposer des droits nécessaires sur les tables utilisées : `prospect`, `poles`, `catalogues`, `telechargement`, `admin`, `dashboard_event`, `dashboard_page_stat` et `test_drives`. Vérifier également les colonnes attendues par les scripts avant le déploiement.
 
