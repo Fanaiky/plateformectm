@@ -24,6 +24,13 @@ if not exist "%PHPDIR%\php.exe" (
     exit /b 1
 )
 
+for /f "delims=" %%K in ('"%PHPDIR%\php.exe" -r "echo bin2hex(random_bytes(32));"') do set "CTMOTORS_AUTH_RATE_LIMIT_KEY=%%K"
+if not defined CTMOTORS_AUTH_RATE_LIMIT_KEY (
+    echo Impossible de generer la cle locale de limitation des connexions.
+    pause
+    exit /b 1
+)
+
 echo Site local : http://127.0.0.1:%PORT%
 echo Base MySQL : %CTMOTORS_DB_NAME% sur localhost
 echo Le serveur n'est accessible que depuis cet ordinateur.
