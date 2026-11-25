@@ -36,7 +36,6 @@ $prenomInput = $_POST['prenom_pros'] ?? $_POST['prenom'] ?? '';
 $emailInput = $_POST['email'] ?? $_POST['mail'] ?? '';
 $secteurInput = $_POST['secteur'] ?? '';
 $telInput = $_POST['tel'] ?? '';
-$privacyConsent = $_POST['privacy_consent'] ?? '';
 $nom = is_string($nomInput) ? trim($nomInput) : '';
 $prenom = is_string($prenomInput) ? trim($prenomInput) : '';
 $email = is_string($emailInput) ? mb_strtolower(trim($emailInput)) : '';
@@ -62,24 +61,17 @@ if ($tel === '' || strlen($tel) > 16) {
 if (!is_string($password) || mb_strlen($password) < 10 || strlen($password) > 72) {
     reponse(false, 'Le mot de passe doit contenir au moins 10 caractères.', $estAjax, 422);
 }
-if (!is_string($privacyConsent) || $privacyConsent !== '1') {
-    reponse(false, 'Vous devez accepter la politique de confidentialité pour créer un compte.', $estAjax, 422);
-}
 $secteur = ($secteur === '') ? null : $secteur;   // colonne nullable
-$privacyConsentAt = gmdate('Y-m-d H:i:s');
-$privacyPolicyVersion = 'draft-2026-11-23-v1';
 
 try {
     try {
         $pdo->prepare(
             'INSERT INTO prospect (
-                nom_pros, prenom_pros, email, secteur, tel, password_hash,
-                privacy_consent_at, privacy_policy_version
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+                nom_pros, prenom_pros, email, secteur, tel, password_hash
+             ) VALUES (?, ?, ?, ?, ?, ?)'
         )->execute([
             $nom, $prenom, $email, $secteur, $tel,
             password_hash($password, PASSWORD_DEFAULT),
-            $privacyConsentAt, $privacyPolicyVersion,
         ]);
         $idProsp = (int)$pdo->lastInsertId();
     } catch (PDOException $e) {
