@@ -69,7 +69,7 @@
 
   const description = document.createElement('p');
   description.id = 'ct-consent-description';
-  description.textContent = 'Le suivi facultatif enregistre les pages consultées et certaines actions dans ce navigateur. Accepter autorise ce suivi et les e-mails de suivi via EmailJS. Refuser désactive ce suivi et efface les données de suivi enregistrées dans ce navigateur. Les données nécessaires au traitement d’une demande envoyée, comme un essai routier, peuvent toujours être enregistrées pour répondre à cette demande.';
+  description.textContent = 'Le suivi facultatif enregistre les pages consultées et certaines actions dans ce navigateur. Refuser désactive ce suivi et efface les données de suivi enregistrées dans ce navigateur. Les données nécessaires au traitement d’une demande envoyée, comme un essai routier, peuvent toujours être enregistrées pour répondre à cette demande.';
 
   const actions = document.createElement('div');
   actions.className = 'ct-consent-actions';

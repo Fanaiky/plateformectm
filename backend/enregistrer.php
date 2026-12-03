@@ -98,8 +98,26 @@ try {
     reponse(false, "Erreur lors de l'enregistrement.", $estAjax, 500);
 }
 
+$welcomeEmailSent = false;
+try {
+    require_once __DIR__ . '/config/mailer.php';
+    $fullName = trim($prenom . ' ' . $nom);
+    $welcomeEmail = ctmWelcomeEmail($fullName);
+    $welcomeEmailSent = ctmSendEmail(
+        $email,
+        'Bienvenue chez MyCT Motors',
+        $welcomeEmail['html'],
+        $welcomeEmail['text']
+    );
+} catch (Throwable $e) {
+    error_log('[mail] Welcome email could not be prepared.');
+}
+
 // La session mémorise qui est connecté
 session_regenerate_id(true);
 $_SESSION['id_prosp'] = $idProsp;
 
-reponse(true, 'Enregistré avec succès.', $estAjax, 200, ['restant' => $restant]);
+reponse(true, 'Enregistré avec succès.', $estAjax, 200, [
+    'restant' => $restant,
+    'welcomeEmailSent' => $welcomeEmailSent,
+]);

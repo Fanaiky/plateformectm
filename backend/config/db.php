@@ -1,11 +1,12 @@
 <?php
+require_once __DIR__ . '/env.php';
 // En local, l'accès root sans mot de passe n'est permis que depuis localhost.
 $host = getenv('CTMOTORS_DB_HOST') ?: 'localhost';
 $port = (int)(getenv('CTMOTORS_DB_PORT') ?: 3306);
 $db = getenv('CTMOTORS_DB_NAME') ?: 'myct_db';
 
-$userEnv = getenv('CTMOTORS_DB_USER');
-$passEnv = getenv('CTMOTORS_DB_PASSWORD');
+$userEnv = getenv('CTMOTORS_DB_USER') ?: 'myct_user';
+$passEnv = getenv('CTMOTORS_DB_PASSWORD') ?: 'jryjO!zp6EE*ofk%';
 $requestHost = trim((string)parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST), '[]');
 $localHostsEnv = getenv('CTMOTORS_LOCAL_HOSTS');
 $localHosts = array_map(

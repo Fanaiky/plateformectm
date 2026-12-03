@@ -475,7 +475,7 @@
 
         /* ===== RESPONSIVE ===== */
 
-        @media (max-width: 900px) {
+        @media (max-width: 760px) {
             .contact-page .contact-container {
                 width: 90%;
                 grid-template-columns: 1fr;
@@ -652,7 +652,6 @@
                     </svg>
                 </div>
                 <h2>Nos coordonnées</h2>
-            </div>
             </div>
 
             <p class="info-intro">
@@ -870,7 +869,7 @@
                     </div>
                 </div>
 
-                <p class="form-privacy-note">Le site prépare un brouillon dans votre application de messagerie avec les informations saisies. Le message ne part qu’après votre confirmation dans cette application.</p>
+                <p class="form-privacy-note">Le message ne part qu’après votre confirmation dans votre application de messagerie.</p>
 
                 <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
 
@@ -986,43 +985,60 @@
     <script defer src="assets/js/navigation.js?v=1"></script>
     <script defer src="assets/js/pole-nav.js?v=3"></script>
     <script src="assets/js/suivi.js?v=2"></script>
+    <script defer src="assets/js/emailjs.js?v=2"></script>
     <script>
         const form = document.getElementById("contactForm");
         const status = document.getElementById("formStatus");
 
         const prospect = window.SUIVI ? window.SUIVI.charger().prospect : null;
         if (prospect) {
-            const nameInput = document.getElementById("nom");
-            const emailInput = document.getElementById("email");
-            const phoneInput = document.getElementById("telephone");
-
-            if (prospect.nom && !nameInput.value) nameInput.value = prospect.nom;
-            if (prospect.mail && !emailInput.value) emailInput.value = prospect.mail;
-            if (prospect.tel && !phoneInput.value) phoneInput.value = prospect.tel;
+            if (prospect.nom) document.getElementById("nom").value = prospect.nom;
+            if (prospect.mail) document.getElementById("email").value = prospect.mail;
+            if (prospect.tel) document.getElementById("telephone").value = prospect.tel;
         }
 
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", async function (event) {
             event.preventDefault();
+            if (!form.reportValidity()) return;
 
-            if (!form.reportValidity()) {
+            const formData = new FormData(form);
+            if (String(formData.get("site_web") || "").trim() !== "") return;
+            const fields = {
+                nom: String(formData.get("nom") || "").trim(),
+                email: String(formData.get("email") || "").trim(),
+                telephone: String(formData.get("telephone") || "").trim(),
+                sujet: String(formData.get("sujet") || "").trim(),
+                message: String(formData.get("message") || "").trim()
+            };
+
+            status.className = "form-status info";
+            status.textContent = "Envoi de votre message…";
+            let sent = false;
+            try {
+                sent = Boolean(window.CTEmailJS && await window.CTEmailJS.envoyerContact(fields));
+            } catch (error) {
+                sent = false;
+            }
+
+            if (sent) {
+                status.className = "form-status success";
+                status.textContent = "Votre message a été transmis à l’équipe CT Motors.";
+                form.reset();
                 return;
             }
 
-            const formData = new FormData(form);
-            const subject = `Contact CT Motors - ${formData.get("sujet")}`;
+            const subject = "Contact MyCT Motors - " + fields.sujet;
             const body = [
-                `Nom : ${formData.get("nom")}`,
-                `Téléphone : ${formData.get("telephone") || "Non renseigné"}`,
-                `Email : ${formData.get("email")}`,
+                "Nom : " + fields.nom,
+                "Téléphone : " + (fields.telephone || "Non renseigné"),
+                "Email : " + fields.email,
                 "",
-                String(formData.get("message"))
+                fields.message
             ].join("\n");
-
             status.className = "form-status info";
-            status.textContent =
-                "Un brouillon va s'ouvrir pour vérification. Si rien ne s'ouvre, appelez le 020 23 320 52 ou écrivez à contact@ctmotors.mg.";
-            window.location.href =
-                `mailto:contact@ctmotors.mg?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            status.textContent = "EmailJS n’est pas disponible pour le moment. Un brouillon va s’ouvrir dans votre messagerie; vérifiez-le puis confirmez l’envoi.";
+            window.location.href = "mailto:contact@ctmotors.mg?subject="
+                + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
         });
     </script>
 

@@ -88,7 +88,11 @@ try {
         $date, $creneau, $commentaire ?: null,
         $_SERVER['REMOTE_ADDR'] ?? null,
     ]);
-    reponse(201, ['ok' => true, 'id' => (int)$pdo->lastInsertId()]);
+
+    reponse(201, [
+        'ok' => true,
+        'id' => (int)$pdo->lastInsertId(),
+    ]);
 } catch (Throwable $e) {
     error_log('[test-drive] ' . $e->getMessage());
     // En développement local uniquement : renvoie la vraie cause pour faciliter le diagnostic

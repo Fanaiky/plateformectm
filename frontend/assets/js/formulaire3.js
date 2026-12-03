@@ -170,7 +170,6 @@ function finishLogin(data, trackingLabel) {
   SUIVI.reinitialiser();
   SUIVI.definirProspect(fullName, data.tel, data.email, data.secteur);
   SUIVI.ajouterAction('Connexion au catalogue');
-  SUIVI.envoyer(trackingLabel + ' - ' + data.email);
   if (window.CTTrackEvent) window.CTTrackEvent('connection', trackingLabel);
   if (window.CTLoader) CTLoader.show('Connexion en cours…');
   window.location.href = 'liste-pole.html';
@@ -196,7 +195,6 @@ registrationForm.addEventListener('submit', async function (event) {
     const fullName = [nomInput.value.trim(), prenomInput.value.trim()].join(' ');
     SUIVI.definirProspect(fullName, getInternationalPhone(), mailInput.value.trim(), secteurInput.value.trim());
     SUIVI.ajouterAction('Connexion au catalogue');
-    SUIVI.envoyer('Nouveau prospect - ' + fullName);
     if (window.CTTrackEvent) window.CTTrackEvent('connection', 'Inscription au catalogue');
     if (window.CTLoader) CTLoader.show('Connexion en cours…');
     window.location.href = 'liste-pole.html';

@@ -7,7 +7,7 @@
    - Pré-remplit les coordonnées si le prospect est déjà identifié
      (données mémorisées par SUIVI lors de la connexion) et le véhicule
      consulté (transmis via sessionStorage "testdrive" ou l'URL).
-   - Envoie la demande par e-mail via SUIVI.envoyerTestDrive().
+   - Enregistre la demande et demande au serveur de notifier l’équipe.
    Chargé après suivi.js (voir test-drive.html).
    ===================================================================== */
 
@@ -241,42 +241,30 @@
       );
     }
 
-    const envoiEmail = (window.SUIVI && SUIVI.envoyerTestDrive)
-      ? SUIVI.envoyerTestDrive(infos)
-      : Promise.reject(new Error("SUIVI indisponible"));
-
-    // Base de données + e-mail en parallèle
-    Promise.allSettled([enregistrerEnBase(infos), Promise.resolve(envoiEmail)])
-      .then(([bdd, email]) => {
-        const bddOk   = bdd.status === "fulfilled";
-        const emailOk = email.status === "fulfilled" && email.value !== false;
-
-        if (!bddOk)   console.error("Échec de l'enregistrement en base :", bdd.reason);
-        if (!emailOk) console.error("Échec de l'e-mail :", email.reason || "EmailJS non configuré");
-
-        // Succès si au moins un des deux a fonctionné
-        if (!bddOk && !emailOk) {
-          const raison = bdd.reason && bdd.reason.message ? bdd.reason.message : "";
-          throw new Error(raison || "Enregistrement et e-mail impossibles.");
+    enregistrerEnBase(infos)
+      .then(async () => {
+        let emailSent = false;
+        try {
+          emailSent = Boolean(window.CTEmailTestDrive
+            && await window.CTEmailTestDrive.envoyer(infos));
+        } catch (emailError) {
+          console.error("Échec de la notification EmailJS du test drive.");
         }
-        // E-mail parti mais base de données en échec : on l'affiche au lieu de masquer
-        if (!bddOk) {
-          const raisonBdd = bdd.reason && bdd.reason.message ? bdd.reason.message : "erreur inconnue";
-          feedback.textContent = "Votre demande a été envoyée par e-mail, mais son enregistrement en base a échoué (" + raisonBdd + ").";
+
+        if (emailSent) {
+          feedback.textContent = "Votre demande a bien été enregistrée et transmise à l’équipe CT Motors.";
+          feedback.className = "td-feedback is-success";
+        } else {
+          feedback.textContent = "Votre demande est enregistrée, mais l’équipe n’a pas pu être notifiée par e-mail. Appelez le 020 23 320 52 pour confirmer.";
           feedback.className = "td-feedback is-error";
-          feedback.hidden = false;
-          return;
         }
-        feedback.textContent = "Votre demande de test drive a bien été envoyée. Nous vous recontacterons rapidement.";
-        feedback.className = "td-feedback is-success";
         feedback.hidden = false;
         form.reset();
         prefill();
       })
       .catch((err) => {
-        console.error("Échec de l'envoi du test drive :", err);
-        const detail = err && err.message ? " (" + err.message + ")" : "";
-        feedback.textContent = "L'envoi de la demande a échoué. Veuillez réessayer." + detail;
+        console.error("Échec de l'enregistrement du test drive :", err);
+        feedback.textContent = "L’enregistrement de la demande a échoué. Veuillez réessayer.";
         feedback.className = "td-feedback is-error";
         feedback.hidden = false;
       })

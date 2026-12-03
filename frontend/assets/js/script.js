@@ -102,7 +102,6 @@ function ouvrirCatalogue(nom, description, pdf, logo, logoDark, imageReference, 
     imageReference: imageReference || "", pole: pole || ""
   }));
   if (window.SUIVI) {
-    SUIVI.enregistrerClicCatalogue(nom);
     SUIVI.definirCatalogue(nom, pdf);
     SUIVI.ajouterAction(nom + " sélectionné");
   }
@@ -370,6 +369,7 @@ function afficherMarques(pole, faireDefiler = true) {
     const logo = document.createElement("img");
     logo.className = "brand-logo";
     if (nomMarque === "BOSCH") logo.classList.add("brand-logo--bosch");
+    if (/\bFOREVER\b/i.test(nomMarque)) logo.classList.add("brand-logo--forever");
     logo.src = logoMarque;
     logo.alt = nomMarque;
     if (typeof marque === "object" && marque.logoDark) {
