@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="assets/images/Logo CTmotors Fond Noir.webp">
+    <title>Gestion des pôles et catalogues</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="assets/js/theme.js?v=3"></script>
+    <style>
+        :root {
+            --primary: #16834a;
+            --primary-hover: #10663a;
+            --primary-light: #e9f6ee;
+
+            --background: #f5f7f5;
+            --surface: #ffffff;
+            --surface-hover: #f0f6f1;
+
+            --text: #171c19;
+            --text-secondary: #68736c;
+
+            --border: #dfe6e0;
+
+            --success: #167644;
+            --success-bg: #e8f6ed;
+
+            --danger: #c62828;
+            --danger-hover: #a61d24;
+            --danger-bg: #fff0f0;
+
+            --radius: 14px;
+            --shadow: 0 5px 24px rgba(20, 40, 27, 0.06);
+        }
+
+        /* Base */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 36px 24px 60px;
+            color: var(--text);
+            background: var(--background);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Titres */
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(26px, 4vw, 34px);
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #111713;
+        }
+
+        h1::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 30px;
+            margin-right: 12px;
+            vertical-align: -4px;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        h2 {
+            margin: 0 0 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: -0.4px;
+            color: #151b17;
+        }
+
+        /* Liens */
+
+        a {
+            color: var(--primary);
+            font-weight: 650;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        body>p:first-of-type {
+            margin: 0 0 26px;
+        }
+
+        body>p:first-of-type a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        body>p:first-of-type a::before {
+            content: "←";
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        body>p:first-of-type a:hover {
+            color: var(--primary-hover);
+            background: var(--primary-light);
+            border-color: #b9ddc5;
+            text-decoration: none;
+        }
+
+        /* Messages */
+
+        #message {
+            display: none;
+            margin: 0 0 22px;
+            padding: 13px 16px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        #message.success,
+        #message.error {
+            display: block;
+        }
+
+        #message.success {
+            color: var(--success);
+            background: var(--success-bg);
+            border-color: #b7dfc3;
+        }
+
+        #message.error {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: #f0c4c4;
+        }
+
+        /* Cartes */
+
+        section {
+            margin: 26px 0;
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.2s ease;
+        }
+
+        section:hover {
+            box-shadow: 0 8px 28px rgba(17, 45, 26, 0.09);
+        }
+
+        /* Formulaires */
+
+        form {
+            display: grid;
+            gap: 19px;
+            max-width: 680px;
+        }
+
+        label {
+            display: grid;
+            gap: 8px;
+            color: #303a33;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        input,
+        select,
+        button {
+            font: inherit;
+        }
+
+        input:not([type="checkbox"]):not([type="file"]),
+        select,
+        textarea {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid #d5ded7;
+            border-radius: 9px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:not([type="checkbox"]):not([type="file"]):hover,
+        select:hover,
+        textarea:hover {
+            border-color: #94bba0;
+        }
+
+        input:not([type="checkbox"]):not([type="file"]):focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 131, 74, 0.13);
+        }
+
+        input::placeholder {
+            color: #9aa49d;
+        }
+
+        /* Cases à cocher */
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            margin: 0 8px 0 0;
+            vertical-align: -3px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        label:has(input[type="checkbox"]) {
+            padding: 13px 15px;
+            background: #f7faf7;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-weight: 500;
+        }
+
+        label:has(input[type="checkbox"]) span {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Téléversement de fichiers */
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 10px;
+            color: var(--text-secondary);
+            background: #f9fbf9;
+            border: 1px dashed #b9cbbd;
+            border-radius: 9px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        input[type="file"]::file-selector-button {
+            margin-right: 12px;
+            padding: 8px 12px;
+            color: #fff;
+            background: #202722;
+            border: none;
+            border-radius: 6px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: var(--primary);
+        }
+
+        /* Informations complémentaires */
+
+        .hint {
+            margin: -10px 0 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        section>p.hint {
+            margin: -8px 0 24px;
+            padding: 14px 16px;
+            background: #f4f8f4;
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .types-editor {
+            display: grid;
+            gap: 12px;
+        }
+
+        .types-editor h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .type-editor-row {
+            display: grid;
+            gap: 12px;
+            min-width: 0;
+            margin: 0;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .type-editor-row legend {
+            padding: 0 6px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .type-editor-row textarea {
+            min-height: 72px;
+        }
+
+        .type-editor-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .type-editor-preview img {
+            width: 96px;
+            height: 68px;
+            flex: 0 0 auto;
+            border-radius: 7px;
+            object-fit: cover;
+            background: var(--surface-hover);
+        }
+
+        .type-editor-row .type-editor-delete {
+            justify-self: start;
+            color: var(--danger);
+        }
+
+        /* Boutons */
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 42px;
+            padding: 10px 16px;
+            color: #242b26;
+            background: #fff;
+            border: 1px solid #d5ded7;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 650;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, box-shadow 0.2s ease,
+                transform 0.15s ease;
+        }
+
+        button:hover {
+            background: #f0f5f1;
+            border-color: #a8b9ac;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(22, 131, 74, 0.3);
+            outline-offset: 3px;
+        }
+
+        /* Enregistrement : vert */
+
+        form button[type="submit"] {
+            color: #fff;
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 3px 9px rgba(22, 131, 74, 0.18);
+        }
+
+        form button[type="submit"]:hover {
+            color: #fff;
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            box-shadow: 0 5px 14px rgba(22, 131, 74, 0.23);
+        }
+
+        /* Actions */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
+        }
+
+        form .actions {
+            margin-top: 2px;
+        }
+
+        /* Tableaux */
+
+        .table-wrap {
+            width: 100%;
+            margin-top: 26px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fff;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 15px 16px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        th {
+            color: #fff;
+            background: #202722;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: background 0.15s ease;
+        }
+
+        td {
+            color: #354139;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:hover {
+            background: #f0f8f2;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Boutons dans les tableaux */
+
+        td .actions {
+            gap: 7px;
+        }
+
+        td .actions button {
+            min-height: 34px;
+            padding: 7px 11px;
+            font-size: 12px;
+        }
+
+        /* Modifier : vert */
+
+        td .actions button:first-child {
+            color: #126c3c;
+            background: #eaf6ee;
+            border-color: #cce7d4;
+        }
+
+        td .actions button:first-child:hover {
+            color: #fff;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Supprimer : rouge pour signaler une action destructive */
+
+        td .actions button:last-child {
+            color: var(--danger);
+            background: #fff;
+            border-color: #efd5d5;
+        }
+
+        td .actions button:last-child:hover {
+            color: #fff;
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Tablettes */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px 40px;
+            }
+
+            section {
+                padding: 22px 18px;
+                margin: 20px 0;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+
+            th,
+            td {
+                padding: 12px;
+            }
+
+            .table-wrap {
+                margin-top: 20px;
+            }
+        }
+
+        /* Téléphones */
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 12px 32px;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 25px;
+                letter-spacing: -0.6px;
+            }
+
+            h1::before {
+                height: 25px;
+                margin-right: 8px;
+            }
+
+            section {
+                padding: 20px 14px;
+                border-radius: 11px;
+            }
+
+            h2 {
+                margin-bottom: 20px;
+                padding-bottom: 13px;
+                font-size: 18px;
+            }
+
+            form {
+                gap: 17px;
+            }
+
+            input:not([type="checkbox"]):not([type="file"]),
+            select {
+                min-height: 44px;
+            }
+
+            .actions {
+                gap: 8px;
+            }
+
+            form .actions button {
+                flex: 1 1 auto;
+            }
+
+            table {
+                min-width: 500px;
+            }
+
+            th,
+            td {
+                padding: 11px 10px;
+            }
+
+            section>p.hint {
+                padding: 12px;
+                font-size: 12px;
+            }
+        }
+
+        /* Accessibilité */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <style>
+        .admin-theme-toggle {
+            position: fixed;
+            z-index: 10;
+            top: 16px;
+            right: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            color: var(--primary);
+            background: transparent;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+
+        .admin-theme-toggle .theme-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .admin-theme-toggle .theme-icon--moon,
+        html[data-theme="dark"] .admin-theme-toggle .theme-icon--sun {
+            display: none;
+        }
+
+        html[data-theme="dark"] .admin-theme-toggle .theme-icon--moon {
+            display: block;
+        }
+
+        .admin-theme-toggle:hover,
+        .admin-theme-toggle:focus-visible {
+            color: #fff;
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --primary: #58c787;
+            --primary-hover: #42aa6e;
+            --primary-light: #20372a;
+            --background: #111815;
+            --surface: #18221d;
+            --surface-hover: #202c25;
+            --text: #e5ece8;
+            --text-secondary: #a9b5b0;
+            --border: #394842;
+            --success: #8cf0ad;
+            --success-bg: #1d3828;
+            --danger: #ff8b8b;
+            --danger-hover: #f06c6c;
+            --danger-bg: #3a2020;
+            --shadow: 0 5px 24px rgba(0, 0, 0, .28);
+        }
+
+        html[data-theme="dark"] body {
+            color: var(--text);
+            background: var(--background);
+        }
+
+        html[data-theme="dark"] h1,
+        html[data-theme="dark"] h2,
+        html[data-theme="dark"] label,
+        html[data-theme="dark"] td {
+            color: var(--text);
+        }
+
+        html[data-theme="dark"] body > p:first-of-type a,
+        html[data-theme="dark"] input:not([type="checkbox"]):not([type="file"]),
+        html[data-theme="dark"] select,
+        html[data-theme="dark"] textarea {
+            color: var(--text);
+            background: #111815;
+            border-color: var(--border);
+        }
+
+        html[data-theme="dark"] label:has(input[type="checkbox"]),
+        html[data-theme="dark"] section > p.hint {
+            color: var(--text-secondary);
+            background: var(--surface-hover);
+            border-color: var(--border);
+        }
+
+        html[data-theme="dark"] input[type="file"] {
+            color: var(--text-secondary);
+            background: #111815;
+            border-color: var(--border);
+        }
+
+        html[data-theme="dark"] button:not(.admin-theme-toggle) {
+            color: var(--text);
+            background: #202c25;
+            border-color: var(--border);
+        }
+
+        html[data-theme="dark"] button:not(.admin-theme-toggle):hover {
+            background: #293a30;
+        }
+
+        html[data-theme="dark"] form button[type="submit"],
+        html[data-theme="dark"] form button[type="submit"]:hover {
+            color: #102016;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        html[data-theme="dark"] .table-wrap {
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+        html[data-theme="dark"] th {
+            background: #263a30;
+        }
+
+        html[data-theme="dark"] th,
+        html[data-theme="dark"] td {
+            border-bottom-color: var(--border);
+        }
+
+        html[data-theme="dark"] tbody tr:hover {
+            background: var(--surface-hover);
+        }
+
+        html[data-theme="dark"] td .actions button:first-child {
+            color: #8cf0ad;
+            background: #20372a;
+            border-color: #315940;
+        }
+
+        html[data-theme="dark"] td .actions button:last-child {
+            color: #ff9a9a;
+            background: #3a2020;
+            border-color: #633737;
+        }
+
+        html[data-theme="dark"] #message.success {
+            color: var(--success);
+            background: var(--success-bg);
+            border-color: #315940;
+        }
+
+        html[data-theme="dark"] #message.error {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: #633737;
+        }
+
+        html[data-theme="dark"] .admin-theme-toggle {
+            color: var(--primary);
+        }
+
+        html[data-theme="dark"] .admin-theme-toggle:hover,
+        html[data-theme="dark"] .admin-theme-toggle:focus-visible {
+            color: #111815;
+            background: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <button class="theme-toggle admin-theme-toggle" type="button" aria-pressed="false"
+        aria-label="Activer le mode sombre" title="Activer le mode sombre">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+        </svg>
+    </button>
+    <main>
+    <h1>Gestion des pôles et catalogues</h1>
+    <p><a href="dashboard.html">Retour au tableau de bord</a></p>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section>
+        <h2>Ajouter ou modifier un pôle</h2>
+        <form id="poleForm">
+            <input type="hidden" name="id">
+            <label>Nom du pôle
+                <input name="nom" maxlength="100" required>
+            </label>
+            <label>Description du pôle
+                <textarea name="description" maxlength="1000" rows="3" placeholder="Décrivez cette catégorie de produits."></textarea>
+            </label>
+            <label>Ordre d’affichage
+                <input name="ordre" type="number" value="0" min="0" required>
+            </label>
+            <p class="hint">L’ordre 0 désactive le pôle. Si l’ordre est déjà utilisé, seul le pôle occupant cet ordre est déplacé vers la prochaine place libre.</p>
+            <div class="actions">
+                <button type="submit">Enregistrer le pôle</button>
+                <button type="reset">Effacer</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pôle</th>
+                        <th>Description</th>
+                        <th>Ordre</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="polesTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Ajouter ou modifier un catalogue</h2>
+        <p class="hint">Les logos et images de référence sont enregistrés dans `assets/images/` et les PDF dans `backend/pdf/`.
+            Formats image acceptés : WebP, JPG et PNG (5 Mo pour les logos, 10 Mo pour l’image de référence).
+            PDF : 50 Mo maximum. Lors d’une modification, ne choisissez pas de
+            nouveau fichier pour conserver le fichier actuel.</p>
+        <form id="catalogueForm" enctype="multipart/form-data">
+            <input type="hidden" name="id">
+            <label>Pôle
+                <select name="pole_id" required></select>
+            </label>
+            <label>Nom du catalogue / de la marque
+                <input name="nom" maxlength="150" required>
+            </label>
+            <label>Description du catalogue / de la marque
+                <textarea name="description" maxlength="1000" rows="3" placeholder="Décrivez cette marque ou les produits de son catalogue."></textarea>
+            </label>
+            <div class="types-editor">
+                <h3>Types / modèles de la marque</h3>
+                <p class="hint">Chaque modèle doit avoir un nom, une description et une image. Ils apparaîtront en ouvrant la carte de la marque. 30 modèles maximum, image WebP/JPG/PNG (10 Mo maximum).</p>
+                <div id="typesEditor"></div>
+                <button id="addTypeButton" type="button">Ajouter un type / modèle</button>
+            </div>
+            <label>Logo
+                <input name="logo" type="file" accept="image/webp,image/jpeg,image/png,.webp,.jpg,.jpeg,.png">
+            </label>
+            <p class="hint" id="currentLogo">Le nom d’origine est conservé. Si un fichier du même nom existe déjà, choisissez un nom unique.</p>
+            <label>Logo alternatif pour le mode sombre (facultatif)
+                <input name="logo_dark" type="file" accept="image/webp,image/jpeg,image/png,.webp,.jpg,.jpeg,.png">
+            </label>
+            <p class="hint" id="currentDarkLogo">Le nom d’origine est conservé. Si un fichier du même nom existe déjà, choisissez un nom unique.</p>
+            <label>Image de référence (arrière-plan de la carte)
+                <input name="image_reference" type="file" accept="image/webp,image/jpeg,image/png,.webp,.jpg,.jpeg,.png">
+            </label>
+            <p class="hint" id="currentReferenceImage">Aucune image de référence enregistrée.</p>
+            <label>Catalogue PDF
+                <input name="pdf" type="file" accept="application/pdf,.pdf">
+            </label>
+            <p class="hint" id="currentPdf">Le nom d’origine est conservé. Si un fichier du même nom existe déjà, choisissez un nom unique.</p>
+            <label>Ordre d’affichage
+                <input name="ordre" type="number" value="0" min="0" required>
+            </label>
+            <p class="hint">L’ordre 0 désactive le catalogue. Si l’ordre est déjà utilisé, seul le catalogue occupant cet ordre est déplacé vers la prochaine place libre de ce pôle.</p>
+            <label>
+                <span><input name="ouvrir_sans_pdf" type="checkbox" value="1"> Ouvrir la fiche même sans PDF</span>
+            </label>
+            <div class="actions">
+                <button type="submit">Enregistrer le catalogue</button>
+                <button type="reset">Effacer</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pôle</th>
+                        <th>Catalogue</th>
+                        <th>Description</th>
+                        <th>Types / modèles</th>
+                        <th>Image de référence</th>
+                        <th>Ordre</th>
+                        <th>Statut</th>
+                        <th>PDF enregistré</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="cataloguesTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    </main>
+    <script>
+        const API = "../backend/catalogues-admin-api.php";
+        const message = document.getElementById("message");
+        const poleForm = document.getElementById("poleForm");
+        const catalogueForm = document.getElementById("catalogueForm");
+        const currentLogo = document.getElementById("currentLogo");
+        const currentDarkLogo = document.getElementById("currentDarkLogo");
+        const currentReferenceImage = document.getElementById("currentReferenceImage");
+        const currentPdf = document.getElementById("currentPdf");
+        const typesEditor = document.getElementById("typesEditor");
+        let poles = [];
+        let catalogues = [];
+
+        function creerLigneType(type = {}) {
+            const ligne = document.createElement("fieldset");
+            ligne.className = "type-editor-row";
+            ligne.dataset.imagePath = typeof type.image === "string" ? type.image : "";
+            let apercuUrl = null;
+
+            const titre = document.createElement("legend");
+            titre.textContent = "Type / modèle";
+
+            const nomLabel = document.createElement("label");
+            nomLabel.textContent = "Nom";
+            const nom = document.createElement("input");
+            nom.type = "text";
+            nom.maxLength = 80;
+            nom.required = true;
+            nom.dataset.field = "nom";
+            nom.value = typeof type === "string" ? type : (type.nom || "");
+            nomLabel.appendChild(nom);
+
+            const descriptionLabel = document.createElement("label");
+            descriptionLabel.textContent = "Description";
+            const description = document.createElement("textarea");
+            description.maxLength = 1000;
+            description.rows = 2;
+            description.required = true;
+            description.dataset.field = "description";
+            description.value = typeof type === "object" && type.description
+                ? type.description
+                : "";
+            descriptionLabel.appendChild(description);
+
+            const imageLabel = document.createElement("label");
+            imageLabel.textContent = "Image du modèle";
+            const image = document.createElement("input");
+            image.type = "file";
+            image.accept = "image/webp,image/jpeg,image/png,.webp,.jpg,.jpeg,.png";
+            image.required = !ligne.dataset.imagePath;
+            image.dataset.field = "image";
+            imageLabel.appendChild(image);
+
+            const apercu = document.createElement("div");
+            apercu.className = "type-editor-preview";
+            if (ligne.dataset.imagePath) {
+                const imageActuelle = document.createElement("img");
+                imageActuelle.src = ligne.dataset.imagePath;
+                imageActuelle.alt = "Image actuelle de " + nom.value;
+                apercu.appendChild(imageActuelle);
+                const chemin = document.createElement("span");
+                chemin.textContent = "Image actuelle conservée sans nouveau fichier : " + ligne.dataset.imagePath;
+                apercu.appendChild(chemin);
+            } else {
+                apercu.textContent = "Aucune image enregistrée.";
+            }
+
+            const retirer = document.createElement("button");
+            retirer.type = "button";
+            retirer.className = "type-editor-delete";
+            retirer.textContent = "Retirer ce modèle";
+            retirer.addEventListener("click", () => {
+                if (apercuUrl) URL.revokeObjectURL(apercuUrl);
+                ligne.remove();
+                actualiserBoutonAjoutType();
+            });
+
+            image.addEventListener("change", () => {
+                if (apercuUrl) {
+                    URL.revokeObjectURL(apercuUrl);
+                    apercuUrl = null;
+                }
+                const fichier = image.files[0];
+                image.required = !fichier && !ligne.dataset.imagePath;
+                apercu.replaceChildren();
+                if (fichier) {
+                    const apercuImage = document.createElement("img");
+                    apercuUrl = URL.createObjectURL(fichier);
+                    apercuImage.src = apercuUrl;
+                    apercuImage.alt = "Aperçu de " + nom.value;
+                    apercu.appendChild(apercuImage);
+                    const nomFichier = document.createElement("span");
+                    nomFichier.textContent = fichier.name;
+                    apercu.appendChild(nomFichier);
+                } else if (ligne.dataset.imagePath) {
+                    const imageActuelle = document.createElement("img");
+                    imageActuelle.src = ligne.dataset.imagePath;
+                    imageActuelle.alt = "Image actuelle de " + nom.value;
+                    apercu.appendChild(imageActuelle);
+                    const chemin = document.createElement("span");
+                    chemin.textContent = "Image actuelle conservée sans nouveau fichier : " + ligne.dataset.imagePath;
+                    apercu.appendChild(chemin);
+                } else {
+                    apercu.textContent = "Aucune image enregistrée.";
+                }
+            });
+
+            ligne.append(titre, nomLabel, descriptionLabel, imageLabel, apercu, retirer);
+            typesEditor.appendChild(ligne);
+            actualiserBoutonAjoutType();
+        }
+
+        function actualiserBoutonAjoutType() {
+            document.getElementById("addTypeButton").disabled =
+                typesEditor.querySelectorAll(".type-editor-row").length >= 30;
+        }
+
+        document.getElementById("addTypeButton").addEventListener("click", () => {
+            creerLigneType();
+        });
+
+        function afficherMessage(texte, erreur = false) {
+            message.textContent = texte;
+            message.className = erreur ? "error" : "success";
+        }
+
+        async function requete(url, options = {}) {
+            const response = await fetch(url, {
+                credentials: "same-origin",
+                cache: "no-store",
+                ...options
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || "Erreur HTTP " + response.status);
+            }
+            return data;
+        }
+
+        async function chargerDonnees() {
+            const data = await requete(API);
+            poles = data.poles || [];
+            catalogues = data.catalogues || [];
+            afficherTables();
+        }
+
+        function afficherTables() {
+            const poleSelect = catalogueForm.elements.pole_id;
+            poleSelect.replaceChildren();
+
+            poles.forEach((pole) => {
+                const option = document.createElement("option");
+                option.value = pole.id;
+                option.textContent = pole.nom;
+                poleSelect.appendChild(option);
+            });
+
+            const poleTable = document.getElementById("polesTable");
+            poleTable.replaceChildren();
+
+            poles.forEach((pole) => {
+                const row = document.createElement("tr");
+                const nom = document.createElement("td");
+                const description = document.createElement("td");
+                const ordre = document.createElement("td");
+                const statut = document.createElement("td");
+                const actions = document.createElement("td");
+                const modifier = document.createElement("button");
+                const supprimer = document.createElement("button");
+
+                nom.textContent = pole.nom;
+                description.textContent = pole.description || "—";
+                ordre.textContent = pole.ordre;
+                statut.textContent = Number(pole.actif) === 1 && Number(pole.ordre) > 0
+                    ? "Actif"
+                    : "Désactivé / en attente";
+                modifier.type = "button";
+                modifier.textContent = "Modifier";
+                modifier.addEventListener("click", () => {
+                    poleForm.elements.id.value = pole.id;
+                    poleForm.elements.nom.value = pole.nom;
+                    poleForm.elements.description.value = pole.description || "";
+                    poleForm.elements.ordre.value = pole.ordre;
+                    poleForm.scrollIntoView({ behavior: "smooth" });
+                });
+
+                supprimer.type = "button";
+                supprimer.textContent = "Supprimer";
+                supprimer.addEventListener("click", () => supprimerElement(
+                    "delete_pole",
+                    pole.id,
+                    "Supprimer ce pôle ? Il doit être vide."
+                ));
+
+                actions.className = "actions";
+                actions.append(modifier, supprimer);
+                row.append(nom, description, ordre, statut, actions);
+                poleTable.appendChild(row);
+            });
+
+            const poleNoms = new Map(poles.map((pole) => [String(pole.id), pole.nom]));
+            const catalogueTable = document.getElementById("cataloguesTable");
+            catalogueTable.replaceChildren();
+
+            catalogues.forEach((catalogue) => {
+                const row = document.createElement("tr");
+                const pole = document.createElement("td");
+                const nom = document.createElement("td");
+                const description = document.createElement("td");
+                const types = document.createElement("td");
+                const imageReference = document.createElement("td");
+                const ordre = document.createElement("td");
+                const statut = document.createElement("td");
+                const pdf = document.createElement("td");
+                const actions = document.createElement("td");
+                const modifier = document.createElement("button");
+                const supprimer = document.createElement("button");
+
+                pole.textContent = poleNoms.get(String(catalogue.pole_id)) || "Pôle inconnu";
+                nom.textContent = catalogue.nom;
+                description.textContent = catalogue.description || "—";
+                types.textContent = Array.isArray(catalogue.types) && catalogue.types.length
+                    ? catalogue.types.map((type) => typeof type === "string" ? type : type.nom).join(", ")
+                    : "—";
+                imageReference.textContent = catalogue.image_reference_path || "Aucune";
+                ordre.textContent = catalogue.ordre;
+                statut.textContent = Number(catalogue.actif) === 1 && Number(catalogue.ordre) > 0
+                    ? "Actif"
+                    : "Désactivé / en attente";
+                pdf.textContent = catalogue.pdf_path || "Aucun";
+                modifier.type = "button";
+                modifier.textContent = "Modifier";
+                modifier.addEventListener("click", () => {
+                    catalogueForm.elements.id.value = catalogue.id;
+                    catalogueForm.elements.pole_id.value = catalogue.pole_id;
+                    catalogueForm.elements.nom.value = catalogue.nom;
+                    catalogueForm.elements.description.value = catalogue.description || "";
+                    typesEditor.replaceChildren();
+                    if (Array.isArray(catalogue.types)) {
+                        catalogue.types.forEach((type) => creerLigneType(
+                            typeof type === "string" ? { nom: type } : type
+                        ));
+                    }
+                    catalogueForm.elements.ordre.value = catalogue.ordre;
+                    catalogueForm.elements.ouvrir_sans_pdf.checked = catalogue.ouvrir_sans_pdf === 1
+                        || catalogue.ouvrir_sans_pdf === "1";
+                    currentLogo.textContent = catalogue.logo_path
+                        ? "Logo actuel (sera conservé sans nouveau fichier) : " + catalogue.logo_path
+                        : "Aucun logo enregistré.";
+                    currentDarkLogo.textContent = catalogue.logo_dark_path
+                        ? "Logo sombre actuel (sera conservé sans nouveau fichier) : " + catalogue.logo_dark_path
+                        : "Aucun logo sombre enregistré.";
+                    currentReferenceImage.textContent = catalogue.image_reference_path
+                        ? "Image de référence actuelle (sera conservée sans nouveau fichier) : " + catalogue.image_reference_path
+                        : "Aucune image de référence enregistrée.";
+                    currentPdf.textContent = catalogue.pdf_path
+                        ? "PDF actuel (sera conservé sans nouveau fichier) : " + catalogue.pdf_path
+                        : "Aucun PDF enregistré.";
+                    catalogueForm.scrollIntoView({ behavior: "smooth" });
+                });
+
+                supprimer.type = "button";
+                supprimer.textContent = "Supprimer";
+                supprimer.addEventListener("click", () => supprimerElement(
+                    "delete_catalogue",
+                    catalogue.id,
+                    "Supprimer ce catalogue ?"
+                ));
+
+                actions.className = "actions";
+                actions.append(modifier, supprimer);
+                row.append(pole, nom, description, types, imageReference, ordre, statut, pdf, actions);
+                catalogueTable.appendChild(row);
+            });
+        }
+
+        async function supprimerElement(action, id, confirmation) {
+            if (!window.confirm(confirmation)) return;
+
+            const formData = new FormData();
+            formData.set("action", action);
+            formData.set("id", id);
+
+            try {
+                await requete(API, { method: "POST", body: formData });
+                afficherMessage("Suppression effectuée.");
+                await chargerDonnees();
+            } catch (error) {
+                afficherMessage(error.message, true);
+            }
+        }
+
+        poleForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const formData = new FormData(poleForm);
+            formData.set("action", "save_pole");
+
+            try {
+                await requete(API, { method: "POST", body: formData });
+                poleForm.reset();
+                poleForm.elements.id.value = "";
+                afficherMessage("Pôle enregistré.");
+                await chargerDonnees();
+            } catch (error) {
+                afficherMessage(error.message, true);
+            }
+        });
+
+        catalogueForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const formData = new FormData(catalogueForm);
+            formData.set("action", "save_catalogue");
+            formData.set("ouvrir_sans_pdf", catalogueForm.elements.ouvrir_sans_pdf.checked ? "1" : "0");
+            const lignesTypes = [...typesEditor.querySelectorAll(".type-editor-row")];
+            const types = lignesTypes.map((ligne, index) => {
+                const image = ligne.querySelector('[data-field="image"]');
+                const fichier = image.files[0];
+                if (fichier) formData.append("type_image_" + index, fichier);
+                return {
+                    nom: ligne.querySelector('[data-field="nom"]').value.trim(),
+                    description: ligne.querySelector('[data-field="description"]').value.trim(),
+                    image: ligne.dataset.imagePath || null
+                };
+            });
+            formData.set("types", JSON.stringify(types));
+
+            try {
+                await requete(API, { method: "POST", body: formData });
+                catalogueForm.reset();
+                catalogueForm.elements.id.value = "";
+                typesEditor.replaceChildren();
+                actualiserBoutonAjoutType();
+                currentLogo.textContent = "Aucun logo enregistré.";
+                currentDarkLogo.textContent = "Aucun logo sombre enregistré.";
+                currentReferenceImage.textContent = "Aucune image de référence enregistrée.";
+                currentPdf.textContent = "Aucun PDF enregistré.";
+                afficherMessage("Catalogue enregistré.");
+                await chargerDonnees();
+            } catch (error) {
+                afficherMessage(error.message, true);
+            }
+        });
+
+        poleForm.addEventListener("reset", () => {
+            poleForm.elements.id.value = "";
+            poleForm.elements.ordre.value = "0";
+        });
+        catalogueForm.addEventListener("reset", () => {
+            catalogueForm.elements.id.value = "";
+            catalogueForm.elements.ordre.value = "0";
+            typesEditor.replaceChildren();
+            actualiserBoutonAjoutType();
+            currentLogo.textContent = "Aucun logo enregistré.";
+            currentDarkLogo.textContent = "Aucun logo sombre enregistré.";
+            currentReferenceImage.textContent = "Aucune image de référence enregistrée.";
+            currentPdf.textContent = "Aucun PDF enregistré.";
+        });
+
+        chargerDonnees().catch((error) => {
+            afficherMessage(error.message, true);
+        });
+    </script>
+</body>
+
+</html>

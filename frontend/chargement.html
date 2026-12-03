@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Écran de chargement — Aperçu</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/images/Logo%20CTmotors%20Fond%20Noir.webp">
+  <link rel="stylesheet" href="assets/css/style.css?v=23">
+  <script src="assets/js/theme.js?v=3"></script>
+  <style>
+    /* Styles propres à la page d'aperçu (n'affectent pas le site) */
+    .demo-body { min-height: 100vh; margin: 0; }
+    .demo-controls {
+      position: fixed;
+      z-index: 20;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .demo-stage {
+      position: relative;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="demo-body">
+  <div class="demo-controls">
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre" title="Activer le mode sombre">
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+    </button>
+    <button class="pill-button" type="button" id="replayBtn">Rejouer</button>
+  </div>
+
+  <!-- La scène occupe tout l'écran ; le loader se superpose dedans -->
+  <div class="demo-stage">
+    <!-- ========================================================= -->
+    <!-- ÉCRAN DE CHARGEMENT (à réutiliser tel quel dans les pages) -->
+    <!-- ========================================================= -->
+    <div class="ct-loader" id="ctLoader" role="status" aria-live="polite" aria-label="Chargement en cours">
+      <div class="ct-loader__stage">
+        <div class="ct-loader__orbit">
+          <span class="ct-loader__hex" aria-hidden="true"></span>
+          <span class="ct-loader__dash" aria-hidden="true"></span>
+          <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div class="ct-loader__badge">
+            <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp" alt="CT Motors">
+          </div>
+        </div>
+        <p class="ct-loader__title">Préparation de votre catalogue</p>
+        <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+        <p class="ct-loader__hint">Un instant, nous rassemblons les meilleurs modèles pour vous…</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Démo : simule la fin du chargement au bout de 3,5 s (fondu de sortie),
+    // puis le bouton "Rejouer" le fait réapparaître.
+    (function () {
+      const loader = document.getElementById("ctLoader");
+      const replay = document.getElementById("replayBtn");
+      let timer;
+
+      function play() {
+        loader.classList.remove("is-hidden");
+        clearTimeout(timer);
+        timer = setTimeout(() => loader.classList.add("is-hidden"), 3500);
+      }
+
+      replay.addEventListener("click", play);
+      play();
+    })();
+  </script>
+  <script src="assets/js/tracker.js?v=4" defer></script>
+  <script src="assets/js/consent.js" defer></script>
+</body>
+</html>

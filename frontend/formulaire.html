@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CT Motors Madagascar | Catalogues et essais automobiles</title>
+  <meta name="description" content="Particuliers ou professionnels, CT Motors vous accompagne dans vos projets de mobilité à Madagascar. Créez un compte pour consulter les catalogues et demander un essai.">
+  <meta property="og:title" content="CT Motors Madagascar | Catalogues et essais automobiles">
+  <meta property="og:description" content="Découvrez les catalogues CT Motors et préparez votre demande d’essai automobile à Madagascar.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CT Motors">
+  <meta property="og:url" content="https://myctmotors.mg/">
+  <link rel="canonical" href="https://myctmotors.mg/">
+  <link rel="stylesheet" href="assets/css/style.css?v=30">
+  <link rel="icon" type="image/png" href="assets/images/Logo CTmotors Fond Noir.webp">
+  <script src="assets/js/theme.js?v=3"></script>
+  <script src="assets/js/loader.js"></script>
+</head>
+
+<body class="auth-page">
+  <!-- ===== Écran de chargement (splash) ===== -->
+  <div class="ct-loader" id="ctSplash" role="status" aria-live="polite" aria-label="Chargement en cours">
+    <div class="ct-loader__stage">
+      <div class="ct-loader__orbit">
+        <span class="ct-loader__hex" aria-hidden="true"></span>
+        <span class="ct-loader__dash" aria-hidden="true"></span>
+        <span class="ct-loader__sat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="ct-loader__badge">
+          <img class="ct-loader__logo" data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp"
+            alt="CT Motors">
+        </div>
+      </div>
+      <p class="ct-loader__title">Bienvenue chez CT Motors</p>
+      <div class="ct-loader__bar" aria-hidden="true"><span></span></div>
+      <p class="ct-loader__hint">Un instant, nous préparons votre espace…</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><img data-theme-logo src="assets/images/Logo CTmotors Fond Blanc.webp" alt="Ct Motors"></div>
+    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre"
+      title="Activer le mode sombre">
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+        </path>
+      </svg>
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="auth-main">
+
+    <div class="auth-card">
+      <h1 class="eyebrow">ACCÈS AUX CATALOGUES</h1>
+
+      <section id="registrationPanel">
+        <h2 class="auth-title titre-vert">Créez votre compte</h2>
+        <p class="auth-subtitle">Renseignez vos informations et choisissez un mot de passe.</p>
+
+        <form class="auth-form" action="../backend/enregistrer.php" method="post" novalidate>
+          <div class="field-name-firstname">
+            <div class="field">
+              <input type="text" id="nom" name="nom" placeholder=" " autocomplete="family-name" required>
+              <label for="nom">Nom</label>
+            </div>
+            <p class="error" id="errNom">Veuillez entrer un nom valide.</p>
+
+            <div class="field">
+              <input type="text" id="prenom" name="prenom" placeholder=" " autocomplete="given-name" required>
+              <label for="prenom">Prénom</label>
+            </div>
+            <p class="error" id="errPrenom">Veuillez entrer un prénom valide.</p>
+          </div>
+
+
+          <div class="field">
+            <input type="email" id="mail" name="mail" placeholder=" " required>
+            <label for="mail">Adresse e-mail</label>
+          </div>
+          <p class="error" id="errMail">Veuillez entrer une adresse e-mail valide.</p>
+
+          <div class="field">
+            <input type="text" id="secteur" name="secteur" placeholder=" " required>
+            <label for="secteur">Secteur d'activité</label>
+          </div>
+          <p class="error" id="errSecteur">Veuillez entrer un secteur d'activité valide.</p>
+
+          <div class="field phone-field">
+            <div class="phone-input-row">
+              <span class="phone-country-control">
+                <span id="telCountryFlag" aria-hidden="true">🇲🇬</span>
+                <select id="telCountry" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code">
+                  <option value="261" data-flag="🇲🇬" selected>Madagascar (+261)</option>
+                  <option value="33" data-flag="🇫🇷">France (+33)</option>
+                  <option value="262" data-flag="🇷🇪">La Réunion (+262)</option>
+                  <option value="230" data-flag="🇲🇺">Maurice (+230)</option>
+                  <option value="269" data-flag="🇰🇲">Comores (+269)</option>
+                  <option value="27" data-flag="🇿🇦">Afrique du Sud (+27)</option>
+                  <option value="254" data-flag="🇰🇪">Kenya (+254)</option>
+                  <option value="255" data-flag="🇹🇿">Tanzanie (+255)</option>
+                  <option value="256" data-flag="🇺🇬">Ouganda (+256)</option>
+                  <option value="250" data-flag="🇷🇼">Rwanda (+250)</option>
+                  <option value="233" data-flag="🇬🇭">Ghana (+233)</option>
+                  <option value="234" data-flag="🇳🇬">Nigéria (+234)</option>
+                  <option value="221" data-flag="🇸🇳">Sénégal (+221)</option>
+                  <option value="20" data-flag="🇪🇬">Égypte (+20)</option>
+                  <option value="44" data-flag="🇬🇧">Royaume-Uni (+44)</option>
+                  <option value="49" data-flag="🇩🇪">Allemagne (+49)</option>
+                  <option value="32" data-flag="🇧🇪">Belgique (+32)</option>
+                  <option value="41" data-flag="🇨🇭">Suisse (+41)</option>
+                  <option value="351" data-flag="🇵🇹">Portugal (+351)</option>
+                  <option value="1" data-flag="🇺🇸">États-Unis / Canada (+1)</option>
+                  <option value="55" data-flag="🇧🇷">Brésil (+55)</option>
+                  <option value="61" data-flag="🇦🇺">Australie (+61)</option>
+                  <option value="81" data-flag="🇯🇵">Japon (+81)</option>
+                  <option value="971" data-flag="🇦🇪">Émirats arabes unis (+971)</option>
+                  <option value="966" data-flag="🇸🇦">Arabie saoudite (+966)</option>
+                  <option value="86" data-flag="🇨🇳">Chine (+86)</option>
+                  <option value="91" data-flag="🇮🇳">Inde (+91)</option>
+                  <option value="62" data-flag="🇮🇩">Indonésie (+62)</option>
+                </select>
+                <span class="phone-country-caret" aria-hidden="true"></span>
+              </span>
+              <span id="telDialCode" class="phone-dial-code" aria-hidden="true">+261</span>
+              <input type="tel" id="tel" name="tel" placeholder="Téléphone" aria-label="Téléphone"
+                autocomplete="tel-national" inputmode="tel" required>
+            </div>
+          </div>
+          <p class="error" id="errTel">Veuillez entrer un numéro de téléphone valide.</p>
+
+          <div class="field">
+            <input type="password" id="registrationPassword" name="password" placeholder=" " minlength="10"
+              maxlength="72" autocomplete="new-password" required>
+            <label for="registrationPassword">Mot de passe (10 caractères minimum)</label>
+          </div>
+          <p class="error" id="errPassword">Choisissez un mot de passe d'au moins 10 caractères.</p>
+
+          <button type="submit" class="primary-button">Créer</button>
+          <p class="auth-message" id="registrationMessage" role="status" aria-live="polite" hidden></p>
+          <p class="auth-alternate">
+            Vous avez déjà un compte ?
+            <button type="button" class="text-button" id="showLogin">S'identifier ici.</button>
+          </p>
+        </form>
+      </section>
+
+      <section id="loginPanel" hidden>
+        <h2 class="auth-title titre-vert">Connexion client</h2>
+        <p class="auth-subtitle">Connectez-vous avec votre adresse e-mail et votre mot de passe.</p>
+
+        <form class="auth-form" id="loginForm">
+          <div class="field">
+            <input type="email" id="loginEmail" placeholder=" " autocomplete="email" required>
+            <label for="loginEmail">Adresse e-mail</label>
+          </div>
+          <div class="field">
+            <input type="password" id="loginPassword" placeholder=" " autocomplete="current-password" required>
+            <label for="loginPassword">Mot de passe</label>
+          </div>
+          <button type="submit" class="primary-button">Se connecter</button>
+          <p class="auth-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
+          <p class="auth-step-copy">Mot de passe oublié ou compte sans mot de passe ? Contactez CT Motors pour rétablir
+            votre accès.</p>
+        </form>
+        <p class="auth-alternate">
+          Vous n'avez pas encore de compte ?
+          <button type="button" class="text-button" id="showRegistration">Créer un compte.</button>
+        </p>
+      </section>
+    </div>
+
+    <section class="auth-intro-panel" aria-labelledby="authIntroTitle">
+      <p id="authIntroTitle" class="auth-intro-title">
+        <span class="big">Le spécialiste</span>
+        <span class="small">de tous vos</span>
+        <span class="big">déplacements</span>
+      </p>
+      <div class="auth-intro-orbit" aria-hidden="true">
+        <span class="auth-orbit-ring auth-orbit-ring--outer"></span>
+        <span class="auth-orbit-ring auth-orbit-ring--inner"></span>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="assets/js/suivi.js?v=2"></script>
+  <script defer src="assets/js/pole-nav.js?v=2"></script>
+  <script defer src="assets/js/formulaire3.js?v=13"></script>
+  <script src="assets/js/tracker.js?v=4" defer></script>
+  <script src="assets/js/consent.js" defer></script>
+</body>
+
+</html>
